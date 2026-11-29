@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-11-28T21:39:19.038910+00:00",
+  "updatedAt": "2026-11-29T02:54:25.973201+00:00",
   "storyCount": 40,
   "stories": [
     {
-      "title": "Hungary’s labour market tightens again, but risks are building",
-      "url": "https://think.ing.com/snaps/hungarys-labour-market-tightens-again-but-risks-are-building/",
+      "title": "Iran used Elon Musk's Starlink in attacks on U.S. forces, Washington Post reports",
+      "url": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
       "sources": [
-        "ING Think FX & Macro"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T21:39:19.519264+00:00",
+      "publishedAt": "2026-11-28T23:25:57+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -22,229 +22,73 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "HUNGARY: Hungary’s labour market appears to have shaken off its summer weakness. But still-elevated wage pressures, worsening firing intentions and persistent geopolitical uncertainty keep us cautious about the outlook"
+      "summaryEn": "Elon Musk became enraged upon learning of two unauthorized uses of Starlink that his team concluded were related to the Iran war, the report said."
     },
     {
-      "title": "Asia week ahead: RBI rate hike, and data on China, Japan, Korea",
-      "url": "https://think.ing.com/articles/asia-week-ahead-271126a/",
+      "title": "Zelenskyy urges U.S. to pressure Putin, questions Trump calling Russian the president a 'friend'",
+      "url": "https://www.cnbc.com/2026/11/28/zelenskyy-trump-putin-war.html",
       "sources": [
-        "ING Think FX & Macro"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T21:39:19.519207+00:00",
+      "publishedAt": "2026-11-28T22:40:57+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ASIA/PACIFIC: Markets will watch the Reserve Bank of India’s expected 25bp rate hike, while keeping a close eye on China’s PMIs, activity indicators from Japan and South Korea, Philippine inflation data, and Taiwan’s local elections"
-    },
-    {
-      "title": "Rates Spark: Rates resist bearish pressure as France faces rating risk",
-      "url": "https://think.ing.com/articles/rates-spark-rates-resist-bearish-pressure-as-france-faces-rating-risk/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.519141+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bearish dynamics remain contained in European rates despite the ECB’s tightening bias and firmer energy prices. French spreads tightened ahead of S&P’s review, but political uncertainty and budget risks could warrant a negative outlook – and keep investors cautious"
-    },
-    {
-      "title": "FX Daily: Green Friday",
-      "url": "https://think.ing.com/articles/fx-daily-green-friday/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.519085+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
           "code": "USD",
           "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US stock markets look set to rebound in a shortened session today, after sentiment improved over Thanksgiving. While that can give breathing room to high-beta FX, EUR/USD is far from guaranteed to follow the move higher as markets start to price some Fed tightening back in. Focus will be on some eurozone CPI numbers today"
+      "summaryEn": "\"He can't be a friend,\" Zelenskyy told the British broadcaster in Kyiv, likening Trump's statement to someone calling Adolf Hitler a friend during World War II."
     },
     {
-      "title": "The Commodities Feed: Copper and gold rebound while oil extends gains",
-      "url": "https://think.ing.com/articles/the-commodities-feed-copper-and-gold-rebound-while-oil-extends-gains/",
+      "title": "‘I’ve been a stay-at-home mom’: I’m 50 and have a chronic illness. My husband lost his job. Should he raid his 401(k)?",
+      "url": "https://www.marketwatch.com/story/ive-been-a-stay-at-home-mom-im-50-and-have-a-chronic-illness-my-husband-lost-his-job-should-he-raid-his-401-k-63e59123?mod=mw_rss_topstories",
       "sources": [
-        "ING Think FX & Macro"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-11-28T21:39:19.519049+00:00",
+      "publishedAt": "2026-11-28T22:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "EUR",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "CAD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Copper and gold continued to recover on Friday as risk appetite improved, while oil extended its advance amid renewed concerns over Middle East supply disruptions. Zinc also moved higher after the planned suspension of production at a European smelter"
+      "summaryEn": "“Our financial and healthcare situation has become increasingly concerning.”"
     },
     {
-      "title": "Hedge funds like gilts, but not the risks",
-      "url": "https://think.ing.com/articles/hedge-funds-like-gilts-but-not-the-risks/",
+      "title": "I’m terrified of a market crash. Should I put $400,000 of my $1 million retirement savings into an annuity?",
+      "url": "https://www.marketwatch.com/story/were-in-our-50s-and-terrified-of-a-market-crash-should-we-put-400-000-of-our-1-million-retirement-savings-into-an-annuity-1943f240?mod=mw_rss_topstories",
       "sources": [
-        "ING Think FX & Macro"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-11-28T21:39:19.519000+00:00",
+      "publishedAt": "2026-11-28T22:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "EUR",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "GBP",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "EUROPE: Hedge funds are increasingly absorbing gilt supply through leveraged trading strategies but passing interest-rate risk to other investors. The Bank of England is looking at policy measures to mitigate the associated risks. Should hedge funds exit such trades, gilts would likely underperform swaps as gilts move to more expensive balance sheets"
-    },
-    {
-      "title": "French economy sinks deeper into gloom",
-      "url": "https://think.ing.com/articles/french-economy-sinks-deeper-into-gloom/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.518951+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EUROPE: France’s third-quarter GDP contraction was deeper than previously estimated, confirming the sharp deterioration in the economy. Domestic demand shows no sign of recovery and the labour market is weakening. We now expect growth of just 0.1% in 2026 and 0.4% in 2027. The only good news is that inflationary pressures are easing"
-    },
-    {
-      "title": "CEE & CCA week ahead: Rate decisions in Poland, Kazakhstan to accompany GDP and inflation data",
-      "url": "https://think.ing.com/articles/cee-cca-week-ahead-poland-and-kazakhstan-rate-decisions-alongside-gdp-and-inflation-data/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.518904+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CENTRAL AND EASTERN EUROPE: The National Bank of Poland is expected to keep rates unchanged, while Kazakhstan faces a close rate decision. GDP and inflation data releases will also make for a busy week across the region"
-    },
-    {
-      "title": "Monitoring Romania: A recovery is taking shape, but the margin for error remains narrow",
-      "url": "https://think.ing.com/articles/monitoring-romania-the-recovery-is-taking-shape-but-the-margin-for-error-remains-narrow/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.518851+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "CENTRAL AND EASTERN EUROPE: Romania enters 2027 at an economic handover point. The RRF sprint is over, and the next phase of growth should increasingly rely on recovering real incomes, continued investments and the addition of new energy and industrial capacity. But the recovery will remain vulnerable to fiscal execution and global financial conditions"
-    },
-    {
-      "title": "THINK Ahead: The ECB’s new boss has timing on his side",
-      "url": "https://think.ing.com/opinions/think-ahead-the-ecbs-new-boss-has-timing-on-his-side/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-11-28T21:39:19.518720+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "There's never an easy time to be a central banker. But whisper it, new ECB President Pablo Hernández de Cos may just have picked the perfect moment to take charge, writes James Smith"
+      "summaryEn": "“We have a house worth $450,000. Our combined annual income is $125,000.”"
     },
     {
       "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
@@ -254,8 +98,8 @@
       ],
       "publishedAt": "2026-11-28T21:25:53+00:00",
       "daysAgo": 0,
-      "timeAgo": "13m ago",
-      "timeLabel": "13m ago",
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -276,8 +120,8 @@
       ],
       "publishedAt": "2026-11-28T18:03:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -298,8 +142,8 @@
       ],
       "publishedAt": "2026-11-28T17:57:26+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -320,8 +164,8 @@
       ],
       "publishedAt": "2026-11-28T16:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -342,8 +186,8 @@
       ],
       "publishedAt": "2026-11-28T15:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -364,8 +208,8 @@
       ],
       "publishedAt": "2026-11-28T15:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -379,15 +223,15 @@
       "summaryEn": "“Given my age, I never make a major new purchase without thinking about the future.”"
     },
     {
-      "title": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls",
-      "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+      "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
+      "url": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T14:06:43+00:00",
+      "publishedAt": "2026-11-28T14:34:51+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -396,9 +240,13 @@
         {
           "code": "USD",
           "dir": "BULLISH"
+        },
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Centcom denied a claim by the head of Iran's navy that his country's forces struck the USS Abraham Lincoln aircraft carrier on the first day of the war."
+      "summaryEn": "Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began."
     },
     {
       "title": "My husband secretly sends his ex-wife $1,500 a month after she lost her job. We have $2.4 million saved. Has he lied by omission?",
@@ -408,8 +256,8 @@
       ],
       "publishedAt": "2026-11-28T14:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -430,8 +278,8 @@
       ],
       "publishedAt": "2026-11-28T14:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -452,8 +300,8 @@
       ],
       "publishedAt": "2026-11-28T13:56:15+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -474,8 +322,8 @@
       ],
       "publishedAt": "2026-11-28T13:46:46+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -496,8 +344,8 @@
       ],
       "publishedAt": "2026-11-28T13:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -511,50 +359,6 @@
       "summaryEn": "Doing nothing and maintaining an even temperament is often the work of gods."
     },
     {
-      "title": "Clearing out my parents’ house was a legal nightmare. How can I downsize without putting my kids through the same ordeal?",
-      "url": "https://www.marketwatch.com/story/clearing-out-my-parents-house-was-a-legal-nightmare-how-can-i-downsize-without-putting-my-children-through-the-same-ordeal-6537d804?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-28T13:00:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Some countercultural advice this Black Friday: stop buying stuff, plus other rules for downsizing."
-    },
-    {
-      "title": "These tech stocks may let you play defense without giving up on AI",
-      "url": "https://www.marketwatch.com/story/these-tech-stocks-may-let-you-play-defense-without-giving-up-on-ai-523ce26d?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-28T12:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "9h ago",
-      "timeLabel": "9h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Amphenol, CDW, Sensata Technologies and TE Connectivity stood out when an Evercore analyst did a stress test of the hardware-related stocks he covers."
-    },
-    {
       "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
       "url": "https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html",
       "sources": [
@@ -562,8 +366,8 @@
       ],
       "publishedAt": "2026-11-28T10:50:44+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "16h ago",
+      "timeLabel": "16h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -584,8 +388,8 @@
       ],
       "publishedAt": "2026-11-28T06:15:09+00:00",
       "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -607,8 +411,8 @@
       ],
       "publishedAt": "2026-11-28T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -629,8 +433,8 @@
       ],
       "publishedAt": "2026-11-28T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -644,37 +448,15 @@
       "summaryEn": "Dangote Refinery’s IPO could value the company at about $47 billion, in what is expected to be Africa’s biggest stock market listing."
     },
     {
-      "title": "OpenAI countersues Apple for stealing trade secrets",
-      "url": "https://www.cnbc.com/2026/11/27/openai-countersues-apple-for-stealing-trade-secrets-ft-reports.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-27T23:07:13+00:00",
-      "daysAgo": 0,
-      "timeAgo": "22h ago",
-      "timeLabel": "22h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Apple in July sued OpenAI and two former employees, alleging misappropriation of its trade secrets to benefit the ChatGPT owner's foray into consumer hardware."
-    },
-    {
       "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
       "url": "https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html",
       "sources": [
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T21:45:41+00:00",
-      "daysAgo": 0,
-      "timeAgo": "23h ago",
-      "timeLabel": "23h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -906,6 +688,204 @@
         }
       ],
       "summaryEn": "Nike, Adidas and Puma are betting big on Formula 1 as the sport's cultural influence grows and younger audiences fuel its appeal."
+    },
+    {
+      "title": "Two Italians killed in Kuwait drone attack; Trump says Iran war ends ‘whenever I want it’",
+      "url": "https://www.cnbc.com/2026/11/27/us-iran-war-trump-hormuz-italian-killed-trump.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-27T03:30:23+00:00",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Iran's foreign minister Abbas Araghchi said \"The incident is suspicious and looks like a precooked recipe for war.\""
+    },
+    {
+      "title": "U.S. tariff-hike threats pile pressure on partners to sign trade deals",
+      "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-26T12:46:55+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The U.S. planned a fresh tariff salvo on 14 trading partners, while offering some countries lower rates if they secure trade deals with Washington."
+    },
+    {
+      "title": "Meeting of 28-29 October 2026",
+      "url": "https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+      "sources": [
+        "ECB Press & Speeches"
+      ],
+      "publishedAt": "2026-11-26T12:30:00+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Institutional brief (ECB Press & Speeches): Meeting of 28-29 October 2026. Directly impacts G8 rate pricing and cross-currency liquidity."
+    },
+    {
+      "title": "The Nobel-winning science turning ‘water harvesting’ into a commercial race",
+      "url": "https://www.cnbc.com/atmospheric-water-harvesting-nobel-prize-atoco-ahbstra/",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-26T11:01:13+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Startups Atoco and Ahbstra are moving water-from-air machines toward commercial use, including for data centers and drought-hit communities."
+    },
+    {
+      "title": "‘Your booth is waiting’: Denny’s welcomes Jensen Huang back as Nvidia CEO",
+      "url": "https://www.cnbc.com/2026/11/26/dennys-jensen-huang-nvidia.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-26T03:13:43+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Denny's reaffirmed its longstanding ties with Jensen Huang following his return as Nvidia CEO, revealing that a plaque had been restored."
+    },
+    {
+      "title": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
+      "url": "https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-25T21:56:43+00:00",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Alan Greenspan famously held the line on interest rates because he believed in the productivity promise of the internet boom. Why can't Kevin Warsh do the same?"
+    },
+    {
+      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "sources": [
+        "Federal Reserve Press"
+      ],
+      "publishedAt": "2026-11-25T20:00:00+00:00",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions"
+    },
+    {
+      "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+      "sources": [
+        "Federal Reserve Press"
+      ],
+      "publishedAt": "2026-11-25T20:00:00+00:00",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans"
+    },
+    {
+      "title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+      "sources": [
+        "ECB Press & Speeches"
+      ],
+      "publishedAt": "2026-11-25T17:30:00+00:00",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Institutional brief (ECB Press & Speeches): ECB and Sveriges Riksbank conclude agreement for Sweden to join T2. Directly impacts G8 rate pricing and cross-currency liquidity."
     }
   ]
 }
