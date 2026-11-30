@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T20:08:04.068640+00:00",
+  "updatedAt": "2026-11-30T02:07:47.778199+00:00",
   "storyCount": 40,
   "stories": [
     {
@@ -8,7 +8,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599859+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225510+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -30,7 +30,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599819+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225456+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -56,7 +56,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599782+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225408+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -82,7 +82,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599742+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225355+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -108,7 +108,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599715+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225320+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -134,7 +134,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599665+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225274+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -160,7 +160,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599630+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225225+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -186,7 +186,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599599+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225180+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -208,7 +208,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599562+00:00",
+      "publishedAt": "2026-11-30T02:07:48.225120+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -230,7 +230,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-11-29T20:08:04.599458+00:00",
+      "publishedAt": "2026-11-30T02:07:48.224970+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -247,15 +247,108 @@
       "summaryEn": "There's never an easy time to be a central banker. But whisper it, new ECB President Pablo Hernández de Cos may just have picked the perfect moment to take charge, writes James Smith"
     },
     {
-      "title": "Polls close in Spain’s election that could pull Madrid closer to Trump’s Washington",
+      "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027",
+      "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+      "sources": [
+        "CNBC Economy & Central Banks",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T01:56:07+00:00",
+      "daysAgo": 0,
+      "timeAgo": "11m ago",
+      "timeLabel": "11m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Should the metric reach 3%, it will be the highest core inflation that Japan has seen since November 2025."
+    },
+    {
+      "title": "China's factory activity expectedly contracts for a second month in November",
+      "url": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T01:40:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "27m ago",
+      "timeLabel": "27m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "China's factory activity contracted for a second straight month in November, as weak domestic demand and elevated production costs weighed on manufacturers."
+    },
+    {
+      "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+      "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-29T23:43:42+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
+    },
+    {
+      "title": "China-U.S. AI gap could widen as Washington cracks down on chip access",
+      "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-29T23:03:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027."
+    },
+    {
+      "title": "Spain's Sanchez concedes defeat in election that could pull Madrid closer to Trump’s Washington",
       "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-29T20:05:52+00:00",
+      "publishedAt": "2026-11-29T22:26:45+00:00",
       "daysAgo": 0,
-      "timeAgo": "2m ago",
-      "timeLabel": "2m ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -269,6 +362,54 @@
       "summaryEn": "Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro Sánchez's eight years in power to an end."
     },
     {
+      "title": "What Jensen Huang says next week is pivotal for the AI trade. Here's what's ahead",
+      "url": "https://www.cnbc.com/2026/11/29/stock-market-next-week-outlook-for-nov-30-dec-4-2026.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-29T20:22:01+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Nvidia CEO is heading to Washington."
+    },
+    {
+      "title": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
+      "url": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-29T20:09:11+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Iran war and disagreements over production capacity threaten another difficult year for OPEC+, as the rival U.S. continues to gain market share."
+    },
+    {
       "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
       "url": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html",
       "sources": [
@@ -276,8 +417,8 @@
       ],
       "publishedAt": "2026-11-29T19:55:37+00:00",
       "daysAgo": 0,
-      "timeAgo": "12m ago",
-      "timeLabel": "12m ago",
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -298,8 +439,8 @@
       ],
       "publishedAt": "2026-11-29T19:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "53m ago",
-      "timeLabel": "53m ago",
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -320,8 +461,8 @@
       ],
       "publishedAt": "2026-11-29T19:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -335,50 +476,6 @@
       "summaryEn": "Doing nothing and maintaining an even temperament is often the work of gods."
     },
     {
-      "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
-      "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T18:46:46+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
-    },
-    {
-      "title": "Israel's Eisenkot plays down unity government option after meeting Netanyahu",
-      "url": "https://www.cnbc.com/2026/11/28/netanyahu-eisenkot-israel.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T16:30:05+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Rather than an alliance with Netanyahu, Eisenkot is more likely to form a governing coalition with parties seeking to oust the veteran premier, analysts said."
-    },
-    {
       "title": "I’m in my 70s and buying a new BMW X1. Should I put my only son on the title?",
       "url": "https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories",
       "sources": [
@@ -386,8 +483,8 @@
       ],
       "publishedAt": "2026-11-29T16:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -408,8 +505,8 @@
       ],
       "publishedAt": "2026-11-29T15:45:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -430,8 +527,8 @@
       ],
       "publishedAt": "2026-11-29T15:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -452,8 +549,8 @@
       ],
       "publishedAt": "2026-11-29T14:37:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -474,8 +571,8 @@
       ],
       "publishedAt": "2026-11-29T14:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -496,8 +593,8 @@
       ],
       "publishedAt": "2026-11-29T13:34:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -518,8 +615,8 @@
       ],
       "publishedAt": "2026-11-29T12:36:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -533,28 +630,6 @@
       "summaryEn": "AI tools have made it even easier for scammers to create fake storefronts and misleading product listings this holiday shopping season."
     },
     {
-      "title": "Stocks have struggled in November. History shows these names could do well in December",
-      "url": "https://www.cnbc.com/2026/11/29/stocks-have-struggled-in-november-history-shows-these-names-could-do-well-in-december.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T12:28:36+00:00",
-      "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CRH, BlackRock, RTX and other stocks may rise in December, based on their historical price action for the month, according to a CNBC Pro screener."
-    },
-    {
       "title": "Salesforce earnings will give a status check on how software stocks are coping with AI turmoil",
       "url": "https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories",
       "sources": [
@@ -562,8 +637,8 @@
       ],
       "publishedAt": "2026-11-29T12:26:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -581,32 +656,6 @@
       "summaryEn": "A good quarter from Adobe and Salesforce could show investors that the tech sector is about more than just artificial intelligence, analyst says."
     },
     {
-      "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist",
-      "url": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T12:06:03+00:00",
-      "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Iran war and disagreements over production capacity threaten another difficult year for OPEC+, as the rival U.S. continues to gain market share."
-    },
-    {
       "title": "Zelenskyy urges U.S. to pressure Putin, questions Trump calling the Russian president a 'friend'",
       "url": "https://www.cnbc.com/2026/11/28/zelenskyy-trump-putin-war.html",
       "sources": [
@@ -614,8 +663,8 @@
       ],
       "publishedAt": "2026-11-29T11:33:53+00:00",
       "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
+      "timeAgo": "14h ago",
+      "timeLabel": "14h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -636,8 +685,8 @@
       ],
       "publishedAt": "2026-11-29T06:00:02+00:00",
       "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -658,8 +707,8 @@
       ],
       "publishedAt": "2026-11-29T06:00:02+00:00",
       "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -673,15 +722,15 @@
       "summaryEn": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork."
     },
     {
-      "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
-      "url": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
+      "title": "United Fidelity Bank seized in biggest U.S. bank failure since 2024",
+      "url": "https://www.cnbc.com/2026/11/28/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T21:25:53+00:00",
-      "daysAgo": 0,
-      "timeAgo": "22h ago",
-      "timeLabel": "22h ago",
+      "publishedAt": "2026-11-28T22:28:03+00:00",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -692,7 +741,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day."
+      "summaryEn": "The Federal Deposit Insurance Corp. said First Citizens Bank would take over all deposits and assets of Evansville, Indiana-based United Fidelity."
     },
     {
       "title": "Jefferies says this dip is a rare tech buying opportunity. 5 stocks to pick up now",
@@ -715,36 +764,6 @@
         }
       ],
       "summaryEn": "The investment bank highlighted picks across the technology universe."
-    },
-    {
-      "title": "U.S. military repelled drones at UK airbase this month, FT reports",
-      "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-28T07:40:14+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The newspaper, citing people familiar with the matter, said the U.S. deployed counter-drone technology to repel the unmanned aerial systems."
     },
     {
       "title": "Defense company Chemring protects NATO fleets. Here's why an activist investor wants it to break up",
@@ -772,8 +791,7 @@
       "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
       "url": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
       "sources": [
-        "CNBC Economy & Central Banks",
-        "CNBC World & Geopolitics"
+        "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-28T06:00:01+00:00",
       "daysAgo": 1,
@@ -792,37 +810,15 @@
       "summaryEn": "The Kingdom is moving from \"spending and delivery at any cost\" to \"spending and delivery at the right cost,\" Economic Minister Faisal Alibrahim told CNBC."
     },
     {
-      "title": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
-      "url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-28T06:00:01+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Dangote Refinery’s IPO could value the company at about $47 billion, in what is expected to be Africa’s biggest stock market listing."
-    },
-    {
       "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
       "url": "https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html",
       "sources": [
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T21:45:41+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -834,28 +830,6 @@
         }
       ],
       "summaryEn": "U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets."
-    },
-    {
-      "title": "Dow rallies nearly 600 points to close out best week since 2022: Live updates",
-      "url": "https://www.cnbc.com/2026/11/26/stock-market-today-live-updates.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-27T18:11:52+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "U.S. equities rose on Friday as investors wrapped up a turbulent, holiday-shortened trading week."
     },
     {
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -880,28 +854,6 @@
       "summaryEn": "Institutional brief (ECB Press & Speeches): Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates). Directly impacts G8 rate pricing and cross-currency liquidity."
     },
     {
-      "title": "Spain Votes: Will Sanchez's big gamble pay off?",
-      "url": "https://www.cnbc.com/video/2026/11/27/spain-election-preview-sanchez-feijoo-vox.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-27T09:44:38+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Spain heads to the polls this Sunday in a snap general election that could end eight years of Socialist-led government and potentially bring the far-right into power for the first time in the country's modern democratic history. CNBC's Charlotte Reed reports."
-    },
-    {
       "title": "ECB Consumer Expectations Survey results – October 2026",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
       "sources": [
@@ -922,6 +874,50 @@
         }
       ],
       "summaryEn": "Institutional brief (ECB Press & Speeches): ECB Consumer Expectations Survey results – October 2026. Directly impacts G8 rate pricing and cross-currency liquidity."
+    },
+    {
+      "title": "‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast",
+      "url": "https://www.cnbc.com/2026/11/25/uae-iran-war-economy-oil.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-27T08:47:36+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The UAE is optimistic about achieving 7%-8% economic growth next year, banking on a \"different\" economic model."
+    },
+    {
+      "title": "Spain’s Pablo Hernández de Cos set to lead European Central Bank",
+      "url": "https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-27T06:50:38+00:00",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "De Cos will lead the ECB into a period of political uncertainty and choppy growth, after winning the backing needed to succeed Christine Lagarde next year."
     }
   ]
 }
