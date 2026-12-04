@@ -1,180 +1,14 @@
 {
-  "updatedAt": "2026-12-04T09:52:58.102199+00:00",
+  "updatedAt": "2026-12-04T18:49:54.954064+00:00",
   "storyCount": 40,
   "stories": [
-    {
-      "title": "FX Daily: French pain eases, euro pain doesn’t",
-      "url": "https://think.ing.com/articles/fx-daily-french-pain-eases-euro-pain-doesnt/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.600189+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "French bond risk premium has shrunk as centre-right candidate David Lisnard has risen in the polls. It hasn't been enough to lift EUR/USD, which has had an inconsistent relationship with French spreads. Upcoming US data releases warrant caution in picking the top in this dollar rally. USD/JPY may have further to run before triggering FX intervention"
-    },
-    {
-      "title": "Turkey’s November CPI sends encouraging signals",
-      "url": "https://think.ing.com/snaps/turkish-cpi-delivered-encouraging-signals-in-november/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.600140+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CENTRAL AND EASTERN EUROPE: While annual inflation returned above the 30% threshold, the breakdown of November data delivered encouraging signals, pointing to an easing in pricing pressures and a moderation in the underlying trend"
-    },
-    {
-      "title": "The year of AI: smarter, bigger, riskier – and about to break the locks of the internet?",
-      "url": "https://think.ing.com/articles/the-year-of-ai-smarter-bigger-riskier-and-about-to-break-the-locks-of-the-internet/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.600092+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AI: From eye-watering trillion-dollar valuations to mathematical breakthroughs, rogue AI agents, and fears about the end of the internet – 2026 had it all. 2027 may finally put the economics of the AI boom to the test"
-    },
-    {
-      "title": "Poland’s central bank strikes a less hawkish tone as we trim rate hike odds",
-      "url": "https://think.ing.com/articles/polands-central-bank-strikes-a-less-hawkish-tone-as-we-trim-rate-hike-odds/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.600025+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "CENTRAL AND EASTERN EUROPE: Poland’s central bank struck a slightly less hawkish tone in December than in November. It remains ready to act, but weaker demand, softer wage growth and subdued core inflation are reducing price pressures. Energy prices and government support will be key in 2027"
-    },
-    {
-      "title": "Philippine CPI lowers aggressive hike risks, but more moves ahead",
-      "url": "https://think.ing.com/snaps/nov-cpi-reduces-the-risk-of-aggressive-tightening-but-further-bsp-hikes-remain-likely/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.599968+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ASIA/PACIFIC: Philippine inflation eased to 7.4% year-on-year in November, reinforcing our view that inflation is near its peak and reducing the case for a 50bp BSP hike in December. However, sticky core inflation and still-elevated price pressures support our base case for a 25bp rate hike this month"
-    },
-    {
-      "title": "Asia week ahead: RBA rate decision, key China, Taiwan, Japan data",
-      "url": "https://think.ing.com/articles/asia-week-ahead-041226/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.599896+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ASIA/PACIFIC: The Reserve Bank of Australia’s expected hold will be in focus, alongside inflation and trade data from China and Taiwan, and Japan’s household spending, wages and producer prices"
-    },
-    {
-      "title": "Rates Spark: Eurozone economic surprises have dulled",
-      "url": "https://think.ing.com/articles/rates-spark-eurozone-economic-surprises-have-dulled/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-04T09:52:58.599853+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US payrolls is the last important data point before next week's Federal Reserve meeting. But we doubt this number alone can change the overall Fed stance and the widely anticipated upcoming 25bp hike. In contrast with the US, eurozone data has started to disappoint more often, posing downside risks to rates"
-    },
     {
       "title": "FX Daily: Risk-off wave can overshadow payrolls",
       "url": "https://think.ing.com/articles/fx-daily-risk-off-wave-can-overshadow-payrolls/",
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-04T09:52:58.599802+00:00",
+      "publishedAt": "2026-12-04T18:49:55.560570+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -196,7 +30,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-04T09:52:58.599753+00:00",
+      "publishedAt": "2026-12-04T18:49:55.560532+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -222,7 +56,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-04T09:52:58.599635+00:00",
+      "publishedAt": "2026-12-04T18:49:55.560483+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -239,15 +73,173 @@
       "summaryEn": "ASIA/PACIFIC: A larger-than-expected 50bp hike reinforces the RBI's commitment to containing inflation and signals greater confidence in domestic growth. Nevertheless, as inflation gradually eases and growth softens from current levels, the pace of tightening is likely to slow, with only modest additional hikes required"
     },
     {
-      "title": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
-      "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html",
+      "title": "Kazakhstan’s rate hold reinforces credibility as inflation delays further easing",
+      "url": "https://think.ing.com/snaps/kazakhstans-rate-hold-reinforces-credibility-as-inflation-delays-further-easing/",
       "sources": [
-        "CNBC Economy & Central Banks"
+        "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-04T09:46:44+00:00",
+      "publishedAt": "2026-12-04T18:49:55.560426+00:00",
       "daysAgo": 0,
-      "timeAgo": "6m ago",
-      "timeLabel": "6m ago",
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "CAUCASUS AND CENTRAL ASIA: Kazakhstan's central bank kept rates at 15.75% as services inflation and a higher 2027 CPI forecast argued against further easing. The decision supports policy credibility, while a resilient tenge and high real rates leave room for cautious cuts. We see 2Q27 as the earliest realistic window"
+    },
+    {
+      "title": "CEE & CCA week ahead: Turkey rate decision and inflation data from Hungary and Czech Republic",
+      "url": "https://think.ing.com/articles/cee-cca-week-ahead-turkey-rate-decision-and-inflation-data-from-hungary-and-czech-republic/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560382+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "CENTRAL AND EASTERN EUROPE: Lower fuel prices are expected to contain Hungary's November inflation, while Turkey's central bank is likely to keep rates unchanged at 36%. In the Czech Republic, industrial output, retail sales and inflation figures are also due"
+    },
+    {
+      "title": "Swiss National Bank preview: Inflation offers no case for a rate hike",
+      "url": "https://think.ing.com/articles/swiss-national-bank-preview-inflation-offers-no-case-for-a-rate-hike/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560344+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "EUROPE: Swiss inflation has been slightly stronger than the SNB expected, but remains very low and there is no sign of significant underlying price pressures. We expect the Swiss National Bank to keep rates unchanged at 0% on 10 December and throughout 2027"
+    },
+    {
+      "title": "THINK Ahead: An optimist’s guide to US inflation in six charts",
+      "url": "https://think.ing.com/opinions/think-ahead-an-optimist-guide-to-us-inflation-in-six-charts/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560300+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NORTH AMERICA: Fighting the hawkish Fed feels futile right now. A rate hike next week is all but certain and more are likely in 2027. But officials may be too downbeat about US inflation, writes James Smith, and at ING we expect Fed rate cuts to be back in vogue this time next year"
+    },
+    {
+      "title": "US payrolls fall amidst weak wage growth",
+      "url": "https://think.ing.com/articles/us-payrolls-fall-amidst-weak-wage-growth/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560252+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NORTH AMERICA: The November jobs report shows a surprise drop in employment, with construction and manufacturing the only real areas of encouragement. Unemployment fell, but more because people left the workforce than job creation, while weak wage growth shows little sign of second-round price effects for the Fed to worry about"
+    },
+    {
+      "title": "Fuel and food prices contribute to restrained Czech inflation",
+      "url": "https://think.ing.com/articles/fuel-and-food-prices-contribute-to-restrained-czech-inflation/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560204+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Headline inflation remained unchanged at a moderate 2.4% in November, as government measures helped to bring down fuel prices. Benign food inflation was the main surprise for us, despite fundamentals pointing the other way. An unchanged policy rate should suffice until inflation slows"
+    },
+    {
+      "title": "New legislation makes US data centres pay and speeds up energy permitting",
+      "url": "https://think.ing.com/articles/new-legislation-makes-us-data-centres-pay-and-speeds-up-energy-permitting/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-04T18:49:55.560089+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NORTH AMERICA: BAAJA would raise data centre development costs, but its broader benefits could outweigh them. Transmission projects stand to gain the most from faster permitting, followed by other energy projects and gas pipelines"
+    },
+    {
+      "title": "Treasury yields are falling Friday, but don’t blame the ugly jobs report",
+      "url": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-04T18:33:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "16m ago",
+      "timeLabel": "16m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -258,18 +250,106 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "AI will reshape millions of roles by 2032, while 64% of workers may need training to keep pace with changing job demands."
+      "summaryEn": "The recent selloff in the stock market “does some of the Fed’s tightening for it,” one portfolio manager said. “A soft payroll number does not.”"
     },
     {
-      "title": "Neocloud stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+      "title": "Kazakh billionaire and chess chief hit with SEC fraud charges. His company’s Nasdaq-listed stock is plunging.",
+      "url": "https://www.marketwatch.com/story/kazakh-billionaire-and-chess-chief-hit-with-sec-fraud-charges-his-companys-nasdaq-listed-stock-is-plunging-2b8c2589?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-04T18:19:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "30m ago",
+      "timeLabel": "30m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Freedom Holding Corp.’s stock was falling by 30% and losing more than $3 billion in market cap as SEC alleges fraud against the company and its CEO."
+    },
+    {
+      "title": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+      "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T18:17:29+00:00",
+      "daysAgo": 0,
+      "timeAgo": "32m ago",
+      "timeLabel": "32m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bitcoin saw its \"largest capitulation day ever,\" on Thursday, according to data platform Glassnode, with holders realizing $4 billion in losses."
+    },
+    {
+      "title": "The U.S. proposed the first definition of ultraprocessed foods. And it puts most whole-grain breads in the same category as soda.",
+      "url": "https://www.marketwatch.com/story/the-u-s-proposed-a-definition-of-ultraprocessed-foods-and-it-puts-most-whole-grain-breads-in-the-same-category-as-soda-473873de?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-04T18:16:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "33m ago",
+      "timeLabel": "33m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Knowing what foods are highly processed could help Americans make healthier choices, but the proposed policy falls short"
+    },
+    {
+      "title": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+      "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T18:14:43+00:00",
+      "daysAgo": 0,
+      "timeAgo": "35m ago",
+      "timeLabel": "35m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang."
+    },
+    {
+      "title": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
       "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-04T09:32:06+00:00",
+      "publishedAt": "2026-12-04T17:33:51+00:00",
       "daysAgo": 0,
-      "timeAgo": "20m ago",
-      "timeLabel": "20m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -283,56 +363,12 @@
       "summaryEn": "ChatGPT-maker OpenAI is falling behind internal revenue targets for its fourth quarter, according to the WSJ, which could weigh on a potential 2027 IPO."
     },
     {
-      "title": "Nasdaq futures drop 2.5% as OpenAI reportedly struggles to meet revenue targets: Live updates",
-      "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+      "title": "S&P 500 changes are coming. These companies are top picks to join the index.",
+      "url": "https://www.marketwatch.com/story/s-p-500-changes-are-coming-these-companies-are-top-picks-to-join-the-index-249c9678?mod=mw_rss_topstories",
       "sources": [
-        "CNBC World & Geopolitics"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-04T09:29:37+00:00",
-      "daysAgo": 0,
-      "timeAgo": "23m ago",
-      "timeLabel": "23m ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Wall Street Journal reported that OpenAI was struggling to meet its internal revenue targets for the fourth quarter."
-    },
-    {
-      "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
-      "url": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T09:07:43+00:00",
-      "daysAgo": 0,
-      "timeAgo": "45m ago",
-      "timeLabel": "45m ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "London's FTSE 100 has outpaced the Nasdaq-100 as investors look for a defense against market volatility."
-    },
-    {
-      "title": "Indonesia’s sovereign wealth fund courts global investors across strategic sectors",
-      "url": "https://www.cnbc.com/2026/12/04/indonesia-sovereign-wealth-fund-investment.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T08:38:40+00:00",
+      "publishedAt": "2026-12-04T17:01:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -346,15 +382,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indonesia's sovereign wealth fund Danantara is in talks over $20 billion worth of digital infrastructure projects, an executive told CNBC."
+      "summaryEn": "Cheniere Energy, Astera Labs and Atlassian are among the large eligible contenders."
     },
     {
-      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+      "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
+      "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5?mod=mw_rss_topstories",
       "sources": [
-        "ECB Press & Speeches"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-04T08:15:00+00:00",
+      "publishedAt": "2026-12-04T17:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“She had unmonitored access to their entire estate but denied taking anything.”"
+    },
+    {
+      "title": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint",
+      "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T16:56:13+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -368,15 +426,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Institutional brief (ECB Press & Speeches): Boris Vujčić: The AI opportunity for the euro area and the ECB. Directly impacts G8 rate pricing and cross-currency liquidity."
+      "summaryEn": "Russia has accused European governments of discussing plans to blockade and potentially annex Kaliningrad."
     },
     {
-      "title": "Nvidia’s stock is ‘attractive,’ and SK Hynix isn’t headed for the collapse markets are pricing in, says early AI investor",
-      "url": "https://www.marketwatch.com/story/nvidias-stock-is-attractive-and-sk-hynix-isnt-headed-for-the-collapse-markets-are-pricing-in-says-early-ai-investor-ad22a31e?mod=mw_rss_topstories",
+      "title": "Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings",
+      "url": "https://www.cnbc.com/2026/12/04/trump-jensen-huang-nvidia-china.html",
       "sources": [
-        "MarketWatch Top Stories"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-04T08:11:00+00:00",
+      "publishedAt": "2026-12-04T16:50:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -390,7 +448,255 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Stephen Yiu is still betting on AI infrastructure stocks in his Blue Whale Growth Fund, even as the market and investors have wobbled."
+      "summaryEn": "Nvidia CEO Jensen Huang was grilled by senators about his affair with a suspected Chinese spy whose company is under investigation for possible chip diversion."
+    },
+    {
+      "title": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
+      "url": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-04T16:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“He said I’m treating a conversation we had 10 years ago as a contract.”"
+    },
+    {
+      "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+      "sources": [
+        "CNBC Economy & Central Banks",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T15:52:20+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower."
+    },
+    {
+      "title": "Bitcoin sell-off tests Trump Media’s new $200 million loan",
+      "url": "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T15:02:30+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bitcoin's plunge exposed a risk in Trump Media's newly refinanced debt, where one of the lenders could liquidate the bitcoin backing a $200 million loan."
+    },
+    {
+      "title": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth",
+      "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+      "sources": [
+        "CNBC Economy & Central Banks",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T13:57:27+00:00",
+      "daysAgo": 0,
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The OECD raised its global growth forecast Friday, but warned inflation, high debt and financial market risks could test an increasingly thin economic cushion."
+    },
+    {
+      "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is ‘too cozy’ with China",
+      "url": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T13:39:52+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Sen. Kevin Cramer told CNBC that Nvidia CEO Jensen Huang downplayed the risks of doing business with China, as lawmakers scrutinize U.S. chip export controls."
+    },
+    {
+      "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-04T13:25:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Trump said the pair discussed the economy and the labor market."
+    },
+    {
+      "title": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
+      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T12:26:31+00:00",
+      "daysAgo": 0,
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17."
+    },
+    {
+      "title": "Five staff at Russian nuclear arms research facility killed in unspecified incident",
+      "url": "https://www.cnbc.com/2026/12/04/five-staff-at-russian-nuclear-arms-research-facility-killed-in-unspecified-incident.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T10:46:12+00:00",
+      "daysAgo": 0,
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The incident occurred on Thursday evening at the Russian Federal Nuclear Centre, which is located in Sarov."
+    },
+    {
+      "title": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
+      "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-04T09:46:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "9h ago",
+      "timeLabel": "9h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "AI will reshape millions of roles by 2032, while 64% of workers may need training to keep pace with changing job demands."
+    },
+    {
+      "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
+      "url": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T09:07:43+00:00",
+      "daysAgo": 0,
+      "timeAgo": "9h ago",
+      "timeLabel": "9h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "London's FTSE 100 has outpaced the Nasdaq-100 as investors look for a defense against market volatility."
+    },
+    {
+      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+      "sources": [
+        "ECB Press & Speeches"
+      ],
+      "publishedAt": "2026-12-04T08:15:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Institutional brief (ECB Press & Speeches): Boris Vujčić: The AI opportunity for the euro area and the ECB. Directly impacts G8 rate pricing and cross-currency liquidity."
     },
     {
       "title": "U.S. soldiers' accounts reportedly dispute Army findings on deadly Iranian drone strike in Kuwait",
@@ -400,8 +706,8 @@
       ],
       "publishedAt": "2026-12-04T06:57:20+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -422,8 +728,8 @@
       ],
       "publishedAt": "2026-12-04T06:55:42+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -444,8 +750,8 @@
       ],
       "publishedAt": "2026-12-04T06:19:31+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -467,8 +773,8 @@
       ],
       "publishedAt": "2026-12-04T06:03:37+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -482,249 +788,6 @@
       "summaryEn": "India's retail inflation in October reached 6.09%, and several economists expect it to remain elevated at this level till mid-2027."
     },
     {
-      "title": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
-      "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T05:17:33+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Golf has long had a tenuous relationship with Beijing, which has sought to build international champions while restricting golf course development."
-    },
-    {
-      "title": "Traders are placing multimillion-dollar bets on a year-end stock market melt-up, Susquehanna says",
-      "url": "https://www.cnbc.com/2026/12/04/traders-bets-stock-market-gains-susquehanna.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T04:57:36+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Options traders are piling into bullish bets on U.S. equities, positioning for a year-end rally as underinvested hedge funds may scramble to catch up."
-    },
-    {
-      "title": "Anthropic is getting fast-tracked into the Nasdaq-100 just weeks after its market debut",
-      "url": "https://www.marketwatch.com/story/anthropic-is-getting-fast-tracked-into-the-nasdaq-100-just-weeks-after-its-market-debut-f235a13e?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-04T02:34:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Anthropic’s stock has been on a tear, and index inclusion is the latest bit of good news for investors."
-    },
-    {
-      "title": "Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies",
-      "url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T01:49:17+00:00",
-      "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Anthropic will join the Nasdaq-100 Index in December under an accelerated inclusion process for newly listed companies, Nasdaq said."
-    },
-    {
-      "title": "Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.",
-      "url": "https://www.marketwatch.com/story/i-found-three-magic-beans-to-grow-my-finances-warren-buffett-would-approve-1b53e22f?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-04T01:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Oracle of Omaha famously liked fast food, but he took a slow approach to finance."
-    },
-    {
-      "title": "Nvidia’s Jensen Huang is under fire and AI volatility is rising. Here’s how exposed the S&P 500 really is.",
-      "url": "https://www.marketwatch.com/story/nvidias-jensen-huang-is-battling-to-defend-his-stewardship-over-the-ai-ecosystem-and-heres-how-exposed-the-s-p-500-really-is-d5330984?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-04T00:17:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "9h ago",
-      "timeLabel": "9h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Roughly $4 out of every $10 in the S&P 500 is riding directly on the AI buildout, according to one estimate"
-    },
-    {
-      "title": "Tesla’s annual meeting covers everything under the sun — except what investors care about most",
-      "url": "https://www.marketwatch.com/story/teslas-annual-meeting-covers-everything-under-the-sun-except-what-investors-care-about-most-867e9c4c?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-03T23:23:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Elon Musk discusses robot hands, “magic cats” and the Cybercab, but the company doesn’t share much new detail on SpaceX merger prospects."
-    },
-    {
-      "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
-      "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-03T23:15:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "“She had unmonitored access to their entire estate but denied taking anything.”"
-    },
-    {
-      "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-      "sources": [
-        "CNBC Economy & Central Banks",
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-03T22:50:01+00:00",
-      "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Trump said the pair discussed the economy and the labor market."
-    },
-    {
-      "title": "GameStop is auctioning off ‘the most important videogame collection in history’ — and critics are angry",
-      "url": "https://www.marketwatch.com/story/gamestop-is-auctioning-off-the-most-important-videogame-collection-in-history-and-critics-are-angry-e4ffabf0?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-03T22:45:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "GameStop has put a vast collection of consoles, games and other gear up for auction on eBay. As bids reach $100 million, some fans say the collection belongs in a museum instead."
-    },
-    {
-      "title": "Hackers could steal your data and unlock it years later — unless a Y2K-style tech overhaul happens",
-      "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-03T22:26:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AI is coming for encryption, and the fix will be costly."
-    },
-    {
       "title": "‘You sold out your country’: Six takeaways from the Nvidia CEO’s Senate hearing",
       "url": "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html",
       "sources": [
@@ -732,8 +795,8 @@
       ],
       "publishedAt": "2026-12-03T22:08:09+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -754,8 +817,8 @@
       ],
       "publishedAt": "2026-12-03T21:28:10+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "21h ago",
+      "timeLabel": "21h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -775,9 +838,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-03T18:01:31+00:00",
-      "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -791,63 +854,15 @@
       "summaryEn": "Nvidia chips were used to train an Iranian-owned satellite's AI, according to documents reviewed by CNBC. The satellite targeted U.S. military bases."
     },
     {
-      "title": "How the U.S. crackdown on China is reshaping the market for Nvidia’s chips",
-      "url": "https://www.cnbc.com/2026/12/03/nvidia-china-chip-access-rules.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-03T14:48:20+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New U.S. rules restrict remote access to advanced Nvidia computing power by Chinese companies."
-    },
-    {
-      "title": "What will happen to Warren Buffett’s $158 billion fortune?",
-      "url": "https://www.cnbc.com/2026/12/03/what-will-happen-to-warren-buffetts-158-billion-fortune.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-03T12:59:57+00:00",
-      "daysAgo": 0,
-      "timeAgo": "20h ago",
-      "timeLabel": "20h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Warren Buffett's estate plan sets up one of the largest philanthropic challenges in history: how to give away more than $158 billion on a short timeline."
-    },
-    {
       "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
       "sources": [
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-12-02T15:00:00+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -885,28 +900,6 @@
         }
       ],
       "summaryEn": "North Korean and Chinese leaders called for stronger collaboration and closer ties as Beijing seeks to pull the reclusive world power closer to its orbit."
-    },
-    {
-      "title": "ECB publishes new digital euro progress report",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
-      "sources": [
-        "ECB Press & Speeches"
-      ],
-      "publishedAt": "2026-12-02T09:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Institutional brief (ECB Press & Speeches): ECB publishes new digital euro progress report. Directly impacts G8 rate pricing and cross-currency liquidity."
     }
   ]
 }
