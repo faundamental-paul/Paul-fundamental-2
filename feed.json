@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:50:05.780275+00:00",
+  "updatedAt": "2026-12-06T08:38:23.142651+00:00",
   "storyCount": 40,
   "stories": [
     {
@@ -8,7 +8,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.424221+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672745+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -30,7 +30,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.424182+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672715+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -56,7 +56,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.424133+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672676+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -78,7 +78,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.424075+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672622+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -100,7 +100,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.424031+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672588+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -122,7 +122,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.423992+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672547+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -148,7 +148,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.423948+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672507+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -170,7 +170,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.423901+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672469+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -192,7 +192,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.423852+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672432+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -214,7 +214,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T00:50:06.423736+00:00",
+      "publishedAt": "2026-12-06T08:38:23.672330+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -231,6 +231,50 @@
       "summaryEn": "NORTH AMERICA: BAAJA would raise data centre development costs, but its broader benefits could outweigh them. Transmission projects stand to gain the most from faster permitting, followed by other energy projects and gas pipelines"
     },
     {
+      "title": "From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk",
+      "url": "https://www.cnbc.com/2026/12/06/cyber-attacks-health-pharma-patients.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T06:00:01+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "A growing list of healthcare cyber breaches this year shows how often sensitive patient records can end up in hackers’ hands, even when operations keep running."
+    },
+    {
+      "title": "AI is changing engineering’s grunt work. Could that help solve its skills shortage?",
+      "url": "https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T06:00:01+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The increasing use of technologies like AI, drones and digital twins is changing the engineering profession."
+    },
+    {
       "title": "Jensen Huang’s Senate performance was revealing — but not because of his answers",
       "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
       "sources": [
@@ -238,8 +282,8 @@
       ],
       "publishedAt": "2026-12-05T22:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -260,8 +304,8 @@
       ],
       "publishedAt": "2026-12-05T20:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -282,8 +326,8 @@
       ],
       "publishedAt": "2026-12-05T19:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -304,8 +348,8 @@
       ],
       "publishedAt": "2026-12-05T18:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "14h ago",
+      "timeLabel": "14h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -326,8 +370,8 @@
       ],
       "publishedAt": "2026-12-05T17:47:58+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "14h ago",
+      "timeLabel": "14h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -348,8 +392,8 @@
       ],
       "publishedAt": "2026-12-05T16:58:33+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "15h ago",
+      "timeLabel": "15h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -370,8 +414,8 @@
       ],
       "publishedAt": "2026-12-05T16:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
+      "timeAgo": "16h ago",
+      "timeLabel": "16h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -392,8 +436,8 @@
       ],
       "publishedAt": "2026-12-05T16:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
+      "timeAgo": "16h ago",
+      "timeLabel": "16h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -414,8 +458,8 @@
       ],
       "publishedAt": "2026-12-05T15:23:35+00:00",
       "daysAgo": 0,
-      "timeAgo": "9h ago",
-      "timeLabel": "9h ago",
+      "timeAgo": "17h ago",
+      "timeLabel": "17h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -436,8 +480,8 @@
       ],
       "publishedAt": "2026-12-05T14:45:08+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "17h ago",
+      "timeLabel": "17h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -458,8 +502,8 @@
       ],
       "publishedAt": "2026-12-05T14:09:31+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "18h ago",
+      "timeLabel": "18h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -480,8 +524,8 @@
       ],
       "publishedAt": "2026-12-05T14:01:44+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "18h ago",
+      "timeLabel": "18h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -502,8 +546,8 @@
       ],
       "publishedAt": "2026-12-05T14:00:27+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "18h ago",
+      "timeLabel": "18h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -524,8 +568,8 @@
       ],
       "publishedAt": "2026-12-05T13:31:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -546,8 +590,8 @@
       ],
       "publishedAt": "2026-12-05T13:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -568,8 +612,8 @@
       ],
       "publishedAt": "2026-12-05T13:24:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -590,8 +634,8 @@
       ],
       "publishedAt": "2026-12-05T13:21:15+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -612,8 +656,8 @@
       ],
       "publishedAt": "2026-12-05T13:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -634,8 +678,8 @@
       ],
       "publishedAt": "2026-12-05T12:15:49+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -656,8 +700,8 @@
       ],
       "publishedAt": "2026-12-05T12:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -671,37 +715,15 @@
       "summaryEn": "Nvidia's Jensen Huang has been a champion of open-source AI. His scandal has the community concerned about the technology's future."
     },
     {
-      "title": "U.S. F-16 pilot in good condition after fighter downed near Iran, U.S. military says",
-      "url": "https://www.cnbc.com/2026/12/05/us-pilot-in-good-condition-after-jet-downed-near-iran-us-military.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T08:21:56+00:00",
-      "daysAgo": 0,
-      "timeAgo": "16h ago",
-      "timeLabel": "16h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Centcom said the F-16 pilot was rescued following an emergency ejection near the coast of Oman, adding that the incident was under investigation."
-    },
-    {
       "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
       "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T06:00:01+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -725,9 +747,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T06:00:01+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -747,9 +769,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T03:02:33+00:00",
-      "daysAgo": 0,
-      "timeAgo": "21h ago",
-      "timeLabel": "21h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -871,28 +893,6 @@
         }
       ],
       "summaryEn": "Trump said the pair discussed the economy and the labor market."
-    },
-    {
-      "title": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
-      "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-12-04T09:46:44+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AI will reshape millions of roles by 2032, while 64% of workers may need training to keep pace with changing job demands."
     }
   ]
 }
