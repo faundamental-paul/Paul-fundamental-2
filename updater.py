@@ -154,60 +154,47 @@ def generate_ai_currency_profiles(stories):
         for s in stories[:30]
     ])
 
-    prompt = f"""You are a senior G8 institutional FX macro strategist (like ING Research / Bloomberg Economics).
-Analyze the latest live G8 wire headlines below and produce an updated fundamental assessment in ENGLISH for all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.
+    prompt = (
+        "You are a senior G8 institutional FX macro strategist (like ING Research / Bloomberg Economics).\n"
+        "Analyze the latest live G8 wire headlines below and produce an updated fundamental assessment in ENGLISH for all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.\n\n"
+        f"LATEST WIRE HEADLINES:\n{headlines_text}\n\n"
+        "Return ONLY valid JSON matching this exact schema:\n"
+        '{"regime": "RISK-OFF" or "RISK-ON", "profiles": {"USD": {"baseBias": "BULLISH" or "BEARISH", "tagline": "1-sentence executive summary", "reasons": [{"title": "1. Central Bank & Interest Rates (Driver #1)", "text": "2 concise sentences"}, {"title": "2. Labor Market, Inflation & Growth", "text": "2 concise sentences"}, {"title": "3. Risk Regime, Commodities & Geopolitics", "text": "2 concise sentences"}, {"title": "4. Divergence & Institutional Positioning", "text": "2 concise sentences"}], "flipRisk": "1-2 sentences on invalidation", "bestPairs": "Top 3 cleanest FX pairs"}}}\n'
+        "Include all 8 keys inside profiles: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD."
+    )
 
-LATEST WIRE HEADLINES:
-{headlines_text}
+    for model_name in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+        try:
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            body = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": 0.25,
+                    "responseMimeType": "application/json"
+                }
+            }).encode("utf-8")
 
-Return ONLY valid JSON (no markdown fences) matching this exact schema:
-{{
-  "regime": "RISK-OFF" or "RISK-ON",
-  "profiles": {{
-    "USD": {{
-      "baseBias": "BULLISH" or "BEARISH",
-      "tagline": "1-sentence executive summary of why USD is currently bullish or bearish",
-      "reasons": [
-        {{"title": "1. Central Bank & Interest Rates (Driver #1)", "text": "2 concise sentences on Fed rate path, OIS pricing, governor speeches, and 2Y yields."}},
-        {{"title": "2. Labor Market, Inflation & Growth", "text": "2 concise sentences on employment, wages, CPI/PCE, and GDP/PMI."}},
-        {{"title": "3. Risk Regime, Commodities & Geopolitics", "text": "2 concise sentences on Risk-On/Risk-Off flows, oil/commodities, tariffs, or political risks."}},
-        {{"title": "4. Divergence & Institutional Positioning", "text": "2 concise sentences on relative strength vs other G8 peers and CFTC positioning."}}
-      ],
-      "flipRisk": "1-2 sentences on what exact data or event would flip this currency's bias.",
-      "bestPairs": "Top 3 cleanest FX pairs (e.g., AUD/USD Short • EUR/USD Short • NZD/USD Short)"
-    }}
-  }}
-}}
-Include all 8 keys inside "profiles": USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD."""
+            req = urllib.request.Request(
+                endpoint,
+                data=body,
+                headers={"Content-Type": "application/json"},
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
 
-    try:
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-        body = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.25,
-                "responseMimeType": "application/json"
-            }
-        }).encode("utf-8")
+            text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if text_out.startswith("
+```"):
+                lines = text_out.splitlines()
+                text_out = "\n".join(lines[1:-1]).strip()
 
-        req = urllib.request.Request(
-            endpoint,
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=35) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
-
-        text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-        text_out = re.sub(r"^
-```json\s*|\s*```$", "", text_out).strip()
-        parsed = json.loads(text_out)
-        if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
-            print("AI Agent successfully synthesized updated G8 currency profiles!")
-            return parsed
-    except Exception as exc:
-        print(f"AI Agent synthesis warning: {exc}")
+            parsed = json.loads(text_out)
+            if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
+                print(f"AI Agent ({model_name}) successfully synthesized updated G8 currency profiles!")
+                return parsed
+        except Exception as exc:
+            print(f"AI Agent ({model_name}) warning: {exc}")
 
     return None
 
