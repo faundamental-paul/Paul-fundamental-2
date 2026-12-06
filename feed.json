@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T08:38:23.142651+00:00",
+  "updatedAt": "2026-12-06T17:43:06.861410+00:00",
   "storyCount": 40,
   "stories": [
     {
@@ -8,7 +8,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672745+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299680+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -30,7 +30,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672715+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299631+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -56,7 +56,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672676+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299568+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -78,7 +78,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672622+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299476+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -100,7 +100,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672588+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299417+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -122,7 +122,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672547+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299368+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -148,7 +148,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672507+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299313+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -170,7 +170,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672469+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299250+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -192,7 +192,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672432+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299189+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -214,7 +214,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-06T08:38:23.672330+00:00",
+      "publishedAt": "2026-12-06T17:43:07.299035+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -231,6 +231,293 @@
       "summaryEn": "NORTH AMERICA: BAAJA would raise data centre development costs, but its broader benefits could outweigh them. Transmission projects stand to gain the most from faster permitting, followed by other energy projects and gas pipelines"
     },
     {
+      "title": "Don’t sleep on the stock market today. Trading will go on for 23 hours.",
+      "url": "https://www.marketwatch.com/story/dont-sleep-on-the-stock-market-today-trading-will-go-on-for-23-hours-635fd7a9?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T17:32:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "11m ago",
+      "timeLabel": "11m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "MarketWatch looks behind the curtain for a peek at what overnight trading already looks like for individual investors."
+    },
+    {
+      "title": "Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.",
+      "url": "https://www.marketwatch.com/story/i-found-three-magic-beans-to-grow-my-finances-warren-buffett-would-approve-1b53e22f?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T17:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "13m ago",
+      "timeLabel": "13m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Oracle of Omaha famously liked fast food, but he took a slow approach to finance."
+    },
+    {
+      "title": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms",
+      "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T17:21:36+00:00",
+      "daysAgo": 0,
+      "timeAgo": "21m ago",
+      "timeLabel": "21m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Schumer's retirement will set off a rare open primary to replace him in New York."
+    },
+    {
+      "title": "Drone strikes Riyadh's Faisaliah Tower, no injuries reported",
+      "url": "https://www.cnbc.com/2026/12/06/drone-strikes-riyadhs-faisaliah-tower-no-injuries-reported.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T16:45:41+00:00",
+      "daysAgo": 0,
+      "timeAgo": "57m ago",
+      "timeLabel": "57m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "A Reuters reporter saw a drone flying low over Riyadh before exploding against the east-facing facade of the Faisaliah Tower."
+    },
+    {
+      "title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
+      "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T16:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“Combined, our accounts generate about $4,000 a month in bond and money-market interest.”"
+    },
+    {
+      "title": "Jensen Huang’s Senate performance was revealing — but not because of his answers",
+      "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T16:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled."
+    },
+    {
+      "title": "AI is changing the labor market — even if it’s not killing jobs",
+      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "sources": [
+        "CNBC Economy & Central Banks",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T15:06:45+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time."
+    },
+    {
+      "title": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
+      "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T14:19:33+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows."
+    },
+    {
+      "title": "Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates",
+      "url": "https://www.marketwatch.com/story/stocks-face-two-big-headaches-fresh-ai-doubts-and-the-feds-next-decision-on-interest-rates-2a3b6a5c?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T14:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "AI’s giant role in markets and the economy mean it has big implications on the job market, inflation and interest rates."
+    },
+    {
+      "title": "U.S. dollar rally faces a major test as the Fed and a key inflation report loom",
+      "url": "https://www.marketwatch.com/story/u-s-dollar-rally-faces-a-major-test-as-the-fed-and-a-key-inflation-report-loom-ee34db5d?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T13:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The dollar is at its highest level since March 2025. Here’s why the rally might not be over yet."
+    },
+    {
+      "title": "Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.",
+      "url": "https://www.marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-06T12:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Earnings are due from Adobe and Broadcom this week."
+    },
+    {
+      "title": "Thousands gather on Sydney's Bondi Beach for anniversary of deadly attack",
+      "url": "https://www.cnbc.com/2026/12/06/thousands-gather-in-sydney-for-anniversary-of-deadly-attack.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T11:30:31+00:00",
+      "daysAgo": 0,
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Two attackers, who police say were inspired by Islamic State, killed 15 on Bondi Beach in Sydney on December 14 last year prompting reforms of gun laws."
+    },
+    {
+      "title": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+      "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-06T10:24:14+00:00",
+      "daysAgo": 0,
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "They said their researchers separately found weaknesses in some of the cryptography that protects the internet while testing unreleased AI models."
+    },
+    {
       "title": "From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk",
       "url": "https://www.cnbc.com/2026/12/06/cyber-attacks-health-pharma-patients.html",
       "sources": [
@@ -238,8 +525,8 @@
       ],
       "publishedAt": "2026-12-06T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -260,8 +547,8 @@
       ],
       "publishedAt": "2026-12-06T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -275,15 +562,15 @@
       "summaryEn": "The increasing use of technologies like AI, drones and digital twins is changing the engineering profession."
     },
     {
-      "title": "Jensen Huang’s Senate performance was revealing — but not because of his answers",
-      "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
+      "title": "Nvidia's 10-Q delay adds to investor anxiety over Huang testimony",
+      "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
       "sources": [
-        "MarketWatch Top Stories"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-05T22:00:00+00:00",
+      "publishedAt": "2026-12-05T21:18:36+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "20h ago",
+      "timeLabel": "20h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -294,7 +581,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled."
+      "summaryEn": "Investors are anxious to see whether Nvidia CEO Jensen Huang's congressional testimony lines up with the official accounting."
     },
     {
       "title": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
@@ -304,8 +591,8 @@
       ],
       "publishedAt": "2026-12-05T20:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "21h ago",
+      "timeLabel": "21h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -326,8 +613,8 @@
       ],
       "publishedAt": "2026-12-05T19:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "13h ago",
-      "timeLabel": "13h ago",
+      "timeAgo": "22h ago",
+      "timeLabel": "22h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -341,147 +628,15 @@
       "summaryEn": "“His sister, 50, still lives at home and has never paid for rent, utilities or groceries.”"
     },
     {
-      "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
-      "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T18:00:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "“She had unmonitored access to their entire estate but denied taking anything.”"
-    },
-    {
-      "title": "Warren Buffett buried in 'small ceremony,' according to the AP",
-      "url": "https://www.cnbc.com/2026/12/05/warren-buffett-buried-in-small-ceremony-according-to-the-ap.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T17:47:58+00:00",
-      "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Warren Buffett was buried Thursday in a \"small ceremony,\" his son Howard told the Associated Press."
-    },
-    {
-      "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
-      "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T16:58:33+00:00",
-      "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it."
-    },
-    {
-      "title": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
-      "url": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T16:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "16h ago",
-      "timeLabel": "16h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "“He said I’m treating a conversation we had 10 years ago as a contract.”"
-    },
-    {
-      "title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
-      "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T16:01:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "16h ago",
-      "timeLabel": "16h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "“Combined, our accounts generate about $4,000 a month in bond and money-market interest.”"
-    },
-    {
-      "title": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
-      "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T15:23:35+00:00",
-      "daysAgo": 0,
-      "timeAgo": "17h ago",
-      "timeLabel": "17h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bitcoin appears to be facing an existential crisis from the threat of artificial intelligence cracking its encryption and it's not letting up over the weekend."
-    },
-    {
       "title": "British spy chief warns of AI's 'catastrophic risks' and cyber disruption ahead",
       "url": "https://www.cnbc.com/2026/12/05/british-spy-chief-warns-of-ai-catastrophic-risks-cyber-disruption.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T14:45:08+00:00",
-      "daysAgo": 0,
-      "timeAgo": "17h ago",
-      "timeLabel": "17h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -495,37 +650,15 @@
       "summaryEn": "AI may be used to develop chemical, biological or autonomous weapons, attacks on critical infrastructure and cryptography that underpins the economy, she said."
     },
     {
-      "title": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis towards Riyadh region",
-      "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T14:09:31+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Saudi Arabia's civil defense issued an alert warning of potential danger in the area, followed shortly by a second message saying the danger had passed."
-    },
-    {
       "title": "I bought a house for $12,000 in rural Japan: I ‘found a place and a feeling I didn’t want to leave’",
       "url": "https://www.cnbc.com/i-bought-a-house-for-12000-in-rural-japan/",
       "sources": [
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T14:01:44+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -545,9 +678,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T14:00:27+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -561,81 +694,15 @@
       "summaryEn": "Bitcoin’s 50-day moving average fell below its 200-day on Friday after the cryptocurrency fell below the $50k mark."
     },
     {
-      "title": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
-      "url": "https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T13:31:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "From TSMC to two under-the-radar Japanese robotics companies, here is how one money manager is playing the physical AI buildout."
-    },
-    {
-      "title": "Moderate drinkers live longer, a new study shows. But it might have more to do with wealth than wine.",
-      "url": "https://www.marketwatch.com/story/moderate-drinkers-live-longer-a-new-study-shows-but-it-might-have-more-to-do-with-wealth-than-wine-6a13dd58?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T13:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "A new study that found moderate drinkers have a lower risk of death hasn’t ended the debate over alcohol’s purported health benefits."
-    },
-    {
-      "title": "Here’s what lies ahead for Berkshire Hathaway after the passing of Warren Buffett, legendary investor and MarketWatch fan",
-      "url": "https://www.marketwatch.com/story/heres-what-lies-ahead-for-berkshire-hathaway-after-the-passing-of-warren-buffett-legendary-investor-and-marketwatch-fan-302e0a6f?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T13:24:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Also in Weekend Reads: What’s ahead for the Nvidia saga, cybersecurity ups and downs, and advice from the Moneyist."
-    },
-    {
-      "title": "An Army firing squad is set to execute Nidal Hasan for fatally shooting 13 at Fort Hood",
-      "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-army-firing-squad-fort-hood-shooting.html",
+      "title": "Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show",
+      "url": "https://www.cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-05T13:21:15+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
+      "publishedAt": "2026-12-05T13:52:30+00:00",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -646,29 +713,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The execution is scheduled to take place at 1 p.m. CST at the Texas military base in front of around 70 witnesses, including family members of the victims."
-    },
-    {
-      "title": "AI is changing the labor market — even if it’s not killing jobs",
-      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-12-05T13:00:01+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time."
+      "summaryEn": "During his testimony, Huang told House lawmakers \"I do not recall\" nearly 140 times, and \"I don't know,\" more than 120 times, according to the transcript."
     },
     {
       "title": "Hormuz disruption has cost Qatar 'billions and billions of dollars,' energy minister tells CNBC",
@@ -677,9 +722,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T12:15:49+00:00",
-      "daysAgo": 0,
-      "timeAgo": "20h ago",
-      "timeLabel": "20h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -699,9 +744,9 @@
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T12:00:01+00:00",
-      "daysAgo": 0,
-      "timeAgo": "20h ago",
-      "timeLabel": "20h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -785,28 +830,6 @@
       "summaryEn": "Highlights of the transcript from Nvidia CEO Jensen Huang's closed-door House testimony"
     },
     {
-      "title": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-      "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T00:09:30+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Nvidia said in a filing that it won’t be able to submit its quarterly earnings statement on time with the SEC."
-    },
-    {
       "title": "Federal Reserve Board announces approval of application by First Bancorp",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
       "sources": [
@@ -835,9 +858,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-12-04T15:52:20+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -857,9 +880,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-12-04T13:57:27+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -871,28 +894,6 @@
         }
       ],
       "summaryEn": "The OECD raised its global growth forecast Friday, but warned inflation, high debt and financial market risks could test an increasingly thin economic cushion."
-    },
-    {
-      "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-12-04T13:25:44+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Trump said the pair discussed the economy and the labor market."
     }
   ]
 }
