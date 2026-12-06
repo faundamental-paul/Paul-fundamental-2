@@ -7,14 +7,13 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 RSS_FEEDS = [
-    ("Trading Economics Macro Wire", "https://tradingeconomics.com/rss/news.aspx"),
     ("Google News Central Banks & FX (Live)", "https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22ING+Think%22+OR+%22forex%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
     ("Google News Geopolitics & Oil (Live)", "https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
-    ("FXStreet Live News", "https://www.fxstreet.com/rss/news"),
+    ("Google News Trading Economics & Macro", "https://news.google.com/rss/search?q=(site:tradingeconomics.com+OR+site:fxstreet.com+OR+%22Nonfarm+Payrolls%22+OR+%22CPI%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("ING Think FX & Macro", "https://think.ing.com/rss/"),
     ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("CNBC World & Geopolitics", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"),
-    ("Yahoo Finance Forex & Macro", "https://finance.yahoo.com/news/rssindex"),
+    ("MarketWatch Top Stories", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
     ("Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
     ("ECB Press & Speeches", "https://www.ecb.europa.eu/rss/press.html")
 ]
@@ -165,7 +164,34 @@ def generate_ai_currency_profiles(stories):
 
     fence = chr(96) * 3
 
-    for model_name in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+    # Auto-discover active Gemini models for this API key so it never hits 404
+    candidate_models = [
+        "gemini-2.5-flash",
+        "gemini-flash-latest",
+        "gemini-3-flash-preview",
+        "gemini-2.5-pro",
+        "gemini-pro-latest"
+    ]
+    try:
+        models_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        m_req = urllib.request.Request(models_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(m_req, timeout=15) as m_resp:
+            m_data = json.loads(m_resp.read().decode("utf-8"))
+        discovered = []
+        for m in m_data.get("models", []):
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "gemini" in name and "embedding" not in name and "vision" not in name:
+                discovered.append(name)
+        if discovered:
+            print(f"Discovered available Gemini models: {discovered[:6]}")
+            # Prefer flash models first for speed & free tier
+            flash_first = [x for x in discovered if "flash" in x] + [x for x in discovered if "flash" not in x]
+            candidate_models = flash_first[:6]
+    except Exception as m_exc:
+        print(f"Model discovery note: {m_exc}")
+
+    for model_name in candidate_models:
         try:
             endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
             body = json.dumps({
