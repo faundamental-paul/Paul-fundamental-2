@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T18:52:39.998500+00:00",
+  "updatedAt": "2026-12-06T00:50:05.780275+00:00",
   "storyCount": 40,
   "stories": [
     {
@@ -8,7 +8,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.397067+00:00",
+      "publishedAt": "2026-12-06T00:50:06.424221+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -30,7 +30,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.397036+00:00",
+      "publishedAt": "2026-12-06T00:50:06.424182+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -56,7 +56,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396993+00:00",
+      "publishedAt": "2026-12-06T00:50:06.424133+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -78,7 +78,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396946+00:00",
+      "publishedAt": "2026-12-06T00:50:06.424075+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -100,7 +100,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396910+00:00",
+      "publishedAt": "2026-12-06T00:50:06.424031+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -122,7 +122,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396876+00:00",
+      "publishedAt": "2026-12-06T00:50:06.423992+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -148,7 +148,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396819+00:00",
+      "publishedAt": "2026-12-06T00:50:06.423948+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -170,7 +170,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396779+00:00",
+      "publishedAt": "2026-12-06T00:50:06.423901+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -192,7 +192,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396739+00:00",
+      "publishedAt": "2026-12-06T00:50:06.423852+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -214,7 +214,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-05T18:52:40.396637+00:00",
+      "publishedAt": "2026-12-06T00:50:06.423736+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -236,10 +236,10 @@
       "sources": [
         "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-05T18:01:00+00:00",
+      "publishedAt": "2026-12-05T22:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "51m ago",
-      "timeLabel": "51m ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -253,6 +253,50 @@
       "summaryEn": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled."
     },
     {
+      "title": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
+      "url": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-05T20:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“I’ve read that this strategy is not always as successful as it sounds.”"
+    },
+    {
+      "title": "My husband covers his dad’s housing costs while his sister lives there rent-free. Can we evict her when their father dies?",
+      "url": "https://www.marketwatch.com/story/my-husband-60-maintains-his-dads-house-his-sister-lives-there-for-free-can-we-evict-her-when-their-father-dies-e8c33053?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-05T19:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“His sister, 50, still lives at home and has never paid for rent, utilities or groceries.”"
+    },
+    {
       "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
       "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5?mod=mw_rss_topstories",
       "sources": [
@@ -260,8 +304,8 @@
       ],
       "publishedAt": "2026-12-05T18:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "52m ago",
-      "timeLabel": "52m ago",
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -282,8 +326,8 @@
       ],
       "publishedAt": "2026-12-05T17:47:58+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -304,8 +348,8 @@
       ],
       "publishedAt": "2026-12-05T16:58:33+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -326,8 +370,8 @@
       ],
       "publishedAt": "2026-12-05T16:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -348,8 +392,8 @@
       ],
       "publishedAt": "2026-12-05T16:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -370,8 +414,8 @@
       ],
       "publishedAt": "2026-12-05T15:23:35+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "9h ago",
+      "timeLabel": "9h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -392,8 +436,8 @@
       ],
       "publishedAt": "2026-12-05T14:45:08+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -414,8 +458,8 @@
       ],
       "publishedAt": "2026-12-05T14:09:31+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -436,8 +480,8 @@
       ],
       "publishedAt": "2026-12-05T14:01:44+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -458,8 +502,8 @@
       ],
       "publishedAt": "2026-12-05T14:00:27+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "10h ago",
+      "timeLabel": "10h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -473,28 +517,6 @@
       "summaryEn": "Bitcoin’s 50-day moving average fell below its 200-day on Friday after the cryptocurrency fell below the $50k mark."
     },
     {
-      "title": "Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show",
-      "url": "https://www.cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-05T13:52:30+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "During his testimony, Huang told House lawmakers \"I do not recall\" nearly 140 times, and \"I don't know,\" more than 120 times, according to the transcript."
-    },
-    {
       "title": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
       "url": "https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
       "sources": [
@@ -502,8 +524,8 @@
       ],
       "publishedAt": "2026-12-05T13:31:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -524,8 +546,8 @@
       ],
       "publishedAt": "2026-12-05T13:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -546,8 +568,8 @@
       ],
       "publishedAt": "2026-12-05T13:24:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -568,8 +590,8 @@
       ],
       "publishedAt": "2026-12-05T13:21:15+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -583,28 +605,6 @@
       "summaryEn": "The execution is scheduled to take place at 1 p.m. CST at the Texas military base in front of around 70 witnesses, including family members of the victims."
     },
     {
-      "title": "Housing costs aren’t just a Gen Z problem — their parents also pay a price when young adults buy homes",
-      "url": "https://www.marketwatch.com/story/housing-costs-arent-just-a-gen-z-problem-their-parents-also-pay-a-price-when-young-adults-buy-homes-41dcd092?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-05T13:16:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Unexpected home expenses, and their impact on both homebuyers and their parents, is one area policymakers should look at closer"
-    },
-    {
       "title": "AI is changing the labor market — even if it’s not killing jobs",
       "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
       "sources": [
@@ -612,8 +612,8 @@
       ],
       "publishedAt": "2026-12-05T13:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "11h ago",
+      "timeLabel": "11h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -634,8 +634,8 @@
       ],
       "publishedAt": "2026-12-05T12:15:49+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -649,6 +649,28 @@
       "summaryEn": "The Energy Minister, who is also CEO of QatarEnergy, said key expansions are being delayed because equipment cannot be shipped through the Strait of Hormuz."
     },
     {
+      "title": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
+      "url": "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-05T12:00:01+00:00",
+      "daysAgo": 0,
+      "timeAgo": "12h ago",
+      "timeLabel": "12h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Nvidia's Jensen Huang has been a champion of open-source AI. His scandal has the community concerned about the technology's future."
+    },
+    {
       "title": "U.S. F-16 pilot in good condition after fighter downed near Iran, U.S. military says",
       "url": "https://www.cnbc.com/2026/12/05/us-pilot-in-good-condition-after-jet-downed-near-iran-us-military.html",
       "sources": [
@@ -656,8 +678,8 @@
       ],
       "publishedAt": "2026-12-05T08:21:56+00:00",
       "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
+      "timeAgo": "16h ago",
+      "timeLabel": "16h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -678,8 +700,8 @@
       ],
       "publishedAt": "2026-12-05T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "18h ago",
+      "timeLabel": "18h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -704,8 +726,8 @@
       ],
       "publishedAt": "2026-12-05T06:00:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "12h ago",
-      "timeLabel": "12h ago",
+      "timeAgo": "18h ago",
+      "timeLabel": "18h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -719,15 +741,37 @@
       "summaryEn": "Some consumers are opting in to \"granny core\" hobbies as a trade-off for more expensive leisure activities like traveling or eating at restaurants."
     },
     {
+      "title": "Huang transcript shows Nvidia CEO unaware of key company details, unsure why Megaspeed was blacklisted",
+      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-05T03:02:33+00:00",
+      "daysAgo": 0,
+      "timeAgo": "21h ago",
+      "timeLabel": "21h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Highlights of the transcript from Nvidia CEO Jensen Huang's closed-door House testimony"
+    },
+    {
       "title": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
       "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-05T00:09:30+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -747,9 +791,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-12-04T21:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "21h ago",
-      "timeLabel": "21h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -761,28 +805,6 @@
         }
       ],
       "summaryEn": "Federal Reserve Board announces approval of application by First Bancorp"
-    },
-    {
-      "title": "Bitcoin faces a race against time to prepare for quantum threat",
-      "url": "https://www.cnbc.com/2026/12/04/bitcoin-faces-a-race-against-time-to-prepare-for-quantum-threat.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T21:28:07+00:00",
-      "daysAgo": 0,
-      "timeAgo": "21h ago",
-      "timeLabel": "21h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The challenge for Bitcoin is not just cracking the quantum problem, but getting its decentralized community to agree on a solution and put it into action."
     },
     {
       "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
@@ -871,28 +893,6 @@
         }
       ],
       "summaryEn": "AI will reshape millions of roles by 2032, while 64% of workers may need training to keep pace with changing job demands."
-    },
-    {
-      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
-      "sources": [
-        "ECB Press & Speeches"
-      ],
-      "publishedAt": "2026-12-04T08:15:00+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Institutional brief (ECB Press & Speeches): Boris Vujčić: The AI opportunity for the euro area and the ECB. Directly impacts G8 rate pricing and cross-currency liquidity."
     }
   ]
 }
