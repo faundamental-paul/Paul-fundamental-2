@@ -163,6 +163,8 @@ def generate_ai_currency_profiles(stories):
         "Include all 8 keys inside profiles: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD."
     )
 
+    fence = chr(96) * 3
+
     for model_name in ["gemini-2.5-flash", "gemini-2.0-flash"]:
         try:
             endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
@@ -184,8 +186,7 @@ def generate_ai_currency_profiles(stories):
                 raw = json.loads(resp.read().decode("utf-8"))
 
             text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-            if text_out.startswith("
-```"):
+            if text_out.startswith(fence):
                 lines = text_out.splitlines()
                 text_out = "\n".join(lines[1:-1]).strip()
 
