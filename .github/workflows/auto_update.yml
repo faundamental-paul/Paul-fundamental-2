@@ -1,22 +1,33 @@
-name: Auto-Update G8 News Wire
+name: Auto-Update G8 AI Agent Wire
+
 on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   update-feed:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python updater.py
-      - run: |
-          git config user.name "G8-News-Bot"
-          git config user.email "bot@users.noreply.github.com"
+
+      - name: Run G8 AI Analyst & Wire Updater
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python updater.py
+
+      - name: Commit and push updated feed.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add feed.json
-          git commit -m "Update live G8 news feed" || exit 0
-          git push
+          git diff --quiet && git diff --staged --quiet || (git commit -m "AI Agent: update G8 wire and fundamental profiles" && git push)
