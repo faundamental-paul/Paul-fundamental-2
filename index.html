@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G8 Institutional News Wire — Central Banks, Geopolitics &amp; ING Research</title>
+  <title>G8 Institutional AI News Wire — Central Banks, Geopolitics &amp; ING Research</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,17 +49,17 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-500/30">
 
-  <!-- CLEAN HEADER — G8 ONLY NEWS WIRE -->
+  <!-- CLEAN HEADER — G8 AI AGENT NEWS WIRE -->
   <header class="sticky top-0 z-40 bg-[#060913]/95 backdrop-blur-xl border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-slate-950 font-black flex items-center justify-center text-xs shadow-lg">
-          G8 FX
+          G8 AI
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">G8 Institutional News Wire</h1>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
+            <span id="ai-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
               AUTO-DEDUP • 5M LIVE
             </span>
           </div>
@@ -81,7 +81,7 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- FILTER BAR: G8 CURRENCIES, TOPIC, HORIZON (SHORT/LONG TERM), WINDOW, IMPACT -->
+    <!-- FILTER BAR -->
     <section class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" id="asset-pills"></div>
@@ -129,10 +129,10 @@
       </div>
     </section>
 
-    <!-- EXECUTIVE CURRENCY VERDICT & REASONS PANEL (APPEARS WHEN CLICKING ANY G8 CURRENCY) -->
+    <!-- EXECUTIVE CURRENCY VERDICT & AI REASONS PANEL -->
     <section id="currency-reason-box" class="hidden bg-[#0B1120] border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-4"></section>
 
-    <!-- PURE NEWS WIRE STREAM (3 SQUARE CARDS PER ROW ON DESKTOP) -->
+    <!-- PURE NEWS WIRE STREAM -->
     <section id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
   </main>
@@ -157,9 +157,6 @@
       { code: 'CAD', label: '🇨🇦 CAD' }
     ];
 
-    // =========================================================================
-    // EXECUTIVE FUNDAMENTAL PROFILES IN ENGLISH (CENTRAL BANK, LABOR MARKET, INFLATION, YIELDS, RISK, GEOPOLITICS)
-    // =========================================================================
     const CURRENCY_PROFILES = {
       USD: {
         name: 'US Dollar',
@@ -428,6 +425,8 @@
 
     let NEWS_FEED = [...BASELINE_STORIES];
     let hasLoadedLiveFeed = false;
+    let ACTIVE_REGIME = 'RISK-OFF';
+    let AI_AGENT_ACTIVE = false;
 
     let activeAsset = 'ALL';
     let activeTopic = 'ALL';
@@ -656,8 +655,9 @@
                 VERDICT: ${verdictText}
               </span>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[11px] font-bold">
-                REGIME: RISK-OFF
+                REGIME: ${ACTIVE_REGIME}
               </span>
+              ${AI_AGENT_ACTIVE ? '<span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[11px] font-bold">🤖 GEMINI AI SYNTHESIS</span>' : ''}
             </div>
             <p class="text-xs sm:text-sm text-slate-300 italic">${profile.tagline}</p>
           </div>
@@ -667,7 +667,6 @@
           </button>
         </div>
 
-        <!-- 4 STRUCTURED PILLARS (CENTRAL BANK, LABOR MARKET & INFLATION, RISK REGIME & GEOPOLITICS, POSITIONING) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${profile.reasons.map(r => `
             <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 ${borderAccent}">
@@ -677,7 +676,6 @@
           `).join('')}
         </div>
 
-        <!-- LIVE LATEST CATALYST + FLIP RISK & PAIRS -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">
           <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 border-l-amber-400">
             <div class="font-mono text-xs font-extrabold uppercase text-amber-300">
@@ -748,7 +746,6 @@
         return `
           <article data-id="${n.id}" class="news-card cursor-pointer p-5 space-y-3.5">
             <div class="space-y-3">
-              <!-- Top Meta Row: Real Time + Horizon + Impact -->
               <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono">
                 <div class="flex items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${timeStr}</span>
@@ -757,26 +754,20 @@
                 <span class="px-2 py-0.5 rounded font-bold ${impStyle}">IMP ${n.impact}/10</span>
               </div>
 
-              <!-- Topic & Merged Sources -->
               <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
                 <span class="text-slate-300 font-semibold">${n.topicLabel}</span>
                 <span class="truncate text-right" title="${n.sources.join(' + ')}">Sources: ${n.sources.join(' + ')}</span>
               </div>
 
-              <!-- Headline -->
               <h2 class="text-base font-extrabold text-white leading-snug line-clamp-3">${n.title}</h2>
-
-              <!-- Full Article Narrative -->
               <p class="text-xs text-slate-200 leading-relaxed line-clamp-[10]">${n.summary}</p>
 
-              <!-- Cause Box -->
               <div class="bg-[#060913]/90 border border-slate-800/90 rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
                 <span class="font-mono font-bold text-amber-300 uppercase block mb-0.5">Cause of Move:</span>
                 <span class="line-clamp-3">${n.cause}</span>
               </div>
             </div>
 
-            <!-- Footer Impacts + Click Trigger -->
             <div class="space-y-2.5 pt-3 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5">
                 ${n.impacts.map(imp => {
@@ -810,7 +801,6 @@
 
     function openModal(item) {
       const modal = document.getElementById('detail-modal');
-
       document.getElementById('detail-modal-body').innerHTML = `
         <div class="space-y-5">
           <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
@@ -864,11 +854,30 @@
       const label = document.getElementById('sync-label');
       label.textContent = 'Syncing Live...';
 
-      // 1. Load feed.json generated by GitHub Actions bot if available
+      // 1. Load feed.json generated by GitHub Actions AI Agent if available
       try {
         const res = await fetch(`./feed.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
+          if (data.regime) ACTIVE_REGIME = data.regime;
+          if (data.aiPowered && data.currencyProfiles) {
+            AI_AGENT_ACTIVE = true;
+            const badge = document.getElementById('ai-status-badge');
+            if (badge) {
+              badge.textContent = '🤖 GEMINI AI AGENT • LIVE';
+              badge.className = 'px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[10px] font-bold';
+            }
+            Object.keys(data.currencyProfiles).forEach(code => {
+              if (CURRENCY_PROFILES[code] && data.currencyProfiles[code]) {
+                const aiP = data.currencyProfiles[code];
+                if (aiP.baseBias) CURRENCY_PROFILES[code].baseBias = aiP.baseBias;
+                if (aiP.tagline) CURRENCY_PROFILES[code].tagline = aiP.tagline;
+                if (Array.isArray(aiP.reasons) && aiP.reasons.length) CURRENCY_PROFILES[code].reasons = aiP.reasons;
+                if (aiP.flipRisk) CURRENCY_PROFILES[code].flipRisk = aiP.flipRisk;
+                if (aiP.bestPairs) CURRENCY_PROFILES[code].bestPairs = aiP.bestPairs;
+              }
+            });
+          }
           if (Array.isArray(data.stories)) {
             data.stories.forEach((st, idx) => {
               if (!st.title) return;
@@ -897,7 +906,7 @@
         }
       } catch (e) {}
 
-      // 2. Live Direct Browser RSS Wire (Trading Economics, FXStreet, Google News Live 24h, CNBC, Yahoo Finance, ING Think)
+      // 2. Live Direct Browser RSS Wire
       const LIVE_BROWSER_RSS = [
         { name: 'Trading Economics Wire', url: 'https://tradingeconomics.com/rss/news.aspx' },
         { name: 'FXStreet Live Wire', url: 'https://www.fxstreet.com/rss/news' },
