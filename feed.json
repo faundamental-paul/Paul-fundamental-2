@@ -1,442 +1,17 @@
 {
-  "updatedAt": "2026-12-07T07:50:48.720775+00:00",
-  "aiPowered": true,
+  "updatedAt": "2026-12-07T13:18:10.325920+00:00",
+  "aiPowered": false,
   "regime": "RISK-OFF",
-  "currencyProfiles": {
-    "USD": {
-      "baseBias": "BULLISH",
-      "tagline": "Hawkish Fed policy expectations and robust safe-haven demand heading into a critical central bank week underpin the greenback.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "Markets are pricing in an all-but-certain Federal Reserve rate hike this week alongside expectations of additional tightening in 2027. Despite political pressure for rate cuts, the Fed's hawkish stance maintains a wide interest rate differential advantage."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Recent payroll data showed a surprise drop in employment and weak wage growth, though unemployment fell primarily due to workforce exits. Inflation remains a central focus, with incoming data expected to keep officials vigilant."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "Geopolitical tensions in the Middle East and renewed supply concerns have lifted oil prices, supporting safe-haven flows into the dollar. Broad macro risk-off sentiment further reinforces the greenback's defensive appeal."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Markets are re-entering USD longs ahead of the FOMC decision, shrugging off the softer payroll print as a temporary hangover. Institutional positioning remains heavily tilted toward dollar strength relative to low-yielding peers."
-        }
-      ],
-      "flipRisk": "A dramatic dovish pivot by the Federal Reserve or a sharp, unexpected deterioration in US macro data that invalidates the hiking cycle.",
-      "bestPairs": "USD/JPY, USD/CHF, EUR/USD"
-    },
-    "EUR": {
-      "baseBias": "BEARISH",
-      "tagline": "Stagnant domestic growth and fragile industrial recoveries leave the single currency vulnerable to widening rate divergence.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "While some ECB officials hint at the possibility of further rate tightening, the broader policy trajectory struggles to match the aggressive hawkishness of the Federal Reserve. This ongoing policy divergence creates a persistent headwind for the euro."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "A sharp rebound in French industrial production may help avoid a fourth quarter of contraction, but deep-seated domestic demand weakness persists. Regional growth forecasts remain exceptionally anemic for the coming years."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "Energy market volatility and lingering geopolitical risks in Europe's periphery weigh heavily on regional economic sentiment. The broader risk-off environment dampens enthusiasm for pro-cyclical European assets."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Institutional accounts continue to favor US yields over European alternatives, keeping EUR/USD pressured near key support levels. Speculative positioning remains skewed toward selling rallies against the resilient US dollar."
-        }
-      ],
-      "flipRisk": "A sudden, aggressive hawkish pivot by the ECB combined with a sharp deterioration in US economic data.",
-      "bestPairs": "EUR/USD, EUR/GBP, EUR/JPY"
-    },
-    "GBP": {
-      "baseBias": "BEARISH",
-      "tagline": "Stagflationary domestic headwinds and persistent global risk-off dynamics undermine sterling's cyclical appeal.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Bank of England faces a difficult balancing act between persistent domestic price pressures and slowing economic momentum. Market pricing increasingly questions the room for further aggressive policy tightening."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "UK labor market indicators show signs of cooling, matching broader global trends of softening wage growth and constrained consumer demand. Economic growth prints remain sluggish, limiting domestic catalysts for the currency."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "As a high-beta G10 currency, sterling suffers during broader risk-off episodes and heightened geopolitical friction. Commodity price fluctuations add further volatility to the UK's terms of trade."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Institutional macro funds maintain short bias positioning on sterling against the US dollar and select European crosses. Yield differentials continue to favor USD-denominated assets over gilts."
-        }
-      ],
-      "flipRisk": "An unexpected upside surprise in UK inflation prints forcing the BoE into a more aggressive stance than currently priced.",
-      "bestPairs": "GBP/USD, EUR/GBP, GBP/AUD"
-    },
-    "JPY": {
-      "baseBias": "BEARISH",
-      "tagline": "Relentless yield differentials and global risk sentiment keep the Japanese yen anchored near historical lows.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Bank of Japan maintains an ultra-accommodative monetary policy stance relative to its major G8 peers. The vast yield gap between US Treasuries and Japanese Government Bonds continues to drive persistent capital outflows."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Domestic wage growth and consumer inflation in Japan remain subdued, offering the BOJ little urgency to alter its trajectory. Economic momentum stays modest, lacking strong domestic inflationary impulses."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "Higher global energy and commodity prices increase import costs for resource-dependent Japan, worsening the terms of trade. Despite occasional safe-haven demand, the dominant macro trend remains driven by yield hunting."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Macro funds continue to utilize the yen as a preferred funding currency in carry trade strategies. Institutional positioning remains heavily net-short on JPY across major crosses."
-        }
-      ],
-      "flipRisk": "Aggressive verbal intervention or direct FX market intervention by Japanese authorities alongside a sudden collapse in US yields.",
-      "bestPairs": "USD/JPY, EUR/JPY, AUD/JPY"
-    },
-    "CHF": {
-      "baseBias": "NEUTRAL",
-      "tagline": "Low domestic inflation and anchored SNB rates leave the Swiss franc caught between safe-haven flows and yield disadvantages.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Swiss National Bank is widely expected to keep its policy rate unchanged at 0% and maintain this setting throughout 2027. Underlying price pressures remain minimal, offering no fundamental case for an SNB rate hike."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Swiss inflation has printed slightly stronger than SNB projections in isolated instances, but overall levels remain exceptionally low. Economic growth is stable yet unspectacular, reflecting subdued global demand."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "Geopolitical strains and global equity market choppiness provide intermittent safe-haven demand for the franc. However, rising US yields frequently weigh on the currency against the dollar."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "The franc acts as a stable store of value, but zero-percent interest rates restrict its attractiveness for yield-seeking institutional accounts. Cross-currents between US rate expectations and European flows create rangebound trading."
-        }
-      ],
-      "flipRisk": "A severe escalation in European geopolitical instability triggering an overwhelming flight to Swiss safe-haven assets.",
-      "bestPairs": "USD/CHF, EUR/CHF, CHF/JPY"
-    },
-    "AUD": {
-      "baseBias": "BEARISH",
-      "tagline": "Softening regional growth dynamics and global trade friction weigh heavily on the growth-sensitive Australian dollar.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Reserve Bank of Australia faces mounting pressure as regional central banks adjust policy, keeping rate expectations finely balanced. Domestic economic cooling limits the scope for aggressive policy tightening."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Australian labor market indicators show signs of normalization, while domestic consumption absorbs cost-of-living pressures. Global growth deceleration directly impacts domestic sentiment and commodity demand."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "As a classic pro-cyclical currency, the Aussie suffers in the prevailing risk-off macro environment. Tariff threats and trade policy uncertainties add persistent friction to export-heavy valuations."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Institutional investors continue to trim long commodity-bloc exposure in favor of high-yielding US dollar assets. Trend-following accounts maintain a defensive stance on AUD crosses."
-        }
-      ],
-      "flipRisk": "A stronger-than-expected economic rebound in major trading partners combined with a significant surge in key industrial commodity prices.",
-      "bestPairs": "AUD/USD, AUD/NZD, EUR/AUD"
-    },
-    "NZD": {
-      "baseBias": "BEARISH",
-      "tagline": "Sluggish domestic demand and broader risk aversion leave the New Zealand dollar vulnerable to further downside.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Reserve Bank of New Zealand navigates an economy cooling from previous tightening cycles, restricting any immediate hawkish re-pricing. Yield differentials with the United States continue to work against the kiwi."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Domestic economic activity remains subdued, with retail and housing sectors reflecting the lagged impact of elevated borrowing costs. Inflation prints are aligning closer to target bands, reducing domestic price urgency."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "Global risk-off sentiment and concerns over international trade dynamics dampen demand for risk-correlated Antipodean currencies. Dairy and agricultural export prices provide only mixed support."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Macro funds favor funding shorts in NZD against stronger G8 currencies due to narrowing interest rate advantages. Positioning remains light but structurally biased toward selling rallies."
-        }
-      ],
-      "flipRisk": "A sharp, broad-based recovery in global dairy auctions and risk sentiment that triggers short-covering across Antipodean pairs.",
-      "bestPairs": "NZD/USD, AUD/NZD, GBP/NZD"
-    },
-    "CAD": {
-      "baseBias": "BEARISH",
-      "tagline": "Persistent growth headwinds and shifting energy market dynamics leave the Canadian dollar lagging major peers.",
-      "reasons": [
-        {
-          "title": "1. Central Bank & Interest Rates (Driver #1)",
-          "text": "The Bank of Canada remains cautious as domestic economic momentum slows down, limiting its ability to match aggressive Fed rhetoric. Rate cut expectations continue to linger further out on the curve compared to the US."
-        },
-        {
-          "title": "2. Labor Market, Inflation & Growth",
-          "text": "Canadian employment data and domestic demand indicators reflect a cooling economic landscape. Inflation pressures are gradually moderating, removing the immediate impetus for further monetary restriction."
-        },
-        {
-          "title": "3. Risk Regime, Commodities & Geopolitics",
-          "text": "While oil prices have found some support from Middle East supply concerns, broader trade tensions and tariff risks create uncertainty for Canadian exporters. The wider risk-off tone limits cyclical commodity upside."
-        },
-        {
-          "title": "4. Divergence & Institutional Positioning",
-          "text": "Persistent economic integration with the US means Canada is heavily exposed to US policy shifts, yet capital continues to favor USD assets. Institutional positioning in CAD remains weighed down by domestic housing and debt sensitivities."
-        }
-      ],
-      "flipRisk": "A dramatic surge in global crude oil prices driven by severe supply shocks that overwhelms domestic economic softness.",
-      "bestPairs": "USD/CAD, EUR/CAD, CAD/JPY"
-    }
-  },
+  "currencyProfiles": {},
   "storyCount": 40,
   "stories": [
     {
-      "title": "French industry to the rescue as the economy struggles",
-      "url": "https://think.ing.com/articles/french-industry-to-the-rescue-as-the-economy-struggles/",
+      "title": "Lilly’s newest weight-loss shot helped patients lose more weight than Zepbound",
+      "url": "https://www.marketwatch.com/story/lillys-newest-weight-loss-shot-helped-patients-lose-more-weight-than-zepbound-09dd8365?mod=mw_rss_topstories",
       "sources": [
-        "ING Think FX & Macro"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-07T07:50:50.601769+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EUROPE: A sharp rebound in industrial production could help France avoid a fourth consecutive quarter of economic contraction. But with domestic demand still deeply depressed, the economy remains far from a recovery. We expect growth of just 0.1% in 2026 and 0.4% at best in 2027"
-    },
-    {
-      "title": "RBI front-loads tightening as growth holds up, but limited room for further hikes",
-      "url": "https://think.ing.com/snaps/rbi-front-loads-tightening-as-growth-holds-up-but-limited-room-for-further-hikes/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601736+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ASIA/PACIFIC: A larger-than-expected 50bp hike reinforces the RBI's commitment to containing inflation and signals greater confidence in domestic growth. Nevertheless, as inflation gradually eases and growth softens from current levels, the pace of tightening is likely to slow, with only modest additional hikes required"
-    },
-    {
-      "title": "Kazakhstan’s rate hold reinforces credibility as inflation delays further easing",
-      "url": "https://think.ing.com/snaps/kazakhstans-rate-hold-reinforces-credibility-as-inflation-delays-further-easing/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601695+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CAUCASUS AND CENTRAL ASIA: Kazakhstan's central bank kept rates at 15.75% as services inflation and a higher 2027 CPI forecast argued against further easing. The decision supports policy credibility, while a resilient tenge and high real rates leave room for cautious cuts. We see 2Q27 as the earliest realistic window"
-    },
-    {
-      "title": "CEE & CCA week ahead: Turkey rate decision and inflation data from Hungary and Czech Republic",
-      "url": "https://think.ing.com/articles/cee-cca-week-ahead-turkey-rate-decision-and-inflation-data-from-hungary-and-czech-republic/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601661+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "CENTRAL AND EASTERN EUROPE: Lower fuel prices are expected to contain Hungary's November inflation, while Turkey's central bank is likely to keep rates unchanged at 36%. In the Czech Republic, industrial output, retail sales and inflation figures are also due"
-    },
-    {
-      "title": "Swiss National Bank preview: Inflation offers no case for a rate hike",
-      "url": "https://think.ing.com/articles/swiss-national-bank-preview-inflation-offers-no-case-for-a-rate-hike/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601632+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EUROPE: Swiss inflation has been slightly stronger than the SNB expected, but remains very low and there is no sign of significant underlying price pressures. We expect the Swiss National Bank to keep rates unchanged at 0% on 10 December and throughout 2027"
-    },
-    {
-      "title": "THINK Ahead: An optimist’s guide to US inflation in six charts",
-      "url": "https://think.ing.com/opinions/think-ahead-an-optimist-guide-to-us-inflation-in-six-charts/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601597+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "NORTH AMERICA: Fighting the hawkish Fed feels futile right now. A rate hike next week is all but certain and more are likely in 2027. But officials may be too downbeat about US inflation, writes James Smith, and at ING we expect Fed rate cuts to be back in vogue this time next year"
-    },
-    {
-      "title": "US payrolls fall amidst weak wage growth",
-      "url": "https://think.ing.com/articles/us-payrolls-fall-amidst-weak-wage-growth/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601566+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "NORTH AMERICA: The November jobs report shows a surprise drop in employment, with construction and manufacturing the only real areas of encouragement. Unemployment fell, but more because people left the workforce than job creation, while weak wage growth shows little sign of second-round price effects for the Fed to worry about"
-    },
-    {
-      "title": "Fuel and food prices contribute to restrained Czech inflation",
-      "url": "https://think.ing.com/articles/fuel-and-food-prices-contribute-to-restrained-czech-inflation/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601536+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Headline inflation remained unchanged at a moderate 2.4% in November, as government measures helped to bring down fuel prices. Benign food inflation was the main surprise for us, despite fundamentals pointing the other way. An unchanged policy rate should suffice until inflation slows"
-    },
-    {
-      "title": "New legislation makes US data centres pay and speeds up energy permitting",
-      "url": "https://think.ing.com/articles/new-legislation-makes-us-data-centres-pay-and-speeds-up-energy-permitting/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601506+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "NORTH AMERICA: BAAJA would raise data centre development costs, but its broader benefits could outweigh them. Transmission projects stand to gain the most from faster permitting, followed by other energy projects and gas pipelines"
-    },
-    {
-      "title": "FX Daily: Short payroll hangover",
-      "url": "https://think.ing.com/articles/fx-daily-short-payroll-hangover/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-07T07:50:50.601421+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "We see upside USD risks today as markets could re-enter longs ahead of Wednesday’s expected Fed rate hike. We don’t see Friday’s payroll miss as a game-changer for the market’s hawkish views. We have less conviction in the FOMC itself, while Thursday’s CPI should fuel another USD rally. The RBA should hold, but might push back against dovish pricing"
-    },
-    {
-      "title": "More Rate Hikes Despite Cooling Inflation? - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOV3lZV1FZTFg2Y0RLTzdkczE2SHp4ZGdyRXdFMkN4cFRvVm9rbVVSeEQ4dDhzR0hUS2FMSDVhaXZWZ0hkZ2VfeGFibFdYLWp5TzVLTGJ6VFRIRkJZUEkzTlhyYVpUZWtDODBTcGZDMlU0VUE5OF9HcTRhZXM4a3JYVVhjVlpOeGJ0M3c?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T07:45:00+00:00",
+      "publishedAt": "2026-12-07T13:13:00+00:00",
       "daysAgo": 0,
       "timeAgo": "5m ago",
       "timeLabel": "5m ago",
@@ -450,15 +25,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "More Rate Hikes Despite Cooling Inflation?&nbsp;&nbsp;Seeking Alpha"
+      "summaryEn": "The drug, which is called retatrutide, could produce $15 billion in sales in five years, according to one analyst."
     },
     {
-      "title": "Forex Today: US Dollar holds steady to start critical Fed week - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMzZ2NkJPQ0plTkg5M0hFWVUtRUllUFNxN2l2bWtVR2ZWM0swdWstX2JKTzZQWVpxa0tETE53QlhHSFNfNTZCaGkteEJzekozTjlDSEhFZ2V2Q2s0RUFVR19nRXJXdllPd0tDRmpwY0xTbk9FNWVRc2JnQ3Uxc2JJYmkwdXlLY3V1dXNya3hKVjJNbVJPSlZLeHNFRzVxamsxMGtvSkVoRQ?oc=5",
+      "title": "Diesel Tightness Persists Despite Ample Crude Oil Supplies - RFD-TV",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLVBMaTB2V0xJQ1V3TGwyd3lxR3FSc1g2WHpwc0pRS21DRFQ1enNwajNrSnRxeUJaNVdKUXoxcng4V3ZKc3hvTVEyb0xjTjRidEZSMzJHd3RkSFZJRGE2T1cxQXBrcUwtMGIxVXFRRkJYcWFRX3c0bTVndEllRDNGYllEX0JPT28?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T13:02:01+00:00",
+      "daysAgo": 0,
+      "timeAgo": "16m ago",
+      "timeLabel": "16m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Diesel Tightness Persists Despite Ample Crude Oil Supplies&nbsp;&nbsp;RFD-TV"
+    },
+    {
+      "title": "U.S. Treasury, Eurozone Government Bond Yields Turn Lower - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5",
       "sources": [
         "Google News Central Banks & FX (Live)"
       ],
-      "publishedAt": "2026-12-07T07:32:48+00:00",
+      "publishedAt": "2026-12-07T13:00:00+00:00",
       "daysAgo": 0,
       "timeAgo": "18m ago",
       "timeLabel": "18m ago",
@@ -470,20 +67,46 @@
         {
           "code": "USD",
           "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Forex Today: US Dollar holds steady to start critical Fed week&nbsp;&nbsp;FXStreet"
+      "summaryEn": "U.S. Treasury, Eurozone Government Bond Yields Turn Lower&nbsp;&nbsp;WSJ"
     },
     {
-      "title": "Bitcoin rebounds past $48,000 as AI labs calm encryption panic, but choppy trading ahead",
-      "url": "https://www.cnbc.com/2026/12/07/bitcoin-rebounds-ai-encryption.html",
+      "title": "Could tariffs backfire on US resin producers? - Plastics News",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQT1VyVTBWdFNieVRYSVNuTTc1VGNfT2V2WnFzc21JaXRRMzNJZUFJSzFKUnpkTXZydExrZk9qVXFCVHEzZERYTmJkdDVYNTFqNDdpTDNDV08ycnVEd0NMdmZSYlN4SjJmSzZYOG5YQUtiaVpSeDhYR2thN1ZjcGZPSnNJZl9MOEN6eDBGRU9nN3JpbTF2Mm5pR3NmOHQ1LWNHUi1hcENTbVZoSVNMZy1ZaVdoWQ?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T13:00:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "18m ago",
+      "timeLabel": "18m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Could tariffs backfire on US resin producers?&nbsp;&nbsp;Plastics News"
+    },
+    {
+      "title": "SpaceX and Tesla terminate merger talks after valuation clash",
+      "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-07T07:26:07+00:00",
+      "publishedAt": "2026-12-07T12:58:50+00:00",
       "daysAgo": 0,
-      "timeAgo": "24m ago",
-      "timeLabel": "24m ago",
+      "timeAgo": "19m ago",
+      "timeLabel": "19m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -494,18 +117,66 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Analysts say the cryptocurrency is primed for a short-term relief rally after plunging to its most oversold levels on record last week."
+      "summaryEn": "SpaceX and Tesla ended potential merger talks after their special committees failed to agree on terms, including valuation."
     },
     {
-      "title": "Swiss Franc weakens against US Dollar, focus is on Fed-SNB policy - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaVRGcmUyWk5wc1FxVTJ4djU4WDhfWldWMHFycjZMcE9LMkFFajM3M1RQcWY5TURFN0o4LThsS0k3NWlrd1FmSEhyUVVZWlRXMFlCTzRjMWR5djVQVi1YVWxkWGQ2clVNaE5ORFhyLVRPTHlXVGpYNkI0X1FyYjh0cmdJaUxNTTZtSnBUSVdfLTJmNkxkNzV4eVUzbm9INEZZQkF0YnYzVVJxQ1k?oc=5",
+      "title": "Australian Dollar: RBA stance offers limited support against US Dollar – ING - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLW5vNjFBaDRsTENNM3U5OFpVSWVpclZIS2ZWenJST2Y4M1VYN3FJLUYxeXpVajNpLVUxX3BhZ05RYnRxaG1CRjNWUjAxNEczaUkwSWJkOHMwN3RhVjJKT1FPY0VtVmpsZ25qdml6U0JkOUFKZGZVNlcxQVRtQzVWS3RGNW9MRlVKRkszMUs5akdhZ29aUFBBZmVjSDgxN2RqcGlhY2VpaTk2R0VtZXRERmxKQnBCVFk?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:55:08+00:00",
+      "daysAgo": 0,
+      "timeAgo": "23m ago",
+      "timeLabel": "23m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Australian Dollar: RBA stance offers limited support against US Dollar – ING&nbsp;&nbsp;FXStreet"
+    },
+    {
+      "title": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
+      "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T12:52:19+00:00",
+      "daysAgo": 0,
+      "timeAgo": "26m ago",
+      "timeLabel": "26m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jeff Bezos, who founded Blue Origin in 2000, has historically funded the company via sales of his Amazon stock."
+    },
+    {
+      "title": "US Dollar: Fed path and CPI guide cyclical trend – BBH - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTUQyTTRZRi1PT3JYbm9FUDZNV0hldl9ZYmpSUjlySzlIM0g5Mmd4QTkxcllfSmxLSnB4UGtnaEdscWRqOWJkX1JXa3JadWN0aXNWM3dUdk1DdmY0QjlZcy0yV0RodmhJQ2hLMkhoMEpna3ZfcG5wMUcxNHNxRk91M05VY2ZlNWpyOEptdExHcDg5bjI3cG9HdVJR?oc=5",
       "sources": [
         "Google News Trading Economics & Macro"
       ],
-      "publishedAt": "2026-12-07T07:11:27+00:00",
+      "publishedAt": "2026-12-07T12:44:29+00:00",
       "daysAgo": 0,
-      "timeAgo": "39m ago",
-      "timeLabel": "39m ago",
+      "timeAgo": "33m ago",
+      "timeLabel": "33m ago",
       "category": "BANKS",
       "horizon": "LONG",
       "impact": 8,
@@ -520,18 +191,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Swiss Franc weakens against US Dollar, focus is on Fed-SNB policy&nbsp;&nbsp;FXStreet"
+      "summaryEn": "US Dollar: Fed path and CPI guide cyclical trend – BBH&nbsp;&nbsp;FXStreet"
     },
     {
-      "title": "U.S. Treasury Yields Edge Up, Fed’s Wednesday Policy Decision Awaited - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5",
+      "title": "Goldman Sachs says the next big AI winners won’t be tech stocks. Look at these sectors instead.",
+      "url": "https://www.marketwatch.com/story/goldman-sachs-says-the-next-big-ai-winners-wont-be-tech-stocks-look-at-these-sectors-instead-1160b4d6?mod=mw_rss_topstories",
       "sources": [
-        "Google News Central Banks & FX (Live)"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-07T07:07:00+00:00",
+      "publishedAt": "2026-12-07T12:42:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "43m ago",
-      "timeLabel": "43m ago",
+      "timeAgo": "36m ago",
+      "timeLabel": "36m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -542,40 +213,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "U.S. Treasury Yields Edge Up, Fed’s Wednesday Policy Decision Awaited&nbsp;&nbsp;WSJ"
+      "summaryEn": "Goldman Sachs thinks $1 trillion dollar buyback years  will become the new norm for the S&P 500 and investors will increasingly focus on those corporates with the robust cash flow to  conduct them"
     },
     {
-      "title": "Iran’s Maritime Control Extends Beyond the Strait of Hormuz - WANA News Agency",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeXhSZXBQb3R3UFVNQkEtekpua1NZbkZ4X3Ytb19TSHRBX0M2V2VvNHpkd0pEUGVGRnBoRlZjODctb1NOYmNCaGdweWk5N04yVjItanZLRVlyQ0l2QTlLdDBsTDdrV2VJNDZWMUE4X2RnbU11eWxQS0FVbks3cVlwbUJRN3Q?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T07:06:38+00:00",
-      "daysAgo": 0,
-      "timeAgo": "44m ago",
-      "timeLabel": "44m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Iran’s Maritime Control Extends Beyond the Strait of Hormuz&nbsp;&nbsp;WANA News Agency"
-    },
-    {
-      "title": "Dow Jones evening star flags downside risk ahead of Fed - FOREX.com",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR0l0d2tCRnl0OGxNbndNaEN6UGpXOEIwLXlRX3dxTFhSWDhJRkNBYndCLWFNSGxSYlZGU3ZGXzQwaXM1dzMxU1llbGQ4V3pQbzR5ZkZxbGtobWRJbnN6RVZDcmF0REZRNVppOTdGUDVVbFlYQlBhNkpzbl8xTFFwWnJfWUVEbGUzYm1jOTZNYlA0WWdpTGNtVjNhXzNlbk55?oc=5",
+      "title": "Bitcoin forecast: BTC relief rally follows brutal quantum-fuelled sell-off - FOREX.com",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN1JoTzQyeUQ5emJrNnhMc240ZXhZU2hMcGdtdjdlaHdGbFRDbzhYMUlad1FnWjkweEN6Vm1zdmZYb2NsTC1XRUcweEk2ckVDanh1Y1V3ZDR3NWZfZnlnZTd6TVdNTTlsYmg3YXZkY19tdWdFQlNtbkJkUjQ1Wk0wSzQ5VXcyWV9nQWtoRTNaR1NyZHJKZnBvOHZFSXhROEhqVXlyQ1NjcTF4UXhDdFp2UDZ4bTFuQklJ?oc=5",
       "sources": [
         "Google News Central Banks & FX (Live)"
       ],
-      "publishedAt": "2026-12-07T07:06:30+00:00",
+      "publishedAt": "2026-12-07T12:41:40+00:00",
       "daysAgo": 0,
-      "timeAgo": "44m ago",
-      "timeLabel": "44m ago",
+      "timeAgo": "36m ago",
+      "timeLabel": "36m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -586,20 +235,20 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Dow Jones evening star flags downside risk ahead of Fed&nbsp;&nbsp;FOREX.com"
+      "summaryEn": "Bitcoin forecast: BTC relief rally follows brutal quantum-fuelled sell-off&nbsp;&nbsp;FOREX.com"
     },
     {
-      "title": "Trump Tariffs Keep Kia’s Global Electric Van Out Of The US - Yahoo Finance Singapore",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQY0NRVi15YjNkcW9PWGtncU5VeXhWWmpROTV0a2lVNU9SRjlHamprUW5PVHlLcTlQV1hVMmF2M2ljRTdKX2g4M3loN184bzB3SEs5SXRvMVBTYXRjYVRPbmdONFZfV0UwdElZdFYxLXRQMFRHbTNpRy11ajU1b0FJUW5lSkI?oc=5",
+      "title": "Chile Prices Rise More Than Forecast Before Key Rate Decision - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVnppa21FLU80NkZidXlfeWw0SE5abDdOTmJyNHdnd3FvbEZLTklfbTh2alQzMFExYTFDSDZpQlU1bjRnOV9wblpYaFU4UHhZaWRXbmFVTzhLdlNvVmExMHJtU2J4a1pkM2FSVUhBRnZzUjkyeUh3eFAwR09PaGtLR01zN2Z3eW5TMFZOWFRCT0YzY3gwTzNYUVRYYzZVQXlqUURUU21NcHJMa2l3YnlGRE1B?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-07T07:00:00+00:00",
+      "publishedAt": "2026-12-07T12:41:11+00:00",
       "daysAgo": 0,
-      "timeAgo": "50m ago",
-      "timeLabel": "50m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "timeAgo": "37m ago",
+      "timeLabel": "37m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -608,37 +257,125 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Trump Tariffs Keep Kia’s Global Electric Van Out Of The US&nbsp;&nbsp;Yahoo Finance Singapore"
+      "summaryEn": "Chile Prices Rise More Than Forecast Before Key Rate Decision&nbsp;&nbsp;Bloomberg"
     },
     {
-      "title": "Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd2N2NFV5UGJxTU9ka1ByWGc5Q0hVLTJsdF8wQ3B4UVp6M3Bwc0VWT0VlTmtJZWJSdWhOVi1VNzZabWFZSEJ1ZnpaSU9zQkQ2Zm5tTnN4LXVRaExkUVpoSE4yaXVKNlpGTndhX0hqMklaM1F6dlEzSkpuX2FiN1hoR0Y0Q0ZfWDMtUnRwSi1PTVNtekRDY1RzUUUzbDNHQnJUSnVMYVVQMkNWYzJSTDl3UGFTRTZYbzZiZlE?oc=5",
+      "title": "Nvidia missed its filing deadline. Its next one falls on the day the Fed decides rates.",
+      "url": "https://www.marketwatch.com/story/nvidia-missed-its-filing-deadline-its-next-one-falls-on-the-day-the-fed-decides-rates-81ecf8ab?mod=mw_rss_topstories",
       "sources": [
-        "Google News Geopolitics & Oil (Live)"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-07T06:51:00+00:00",
+      "publishedAt": "2026-12-07T12:31:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "59m ago",
-      "timeLabel": "59m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "timeAgo": "47m ago",
+      "timeLabel": "47m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns&nbsp;&nbsp;WSJ"
+      "summaryEn": "Plus, what Wednesday’s Fed decision could tell us about interest rates in 2027, what a 23-hour trading day means for investors, and how to process Tesla and SpaceX’s suddenly shelved M&A talks."
     },
     {
-      "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
-      "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
+      "title": "Stock trading is moving toward 24/7. Here are the risks for retail investors",
+      "url": "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-07T06:47:44+00:00",
+      "publishedAt": "2026-12-07T12:28:57+00:00",
+      "daysAgo": 0,
+      "timeAgo": "49m ago",
+      "timeLabel": "49m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Retail traders who want the option to trade around the clock are a step closer to seeing that become a reality."
+    },
+    {
+      "title": "Iran workers face inflation ‘tsunami’ as US blockade bites - The National",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ1RjMG9sQzBoODV0cnVjZUtUcWdWeVh6eENoTE9wRks3cDVaSW1qUm95b2JfNjVSV0xOUWlzcVRCN0tmeklJYmt4ZlJrbGFqUVBuUDh2NVZnMlBuczVZQmhIUzFfY1lLSENuLVZFYnk1ekwtVXJwbl9ySlhxTUhVRno5YjAxQ2FvT1pwaWxuZ2RESnZKR2FwcjF5alVJdGFUNG9IYU5fV0g1amxyb2xB?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:26:27+00:00",
+      "daysAgo": 0,
+      "timeAgo": "51m ago",
+      "timeLabel": "51m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Iran workers face inflation ‘tsunami’ as US blockade bites&nbsp;&nbsp;The National"
+    },
+    {
+      "title": "What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move",
+      "url": "https://www.marketwatch.com/story/what-bitcoins-worst-two-day-loss-on-record-signals-for-the-s-p-500s-next-move-d4a43e14?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-07T12:23:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "55m ago",
+      "timeLabel": "55m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bitcoin pulled back from a fresh two-year low hit over the weekend and analysts are looking at what’s next, as well as its relation to the S&P 500."
+    },
+    {
+      "title": "Not a labour market crying out for tighter policy - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMFdUbDhydEo4ejBtQXh4dzdLSWtneFlTUWFYaHNfZm9ObHVlSkYxbUhtU1ZhT1NJMzRmc01aaU84VkptQkxkU3A1aU5uS19IR2ZpSXlEX2Q5aXdDSzhWeVpOVXY2UlZmMjVqcWpCVXFxeXkyZmJRdEJvaEw0bHZJWFg4anVMcHZhY2V5WktmVmJDQ25CWG94eWlQY0w?oc=5",
+      "sources": [
+        "Google News Trading Economics & Macro"
+      ],
+      "publishedAt": "2026-12-07T12:18:22+00:00",
+      "daysAgo": 0,
+      "timeAgo": "59m ago",
+      "timeLabel": "59m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Not a labour market crying out for tighter policy&nbsp;&nbsp;FXStreet"
+    },
+    {
+      "title": "Americans have rebuked Donald Trump’s tariffs, Australian trade minister says - Politico",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxON3pOLWJRRDZaeDlJQmt4QkdUZEdzQzNnTjBYWV9zeHJsWmkybU80VlBuSWFmSGE1Q2ItRldzakE5MlY0TzlzeVdwY05oZHAyQnM2OUVqel9SeFRuNXpoWGZEaG9BNXFhbmVScXc4bmE5WTJUWkg0OXZpU2NwQXhtY0pxZjNXU0s3TXpGNGdxbnVuT0NKS0tMWVpvV21PY09ZLXpfNVRPSks0c0JBUF81QlM4eG1YTkttY2E0dGd6U21DM2M?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:11:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -656,15 +393,81 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "China’s vast carbon emissions and its enormous push into green technology paint a complex picture."
+      "summaryEn": "Americans have rebuked Donald Trump’s tariffs, Australian trade minister says&nbsp;&nbsp;Politico"
     },
     {
-      "title": "Indonesia’s Forex Reserves Climb to $147.9 Billion in November - Jakarta Globe",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdEJOenU4b2VJMTFxV2hrdVZNb2FneHpleXE3TXNwZFBOelBnRWhCRHpBV2hETTA5N2ZpT29iNnVaS2VUYmdvZmY2RE9SQjNPWXRRNmI4UTlGLVRNTDJ6QUNpdjFhWERyZ2YxNmVZa0NzWVA3NFVzVy1wamVHNnhlTEMtTkMxdkJlM2dMNVlxMEZGcUJEMWY0?oc=5",
+      "title": "Tesla’s stock slides as SpaceX merger talks are called off",
+      "url": "https://www.marketwatch.com/story/teslas-stock-slides-as-spacex-merger-talks-are-called-off-f67d7d6a?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-07T12:11:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Elon Musk had been seeking to join his two major companies."
+    },
+    {
+      "title": "Pro-Iran Video Threatens U.S. Over Strait Of Hormuz Using The Style Of Popular Videogame Series 'Grand Theft Auto' - Homeland Security Today",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNUExuMnpyeVI3N0VfRUFTWG9ObkkzMnRicDhscmo1ZW8yNFNoVU5hcExJbi1oMTVwX0ZPUnY1cVV4X3ZQYXMtMVVwOG1ldGc1RTBTWnpreGtWUGd5QzY4ei1oUGRoNWJfOGRaa2h0eTFGOV9wSVF5eVV6V2ZLUUx5Ui1tNkRIQ0xKaUdnNGtDLVNPNU5lZEc3QWtmNVBzTnlFb1pVeHhoRkF6N0Y1eWZza1VvR19KdnJnNi1QTGRqWkZseEd0eDA5N3hGaDhaLU5tQ0tyTGdBT1h6REJxaGl2bzdvc2Fvem10d01kRER5UGtieVBDUFY4N3hpRXZiWU5TQzJn?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:09:41+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pro-Iran Video Threatens U.S. Over Strait Of Hormuz Using The Style Of Popular Videogame Series 'Grand Theft Auto'&nbsp;&nbsp;Homeland Security Today"
+    },
+    {
+      "title": "The dollar is breaking out ahead of the Fed and key inflation data. Should the stock market worry?",
+      "url": "https://www.marketwatch.com/story/u-s-dollar-rally-faces-a-major-test-as-the-fed-and-a-key-inflation-report-loom-ee34db5d?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-07T12:06:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The dollar is at its highest level since March 2025. Here’s why the rally might not be over yet."
+    },
+    {
+      "title": "UBS sees Bank of England raising rates in December as market pressure builds - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc1JjNVFJNEtkX0YyQ1l1SW1yRF9pRE50ZHF5ckVJenpzSERhemE2M080Wkhac3lpclY1aVdxVjhkaXlWWUowWDgzYVNyRlowMXUwQkkzTWhQOHVHMVBmUk9zcWlST1JpZXhtWkx2RGJ6Q2RwbXEyZUpRXzU1Y0dMZ0xEMkxna0VFdUFmbHVCWUlVSGRhaEFwSExoWjdXdXZSUExRdmI1aEI?oc=5",
       "sources": [
         "Google News Central Banks & FX (Live)"
       ],
-      "publishedAt": "2026-12-07T06:28:00+00:00",
+      "publishedAt": "2026-12-07T12:04:40+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -678,15 +481,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indonesia’s Forex Reserves Climb to $147.9 Billion in November&nbsp;&nbsp;Jakarta Globe"
+      "summaryEn": "UBS sees Bank of England raising rates in December as market pressure builds&nbsp;&nbsp;Reuters"
     },
     {
-      "title": "Trump demands a 'giant' interest rate cut — just as the Fed is expected to hike rates - Quartz",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwVnFwT3prcEk1TUplTTJuQzh2UFJsQV9zUnhHb1E4TUVlelJvT1NiRDdUZV90VVRRd1lSVFduTmdzajFRSmF3bjJkaTVrVlZYM1VjX3U1ZXhjWEJIZG41Vl9wU2lPSndpQVJZeQ?oc=5",
+      "title": "Plus-size clothing sales are falling as GLP-1 use grows: ‘This is a real turning point.’",
+      "url": "https://www.marketwatch.com/story/plus-size-clothing-sales-are-falling-as-glp-1-use-grows-this-is-a-real-turning-point-841dbc74?mod=mw_rss_topstories",
       "sources": [
-        "Google News Geopolitics & Oil (Live)"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-07T06:14:43+00:00",
+      "publishedAt": "2026-12-07T12:00:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -700,37 +503,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Trump demands a 'giant' interest rate cut — just as the Fed is expected to hike rates&nbsp;&nbsp;Quartz"
+      "summaryEn": "“It’s very difficult for plus-size retailers to capture that demand when people are changing sizes so rapidly,” one analyst says."
     },
     {
-      "title": "Elon Musk’s ‘solar tool shop’ deal could push SpaceX supplier 249% higher, Deutsche Bank says",
-      "url": "https://www.cnbc.com/2026/12/07/singulus-spacex-solar-deutsche.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T06:10:11+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Deutsche Bank sees 249% upside for an engineering company which won a SpaceX order for solar-cell manufacturing equipment."
-    },
-    {
-      "title": "Iran War Strait of Hormuz - WV News",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMC1KUjhBQUFBRXVDRWRpeGJ1Qjd0U2RGcDMyRTl2Q3VFQXZSM29QUXBYNFA3dGk3RHA5cmdGRU4zTFM3M1hjM2hYU3N1Qzdmd2hhaVRPSDRma3JWQVhVa1hXVEdsTjJHQXJsQzktZnF3VkdsTFRaaktjM1RmNHZkbFVKWTVJYnB0S1hfM0ZWUVE1STNCeExUdG02OVZiZlVNWGU1UXFzdGkyWVVrRDk0Uw?oc=5",
+      "title": "Trump insists Americans face no inflation and that the Fed killed the housing market—calling for a ‘giant’ cut when Wall Street expects Warsh to hike - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZjM1a0VXbC14YWlFc2xuVHFSb1BXNTRETm4yZ1Z6bkMxRmtRVGJGZk1mUnIwRXVZV2NuenVHcWFiUnBjVUJKOFI4dkhsR2NBWTcwWHlWUHZkVTZWUEN1OXREYXpIRVFZTWJBQWZna29NRE4zVmRhUF9kcmJBYXkxRS10TEZ2bUxTM3VTdnJYT3Z0QQ?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-07T06:08:15+00:00",
+      "publishedAt": "2026-12-07T11:59:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -744,62 +525,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Institutional wire update via Google News Geopolitics & Oil (Live): Iran War Strait of Hormuz - WV News (Impacts: USD)."
+      "summaryEn": "Trump insists Americans face no inflation and that the Fed killed the housing market—calling for a ‘giant’ cut when Wall Street expects Warsh to hike&nbsp;&nbsp;Fortune"
     },
     {
-      "title": "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates - KVUE",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPcm5HTUNsOEktcGtoUEpwb015cFZFOEF4MFJEUTRwRlQ1eGVBX2JSMzFNZng3ZW9Kb0k2dTFLOERiSXVfTHFab2tPTXZTSngtYWk4NGJwT1JYSlpXNVl1dlRKR282OUJSVjZTcHpac0dpTjdodEZtRFdiRmVlVEhodGUxblNQUWNzQnpLZnQ3LXRsZkpuN0NKN3otY3pZXzg5Zm1Ga0JtYzNadmZTeHd5NDlCSjZ2Z3BOR1QyN1R5dzkyMnE3REpJSUxnTmhiMjNpX0V6bGt4Qkh2V1VUTTVtd1UxLWNFMkZfcVNXZklvRFJEZGhIUHQ1LVc2anhVSkk?oc=5",
+      "title": "Trump ditches the term ‘friendly fire’ after US jet downed over Strait of Hormuz - The Independent",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUE53dVFXOGZsZnRQRThiYTdUbjlQdHN6R0lBMTdRcmNEaExubllLamtWSDI3eVF5N3Q2Z3NvVHI3UnRxRjlmbG1kanlSemh0WFpiRzcwTGx3X0wzMmRJa2t5WE9ac1lMSnh5QmxuVmFmNndIUmFsS29HWlhZMnFyYzlJR1R0NU1NUGx3UUdoTEkyT2ZTT3MwWDY4Nk0xNERLU2lUc2pXTnM5WVUzUk5Mc2pGRmphUQ?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-07T06:02:10+00:00",
+      "publishedAt": "2026-12-07T11:45:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates&nbsp;&nbsp;KVUE"
-    },
-    {
-      "title": "ECB likely to raise rates again, Moulin says - Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPLUVPbHBDZDA1WmdQVnBwV2R4enEwYllwR2FmbVFCZUFSVDI1UzRtejVNWEtaNERtcmhpa3RsT0hVSkEyc19uOFBlTDJDRUhDNjZrcnl0Y09ibVJkR2JIWDZKQnhMQ0V0TDNMUnNjNjJHLXc0SUlsXzM5ZEVHaTN4NXUwQTVBWE1iV0R0QUk4cDNTMUVqVkRMSW1BSUJCbHcwZVhiQWNnVkk?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T05:57:05+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "ECB likely to raise rates again, Moulin says&nbsp;&nbsp;Investing.com"
-    },
-    {
-      "title": "CAPITAL IDEAS: Do new tariffs threaten a growing economy - The Berkshire Edge",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQR1hIM1VVOEVMenF5VU9EOE5VZXhicXNSeXQ3RjBpbTctR0RrYUxNOVhhMFdFeHprdXlRbmxSSEFteG51VjJtc3htN1BEVXMxdl9KYXd0N29GZUdfc3ExVUNNNGR0V1MtZ2Rwc2JrYmdhM2JJNXNyb0FDZjRtVTE1NjQ4TjBkVml5X1lFYjFB?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T05:05:21+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -810,40 +547,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "CAPITAL IDEAS: Do new tariffs threaten a growing economy&nbsp;&nbsp;The Berkshire Edge"
+      "summaryEn": "Trump ditches the term ‘friendly fire’ after US jet downed over Strait of Hormuz&nbsp;&nbsp;The Independent"
     },
     {
-      "title": "Weekly Recap: 0.71% tendered in offer and ECB warns of tax risks - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVVhadVZ5aXRIblprRFpzdUlBYnNoZDh1NEgwTk82c0dGRlUtNXVpQnNYZnJ0Z21CalRWQ2ktaFZmWG43MVFOS25FNkQ4YWtOYjNOV2ZtT20tMkhFR2tfdXJmeGVDZV95cjVFOE1CMGJGQ2Rad1Bsd3plTHppR2VqQ3lOSDhROUl4WFlPd0hlSjJBNzlZYk1adzRCaXFJeVNEYUVaRVNpT09mMzEwcnItaDhZVVo1eENrTzR2bU1NeUVXUQ?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T05:00:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Weekly Recap: 0.71% tendered in offer and ECB warns of tax risks&nbsp;&nbsp;TradingView"
-    },
-    {
-      "title": "$3,800: Gold briefly recaptures that level as the Fed week kicks off - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVVY1a0RkQko4YXRPNjZ4enpzR244YmxzSktSeDBlQWhxbnF0cUxOak9zVDlTd2w3VE1zaU1TVDVrUjlJemEwcTdmem5EbGlSNjF1eC1WY3ZTSlZFdURHMWxReS1HcU5vQmo0VHhJQndVSmdaMmVnQnZtQjloUGl6YzBjRW9CRkxlblM1cmFCZk8zTEwzXzZ6NnpTLWtQSVc0bFgxMDVYS1VSNlRIQmZYeDR1Zw?oc=5",
+      "title": "23-hour trading goes live overnight as chip and memory names get dumped, FED and CPI on deck - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUGRmS0o3c3hJR0F1b3M5dkVTZVVIZG9UT1NTYVNTa1Z4aUVNc1NzN3dEZTBoRXJhVGFXYWw4MDc3YjBGcDZqYzF2Tk1WeFBmQXdtZlRLSngyRGtka2F3anAwcXlJSk1zTU02N1cyOVpibEhVQUEwVEh5QjR6alp6eDdJc0o4ejFObExJa1ladzZHVU5LX1ppbnZ4X0lndzBRN1ZtbG5EUFNpelE4TEE0a2xmZjd3VnlsN3N6TWNDNUk1R3Q3MXRaWTFMdHRfOG9mSnVfYg?oc=5",
       "sources": [
         "Google News Trading Economics & Macro"
       ],
-      "publishedAt": "2026-12-07T04:47:26+00:00",
+      "publishedAt": "2026-12-07T11:40:07+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "BANKS",
       "horizon": "LONG",
       "impact": 8,
@@ -854,7 +569,51 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "$3,800: Gold briefly recaptures that level as the Fed week kicks off&nbsp;&nbsp;FXStreet"
+      "summaryEn": "23-hour trading goes live overnight as chip and memory names get dumped, FED and CPI on deck&nbsp;&nbsp;FXStreet"
+    },
+    {
+      "title": "Tech trade volatility: Nvidia falls, bitcoin bounces after nearing three-year low",
+      "url": "https://www.cnbc.com/2026/12/07/tech-trade-volatility-nvidia-falls-bitcoin-bounces-after-nearing-three-year-low.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T11:38:17+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "U.S. stocks start near round-the-clock trading amid pockets of volatility."
+    },
+    {
+      "title": "The Economic Cost of Bringing Inflation Back to Target - International Banker",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYWgtQUhxV2U1cktrNzAtX3ZlbmV5bEVpc0RxcUdnbVZGVHpucDVMc3JxdFdUaU9WUEdPdU1XWjFvS2paN3ltMmo5bWd5VHdjZzh4TVQwYl82XzNoZmhnRWZIbUYxUVdBdEdRdGl3MVJ2ZTVqaXlaYmtTdGdyX0pBcGFFWlFrcXdBalBGN1Izc0d1T2xKLVZkMDNqaw?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T11:26:02+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Economic Cost of Bringing Inflation Back to Target&nbsp;&nbsp;International Banker"
     },
     {
       "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
@@ -862,10 +621,10 @@
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-07T04:36:05+00:00",
+      "publishedAt": "2026-12-07T11:12:41+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -879,15 +638,63 @@
       "summaryEn": "The battle for global capital is not confined to traditional market hours anymore, as U.S. stock exchanges extend trading to reach investors across time zones."
     },
     {
-      "title": "Is the US Federal Reserve behind the curve? - The National",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZC1oUFNXTWNnMThuZm1oNXZFTEppdV93TlRfVVVSSkVqX0pHbEJsWjNiVnV4R2RNNW5DenpoQ3JTT1c0RDFuUkNERGZTZVJWRjlQQ2VRMmhSRjlzM3pNYnZhaHh6cEZFelJ1Zy1uREVXSmZOcW0wZFVwdDUxX3NXUldteUgxRHcyNW9XOEMzdVJ0blNRa1ZhM2p6clNjek9JcGpmSWdn?oc=5",
+      "title": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
+      "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T11:08:31+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "The test raises the stakes for Washington in the emerging area of military competition in space, including intercepting missiles from orbit."
+    },
+    {
+      "title": "ECB Rate Hike Next Week Shouldn’t Come as a Surprise, Nagel Says - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNUxfWVI0Rk91Yk05TzJjZ0xIckcydE1jNG56MUdWV3JTcEhLMEhyelVwZmdMMl90Y3I3V0JUdmwwdzJjVE9HVmc4RVFqMmtpeHFaa05oSW9uVTdySkM1MVpXZHR1bzRUcWE5Z0ZaV2V0ZWE3MV9BUE1TQzZmcmNXRWpYbElXU2Y2X1pXa2xWY014d1JjZ1I2UGRyX2lCVEF3d05OVjhYUFhTWm9hcXlqcXpCd00?oc=5",
       "sources": [
         "Google News Central Banks & FX (Live)"
       ],
-      "publishedAt": "2026-12-07T04:31:49+00:00",
+      "publishedAt": "2026-12-07T11:07:25+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "ECB Rate Hike Next Week Shouldn’t Come as a Surprise, Nagel Says&nbsp;&nbsp;Bloomberg"
+    },
+    {
+      "title": "Asset managers have bet big on the dollar. The surprise jobs miss could upend the trade",
+      "url": "https://www.cnbc.com/2026/12/07/dollar-rally-fed-jobs-report.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T11:01:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -898,18 +705,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Is the US Federal Reserve behind the curve?&nbsp;&nbsp;The National"
+      "summaryEn": "Asset managers entered Fed week heavily long the dollar, but November payrolls fell by 6,000, raising questions about the 2027 rate path."
     },
     {
-      "title": "Elevated inflation and uncertainties weigh on global trade growth in November - S&P Global",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQbk50YTZFQWhPVnZldlhoWWdkazFXYVVhQ0ExRk9ianB3d1dqY3NqV3BVSjJpSmNvVXZRNXpJMUxWR0tUNm5CYlVMQm9wVGVuQVhPYVU0SEt2UWJfSGs1OUM5emszYUpYekxlYU5WRkkzUVZVWEZ2b2c4T1Y5dlpQeTFDazljc25uVk9IMmN4RmNXZENFZ0V5QXRHeE9zTFZ6N0JZRUU3cUdvWEUzZXZJVUtxR0dUdUxYNXAxcGNoVHluNXE3eGJNa3cwNE0zRVllRkhOUHFjU2drY0NJMFJjQlRXWlRBRzZfOHEybQ?oc=5",
+      "title": "Market Minute: Financial conditions tighten but not enough to tame inflation - The Real Economy Blog",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRjctN1pjOEtoYXNVbEpGMlhhRzUyam5JVzVFV3c3UVBBQVZCTU9Bck1yTzVoNzJSTjJGRjV0WDU3VkV3R1JUNXplRVVlaXJjQVBzeTh1V2RVQ3R1YWx3TEgxS2U4MEhxd3NBRUpUY3BrSlhQV3NhU3VkRjlSTjdtVkFlbnpxWlJxSFVvZDJ5NTEwX1BwNC0wLWtFVUMyakI4XzJUX3NDV0o5UQ?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-07T03:59:52+00:00",
+      "publishedAt": "2026-12-07T11:00:16+00:00",
       "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -920,151 +727,19 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Elevated inflation and uncertainties weigh on global trade growth in November&nbsp;&nbsp;S&P Global"
+      "summaryEn": "Market Minute: Financial conditions tighten but not enough to tame inflation&nbsp;&nbsp;The Real Economy Blog"
     },
     {
-      "title": "DOJ investigates Alice Huang over potential foreign-agent violations, CBS says",
-      "url": "https://www.cnbc.com/2026/12/07/doj-alice-huang-nvidia-ai-security.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T03:54:38+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The U.S. Justice Department is investigating former Megaspeed executive Alice Huang over possible foreign-agent violations, CBS reported."
-    },
-    {
-      "title": "US Dollar Index (DXY) retakes 105.00 at the start of FOMC week - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdURrQkgtU2YzQ2dqS2d4TXk5Sl9ibnMzTjg4Y0FBZGhpZWI0dG10dDA0THB6TmE0Smo4MWhtMFZYTThYMTZ0aTZuWTJFMnk0cXVRTkdySmhoSzVmOFdjRWtGOEFwLUIyVDJ5LXMzYUtZZ0VGVVYzaEVJZ0dEQUlEanFHbDNJZFVrSXpKcTR3OEpyWGRBZ3RmZHF2RXhmODY0V0RIMGZHblc1VW9oeGNkbmxBXzFFUQ?oc=5",
-      "sources": [
-        "Google News Trading Economics & Macro"
-      ],
-      "publishedAt": "2026-12-07T03:31:36+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US Dollar Index (DXY) retakes 105.00 at the start of FOMC week&nbsp;&nbsp;FXStreet"
-    },
-    {
-      "title": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
-      "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T02:47:29+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The U.S. disabled a commercial tanker for trying to breach its blockade of Iranian ports, as Gulf mediators struggled to revive stalled peace talks."
-    },
-    {
-      "title": "Micron’s stock set to fall as Bernstein warns its memory-chip advantage could flip",
-      "url": "https://www.marketwatch.com/story/microns-stock-set-to-fall-as-bernstein-warns-its-memory-chip-advantage-could-flip-a26164b5?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-07T02:37:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Micron’s relatively high exposure to conventional dynamic random-access memory has worked in its favor. But soon it could become a disadvantage, according to an analyst."
-    },
-    {
-      "title": "Another American aircraft brought down US F-16 jet near Strait of Hormuz, US military says - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPVzVVcGFqTmltRmM3UnN1eEZyYVhLUlRaLVUtamtsNWJ5SGFPZjk0NlZwdG1YWDJ5WEdNZXJtLW9zX3c5NjBQMFc3bHpIbWhjQU9IeUF0dnZHN1BYN1FEekU3RGJIdzJZQkVMQVctMWdPTVM1MDBvSFpDMGJDVXo2YzQ0WTExdmtvQVlQQ3Y0TTVLcU15ODBmLXY2WlRURGMwc05oa2plT2tqMlJtdHAzS3FOUVlROW5vMlppcGxONWNBNU80OV83d1Fhc0hlenBP?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T02:28:09+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Another American aircraft brought down US F-16 jet near Strait of Hormuz, US military says&nbsp;&nbsp;Reuters"
-    },
-    {
-      "title": "Musk says SpaceX shares could reach Trump Accounts within a week",
-      "url": "https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T02:20:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "SpaceX could begin distributing shares to Trump Accounts within a week, CEO Elon Musk said Sunday."
-    },
-    {
-      "title": "Trump urges Federal Reserve to approve 'giant' interest-rate cut - upi",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOWNZRURRVWo4QVJuV2lPMVhyelJSVG1zVUQxRkRXX1FNUUFSZEFLUXk5OHZSeGZYLTJScFVHaEZBTUk4cGx5MGdrZXp1WExQdG05OExMODdrMkllYjY0WVU5WUcxWXdjZU1Qd3g4T0dzVG1WZDZwUDFLUE5tRUFsUDBUSHFwVXBSclBTdFUyems4OHd1QS0zcmx6VXlmS2hpTTBvbHdKQ1Y2Z9IBrwFBVV95cUxPZndUM0dUNTV5dFpoNW83N1RhOVBQWTlJdzdWVXN3a3FOT1I1eHgzYXJLS2RaMElIRzUzYk1YS0c5U1RYbjRsRmlEaDlraUE5dktQMkV6RGZ4LVp0ODdRWnlzczRlcFQ5RmhRekFpVTlQbHJwamNfYy1aVVBydTh0V1hzT1VucTZ5djFCc0wxaWhuWk1LcXJhUEVjRm1lZWE2akItSGlZa0gwUHRPdmZJ?oc=5",
+      "title": "Inside the Federal Reserve’s interest rate dilemma - The Times",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTGpxZnFUNzU1aEtyUXpyRXpKUkViMVR6QkVPNl9nd3AySHZreTBiczIycTdvOGVGNEpwdkt3Mm9GOGRqVFJoWGVJam5pVEp5TS02YXpBMWZGR0h5ekNUSnhmcGF5X1BjTXJoLTRNYTQydk1relZiV2RrZ3dHSi1CdlVPXzhmMjU1T09XOWhhem82M202d3VWODVmdy1VZFpCVXVNRmc5T3FGM2c?oc=5",
       "sources": [
         "Google News Central Banks & FX (Live)",
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-07T02:15:26+00:00",
+      "publishedAt": "2026-12-07T10:42:30+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1075,18 +750,40 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Trump urges Federal Reserve to approve 'giant' interest-rate cut&nbsp;&nbsp;upi"
+      "summaryEn": "Inside the Federal Reserve’s interest rate dilemma&nbsp;&nbsp;The Times"
     },
     {
-      "title": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan, sources say",
-      "url": "https://www.cnbc.com/2026/12/07/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources-say.html",
+      "title": "Gold Falls 0.7% as Investors Assess Federal Reserve Rate Outlook Ahead of December Meeting - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYmN3dFJTV1M0R296b2tmZUh5R1kzUWFtQ2VZM2JRSEJqLXdCU0w0TEpPYjh1dFZIMzlXMnQwRURROFZpV1daOGRrTFhqbGNnMWdfbzRDcnpoRTNpVUM0bGZac1ZGS1hCdVc1QVRSN2l4QlJ4SFZJbHoxQTAwX0hSdjg2bG9TY0l1VHZoQUV3WElwc2taS01WWktR?oc=5",
       "sources": [
-        "CNBC World & Geopolitics"
+        "Google News Central Banks & FX (Live)"
       ],
-      "publishedAt": "2026-12-07T01:06:48+00:00",
+      "publishedAt": "2026-12-07T10:41:06+00:00",
       "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold Falls 0.7% as Investors Assess Federal Reserve Rate Outlook Ahead of December Meeting&nbsp;&nbsp;Yahoo Finance"
+    },
+    {
+      "title": "Six Months In, Kevin Warsh Is Struggling to Sell His Vision for the Fed - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaVlyNzZ1WEJQUDF2WjB1VExLejhpSE12QTNoR2E3bjgyaUJfdFpYLUtkckNFT3ktQUpDYzl2WUNuZlJzMm1XTDNtNkNIWjBJeGZpWmdZamR6aW1fcWpuVkdtelgtUlgxWVhWYk5oakxtQzU1VTZDbkZqYjZpMWhtT2xqa3YzWVY5dVpFMGNDeDY?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T10:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1097,7 +794,117 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "WHI Holdings is unlikely to be ready to announce pricing for its IPO on Monday as scheduled, instead focusing on its response to a cyberattack."
+      "summaryEn": "Six Months In, Kevin Warsh Is Struggling to Sell His Vision for the Fed&nbsp;&nbsp;WSJ"
+    },
+    {
+      "title": "Jensen Huang’s Senate performance was revealing — but not because of his answers",
+      "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-07T10:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled."
+    },
+    {
+      "title": "Binance co-CEO dismisses imminent quantum risk, says bitcoin is ‘near the bottom’",
+      "url": "https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T10:25:36+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Binance co-CEO Richard Teng told CNBC Monday that fears around quantum risks were based on \"unfounded rumors,\" and that Bitcoin is nearing its bottom."
+    },
+    {
+      "title": "Eurozone Q3 GDP holds up but the ECB has little to cheer about going into 2027 - investingLive",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTmdFeXVFYlh3WkVCcHFTSkhfdUhxSUdiLUViVXpsZTFBbm9uSG5ESDJYMURlMmo1NkZ5RzBFUHFOY1RoUko1RmE4Q044SF9uQnV0X2hjUk9zMVY5NjNxbGRCajBGUFB0MEFNMWplQmhkQjdWMGttTWo5UEZ1eGdNUlBIN3ZvSEx0MDhUUGhsM3pNSmltbTdSNUJuaU5TcVVRSXdNbmFDSEhNRkdOQ0Fz?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T10:16:50+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Eurozone Q3 GDP holds up but the ECB has little to cheer about going into 2027&nbsp;&nbsp;investingLive"
+    },
+    {
+      "title": "My husband’s family cut us out of his grandmother’s will and ghosted us. Were we cheated?",
+      "url": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-07T10:15:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "“My husband received $5,000, but I believe the rest of his family received more.”"
+    },
+    {
+      "title": "Tariffs Announced for Other Countries - Southeast AgNET",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5JUTVjaW1VZW1sU0xnQUlqX1BUUWZqbXd4OGZfTDNBZGlQajkyajlZYWNxSThidkJheUI2NTQzNDhoVlpCaHVRQkgwUnh4OFpHSTVxQ0UzRVY5QUhRQkhPNUVacG1RUk9TQlNqblg2R1VaVWJ1OUVuNjk1RFc?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T10:09:14+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Tariffs Announced for Other Countries&nbsp;&nbsp;Southeast AgNET"
     }
   ]
 }
