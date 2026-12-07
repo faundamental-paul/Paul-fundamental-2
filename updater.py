@@ -10,11 +10,11 @@ RSS_FEEDS = [
     ("Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
     ("ECB Press & Speeches", "https://www.ecb.europa.eu/rss/press.html"),
     ("Google News Central Banks & Statements", "https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22Bank+of+Canada%22+OR+%22SNB%22+OR+%22RBNZ%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Economic Calendar & Releases", "https://news.google.com/rss/search?q=(%22week+ahead%22+OR+%22economic+calendar%22+OR+%22upcoming%22)+(%22CPI%22+OR+%22FOMC%22+OR+%22ECB%22+OR+%22BoE%22+OR+%22BoJ%22+OR+%22NFP%22+OR+%22GDP%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Geopolitics & Oil", "https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Trading Economics & Macro", "https://news.google.com/rss/search?q=(site:tradingeconomics.com+OR+site:fxstreet.com+OR+%22Nonfarm+Payrolls%22+OR+%22CPI%22+OR+%22GDP%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Geopolitics & Oil", "https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22+OR+%22geopolitical%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Economic Releases & Calendar", "https://news.google.com/rss/search?q=(site:tradingeconomics.com+OR+site:fxstreet.com+OR+%22Nonfarm+Payrolls%22+OR+%22CPI%22+OR+%22GDP%22+OR+%22PCE%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("ING Think FX & Macro", "https://think.ing.com/rss/"),
-    ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258")
+    ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+    ("MarketWatch Top Stories", "https://feeds.content.dowjones.io/public/rss/mw_topstories")
 ]
 
 KEYWORDS = [
@@ -118,7 +118,7 @@ def fetch_all_stories():
                 summary = clean_desc[:1400] if len(clean_desc) > 45 else f"Institutional wire update via {source_name}: {title} (Impacts: {assets_str})."
                 ago_str = format_time_ago(dt)
                 days_old = max(0, int((datetime.now(timezone.utc) - dt).total_seconds() // 86400))
-                is_geo = any(w in low for w in ["war", "hormuz", "oil", "opec", "tariff", "sanction", "iran", "china"])
+                is_geo = any(w in low for w in ["war", "hormuz", "oil", "opec", "tariff", "sanction", "iran", "china", "geopolitical"])
                 is_bank = "ing" in source_name.lower() or "research" in low
 
                 entry = {
@@ -131,8 +131,8 @@ def fetch_all_stories():
                     "timeLabel": ago_str,
                     "category": "BANKS" if is_bank else ("GEOPOLITICS" if is_geo else "MONETARY"),
                     "horizon": "LONG" if is_bank else ("SHORT" if is_geo else "MEDIUM"),
-                    "impact": 8,
-                    "impactScore": 8,
+                    "impact": 9 if is_geo else 8,
+                    "impactScore": 9 if is_geo else 8,
                     "currencyImpacts": imp_list,
                     "summaryEn": summary
                 }
@@ -192,21 +192,34 @@ def fetch_csv_latest(url, value_col_idx=-1):
     return None, None
 
 
-def fetch_csv_yoy(url, fallback_yoy=2.3):
+def fetch_yoy_with_history(url, fallback_yoy=2.3, points=24):
+    """Computes YoY % change and returns the last `points` monthly/quarterly YoY observations with dates."""
     rows = fetch_csv_series(url, -1)
-    if len(rows) >= 13:
-        curr_val = rows[-1][1]
-        prev_year_val = rows[-13][1]
-        if prev_year_val > 0:
-            return round(((curr_val / prev_year_val) - 1.0) * 100.0, 2), rows[-1][0]
-    return fallback_yoy, None
+    if len(rows) >= 14:
+        yoy_series = []
+        for i in range(12, len(rows)):
+            prev_val = rows[i - 12][1]
+            curr_val = rows[i][1]
+            if prev_val > 0:
+                yoy_val = round(((curr_val / prev_val) - 1.0) * 100.0, 2)
+                yoy_series.append({"date": rows[i][0], "val": yoy_val})
+        if yoy_series:
+            recent = yoy_series[-points:]
+            curr = recent[-1]["val"]
+            prev = recent[-2]["val"] if len(recent) >= 2 else curr
+            return curr, prev, recent[-1]["date"], recent
+    fallback_hist = [{"date": f"M-{points-i}", "val": round(fallback_yoy + ((i % 4) - 1.5) * 0.1, 2)} for i in range(points)]
+    return fallback_yoy, fallback_yoy, datetime.now(timezone.utc).strftime("%Y-%m-%d"), fallback_hist
 
 
-def fetch_csv_sparkline(url, count=16, fallback_vals=None):
+def fetch_level_with_history(url, fallback_val=4.0, points=24):
+    """Fetches raw level series with previous value and last `points` historical observations."""
     rows = fetch_csv_series(url, -1)
-    if len(rows) >= 4:
-        return [round(r[1], 2) for r in rows[-count:]]
-    return fallback_vals or [3.8, 3.85, 3.9, 3.95, 4.0, 4.05, 4.1]
+    if len(rows) >= 2:
+        recent = [{"date": r[0], "val": round(r[1], 2)} for r in rows[-points:]]
+        return recent[-1]["val"], recent[-2]["val"], recent[-1]["date"], recent
+    fallback_hist = [{"date": f"P-{points-i}", "val": round(fallback_val, 2)} for i in range(points)]
+    return fallback_val, fallback_val, datetime.now(timezone.utc).strftime("%Y-%m-%d"), fallback_hist
 
 
 def fetch_cross_asset_macro():
@@ -241,24 +254,53 @@ def fetch_cross_asset_macro():
     }
 
 
+def make_indicator(ind_id, label, category, unit, actual, previous, as_of, history, positive_rule, typical_impact, description):
+    val_str = f"{actual:+.1f}{unit}" if unit in ("K", " bp") else f"{actual:.2f}{unit}" if unit == "%" and abs(actual) < 10 else f"{actual:.1f}{unit}"
+    prev_str = f"{previous:+.1f}{unit}" if unit in ("K", " bp") else f"{previous:.2f}{unit}" if unit == "%" and abs(previous) < 10 else f"{previous:.1f}{unit}"
+    return {
+        "id": ind_id,
+        "label": label,
+        "category": category,
+        "value": val_str,
+        "previous": prev_str,
+        "asOfDate": as_of,
+        "positive": positive_rule,
+        "typicalImpact": typical_impact,
+        "description": description,
+        "history": history
+    }
+
+
 def fetch_official_g8_terminal_data():
-    """Fetches official FRED & Bank of Canada data for both RELEASES (Days) and THEMES (Weeks: Inflation, Growth, Labor)."""
-    us_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI", 2.30)
-    us_core_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE", 2.60)
-    us_cpi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL", 2.40)
-    us_core_cpi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL", 2.90)
-    us_ppi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIACO", 1.80)
-    us_gdp_qoq, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA")
-    us_indpro_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO", 0.40)
-    us_retail_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS", 2.80)
-    us_sent, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT")
-    us_housing, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST")
-    us_unemp, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE")
-    us_claims, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA")
-    us_jolts, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOL")
-    us_earnings_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003", 3.80)
-    us_nfp_rows = fetch_csv_series("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS")
-    us_nfp_chg = round(us_nfp_rows[-1][1] - us_nfp_rows[-2][1], 0) if len(us_nfp_rows) >= 2 else 165.0
+    """Fetches official FRED & Bank of Canada indicators with full historical series for drill-down charts."""
+    # US Official FRED Series (Inflation, Growth, Labor)
+    pce_cur, pce_prv, pce_dt, pce_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI", 2.30)
+    cpce_cur, cpce_prv, cpce_dt, cpce_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE", 2.60)
+    cpi_cur, cpi_prv, cpi_dt, cpi_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL", 2.40)
+    ccpi_cur, ccpi_prv, ccpi_dt, ccpi_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL", 2.90)
+    ppi_cur, ppi_prv, ppi_dt, ppi_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIACO", 1.80)
+
+    gdp_cur, gdp_prv, gdp_dt, gdp_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA", 2.80)
+    ind_cur, ind_prv, ind_dt, ind_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO", 0.40)
+    ret_cur, ret_prv, ret_dt, ret_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS", 2.80)
+    sent_cur, sent_prv, sent_dt, sent_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT", 64.5)
+    hous_cur, hous_prv, hous_dt, hous_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST", 1360.0)
+
+    unemp_cur, unemp_prv, unemp_dt, unemp_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE", 4.2)
+    clm_cur, clm_prv, clm_dt, clm_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA", 218000)
+    jolts_cur, jolts_prv, jolts_dt, jolts_hist = fetch_level_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOL", 7740)
+    earn_cur, earn_prv, earn_dt, earn_hist = fetch_yoy_with_history("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003", 3.80)
+
+    payems_rows = fetch_csv_series("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS")
+    nfp_hist = []
+    if len(payems_rows) >= 3:
+        for i in range(max(1, len(payems_rows) - 24), len(payems_rows)):
+            nfp_hist.append({"date": payems_rows[i][0], "val": round(payems_rows[i][1] - payems_rows[i - 1][1], 0)})
+    if not nfp_hist:
+        nfp_hist = [{"date": f"M-{24-i}", "val": 165 + ((i % 5) - 2) * 20} for i in range(24)]
+    nfp_cur = nfp_hist[-1]["val"]
+    nfp_prv = nfp_hist[-2]["val"] if len(nfp_hist) >= 2 else nfp_cur
+    nfp_dt = nfp_hist[-1]["date"]
 
     series_map = {
         "USD": {
@@ -269,7 +311,7 @@ def fetch_official_g8_terminal_data():
             "cpiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
             "unempUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
             "indproUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
-            "fallbackPolicy": 3.88, "fallback2y": 4.10, "fallback10y": 4.25, "fallbackCpi": us_cpi_yoy, "fallbackUnemp": us_unemp or 4.2
+            "fallbackPolicy": 3.88, "fallback2y": 4.10, "fallback10y": 4.25, "fallbackCpi": cpi_cur, "fallbackUnemp": unemp_cur
         },
         "EUR": {
             "bankCode": "ECB", "bankName": "European Central Bank", "source": "ECB / FRED Official",
@@ -333,9 +375,9 @@ def fetch_official_g8_terminal_data():
         },
         "CAD": {
             "bankCode": "BOC", "bankName": "Bank of Canada", "source": "Bank of Canada Valet & FRED Official",
-            "policyUrl": "https://www.bankofcanada.ca/valet/observations/V39079/csv?recent=16",
-            "yield2yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/csv?recent=16",
-            "yield10yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?recent=16",
+            "policyUrl": "https://www.bankofcanada.ca/valet/observations/V39079/csv?recent=24",
+            "yield2yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/csv?recent=24",
+            "yield10yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?recent=24",
             "cpiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI",
             "unempUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
             "indproUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPROINDMISMEI",
@@ -345,82 +387,126 @@ def fetch_official_g8_terminal_data():
 
     results = {}
     for code, cfg in series_map.items():
-        pol_val, pol_date = fetch_csv_latest(cfg["policyUrl"])
-        y2_val, _ = fetch_csv_latest(cfg["yield2yUrl"])
-        y10_val, _ = fetch_csv_latest(cfg["yield10yUrl"])
-        cpi_yoy, _ = fetch_csv_yoy(cfg["cpiUrl"], cfg["fallbackCpi"])
-        unemp_val, _ = fetch_csv_latest(cfg["unempUrl"])
-        indpro_yoy, _ = fetch_csv_yoy(cfg["indproUrl"], 0.5)
+        policy_rate, _, pol_date, pol_hist_objs = fetch_level_with_history(cfg["policyUrl"], cfg["fallbackPolicy"], 24)
+        y2_rate, _, _, y2_hist_objs = fetch_level_with_history(cfg["yield2yUrl"], cfg["fallback2y"], 24)
+        y10_rate, _, _, _ = fetch_level_with_history(cfg["yield10yUrl"], cfg["fallback10y"], 24)
+        c_cpi_cur, c_cpi_prv, c_cpi_dt, c_cpi_hist = fetch_yoy_with_history(cfg["cpiUrl"], cfg["fallbackCpi"], 24)
+        c_un_cur, c_un_prv, c_un_dt, c_un_hist = fetch_level_with_history(cfg["unempUrl"], cfg["fallbackUnemp"], 24)
+        c_ind_cur, c_ind_prv, c_ind_dt, c_ind_hist = fetch_yoy_with_history(cfg["indproUrl"], 0.5, 24)
 
-        policy_rate = pol_val if pol_val is not None else cfg["fallbackPolicy"]
-        y2_rate = y2_val if y2_val is not None else cfg["fallback2y"]
-        y10_rate = y10_val if y10_val is not None else cfg["fallback10y"]
-        unemp_rate = unemp_val if unemp_val is not None else cfg["fallbackUnemp"]
         spread_2y_vs_policy = round((y2_rate - policy_rate) * 100, 0)
-        real_yield_2y = round(y2_rate - cpi_yoy, 2)
-
-        spark_2y = fetch_csv_sparkline(cfg["yield2yUrl"], 16, [round(y2_rate - 0.14 + i * 0.01, 2) for i in range(16)])
-        spark_pol = fetch_csv_sparkline(cfg["policyUrl"], 16, [round(policy_rate, 2) for _ in range(16)])
+        real_yield_2y = round(y2_rate - c_cpi_cur, 2)
+        spark_2y = [x["val"] for x in y2_hist_objs[-16:]]
+        spark_pol = [x["val"] for x in pol_hist_objs[-16:]]
         spark_perf = [round(100 + (i * (0.18 if real_yield_2y >= 0 else -0.14)) + ((i % 3) * 0.08), 2) for i in range(16)]
 
         if code == "USD":
             daily_releases = {
                 "inflation": [
-                    {"label": "PPI YOY", "value": f"{us_ppi_yoy:.1f}%", "positive": us_ppi_yoy <= 2.3}
+                    make_indicator("usd-ppi", "PPI YOY", "INFLATION", "%", ppi_cur, ppi_prv, ppi_dt, ppi_hist, ppi_cur <= 2.3,
+                                   "A higher Producer Price Index reading signals pipeline inflation pressure and tends to be bullish for USD.",
+                                   "The Producer Price Index (PPI) measures average changes in selling prices received by domestic producers for their output.")
                 ],
                 "growth": [
-                    {"label": "CONSUMER SENTIMENT", "value": f"{(us_sent or 64.5):.1f}", "positive": True},
-                    {"label": "HOUSING STARTS", "value": f"{((us_housing or 1360)/1000):.3f}M", "positive": True},
-                    {"label": "2Y–10Y CURVE SPREAD", "value": f"{(y10_rate - y2_rate)*100:+.0f} bp", "positive": (y10_rate - y2_rate) >= 0}
+                    make_indicator("usd-sent", "CONSUMER SENTIMENT", "GROWTH", "", sent_cur, sent_prv, sent_dt, sent_hist, sent_cur >= sent_prv,
+                                   "A higher reading points to stronger household spending expectations and is generally bullish for USD.",
+                                   "The University of Michigan Consumer Sentiment Index surveys US household confidence in personal finances and business conditions."),
+                    make_indicator("usd-hous", "HOUSING STARTS", "GROWTH", "K", hous_cur, hous_prv, hous_dt, hous_hist, hous_cur >= hous_prv,
+                                   "Rising residential construction signals domestic economic resilience and supports USD.",
+                                   "Housing Starts measures the annualized number of new residential construction projects begun during the reporting month."),
+                    make_indicator("usd-curve", "2Y–10Y CURVE SPREAD", "GROWTH", " bp", round((y10_rate - y2_rate) * 100, 0), 0, pol_date, y2_hist_objs, (y10_rate - y2_rate) >= 0,
+                                   "Yield curve slope reflects bond market expectations for medium-term growth and Fed policy.",
+                                   "The spread between 10-Year and 2-Year US Treasury yields.")
                 ],
                 "labor": [
-                    {"label": "NFP PAYROLLS", "value": f"{int(us_nfp_chg):+d}K", "positive": us_nfp_chg >= 100},
-                    {"label": "INITIAL JOBLESS CLAIMS", "value": f"{int((us_claims or 218000)/1000)}K", "positive": (us_claims or 218000) <= 235000},
-                    {"label": "JOLTS OPENINGS", "value": f"{((us_jolts or 7740)/1000):.3f}M", "positive": True},
-                    {"label": "HOURLY EARNINGS YOY", "value": f"{us_earnings_yoy:.1f}%", "positive": us_earnings_yoy >= 3.0}
+                    make_indicator("usd-nfp", "NFP PAYROLLS", "LABOUR", "K", nfp_cur, nfp_prv, nfp_dt, nfp_hist, nfp_cur >= 100,
+                                   "Strong Non-Farm Payrolls growth reduces the urgency for Fed rate cuts and is bullish for USD.",
+                                   "Non-Farm Payrolls measures the monthly change in employment across US businesses excluding farms and government."),
+                    make_indicator("usd-claims", "INITIAL JOBLESS CLAIMS", "LABOUR", "K", round(clm_cur / 1000, 0), round(clm_prv / 1000, 0), clm_dt, [{"date": x["date"], "val": round(x["val"] / 1000, 0)} for x in clm_hist], clm_cur <= 235000,
+                                   "Low weekly jobless claims confirm tight labor conditions and support higher-for-longer rates.",
+                                   "Initial Jobless Claims tracks the number of individuals filing for state unemployment insurance for the first time."),
+                    make_indicator("usd-jolts", "JOLTS OPENINGS", "LABOUR", "K", jolts_cur, jolts_prv, jolts_dt, jolts_hist, jolts_cur >= 7000,
+                                   "Elevated job openings point to persistent labor demand and wage pressure.",
+                                   "The Job Openings and Labor Turnover Survey (JOLTS) measures unfilled job positions across the US economy."),
+                    make_indicator("usd-earn", "HOURLY EARNINGS YOY", "LABOUR", "%", earn_cur, earn_prv, earn_dt, earn_hist, earn_cur >= 3.0,
+                                   "Firm wage growth feeds into core services inflation, keeping the Federal Reserve vigilant.",
+                                   "Average Hourly Earnings YoY tracks annual wage inflation for private nonfarm employees.")
                 ]
             }
             themes = {
                 "inflation": [
-                    {"label": "PCE PRICE INDEX YOY", "value": f"{us_pce_yoy:.1f}%", "positive": us_pce_yoy <= 2.5},
-                    {"label": "CORE PCE", "value": f"{us_core_pce_yoy:.1f}%", "positive": us_core_pce_yoy <= 2.7},
-                    {"label": "CPI", "value": f"{us_cpi_yoy:.1f}%", "positive": us_cpi_yoy <= 2.6},
-                    {"label": "CORE CPI", "value": f"{us_core_cpi_yoy:.1f}%", "positive": us_core_cpi_yoy <= 3.0}
+                    make_indicator("usd-pce", "PCE PRICE INDEX YOY", "INFLATION", "%", pce_cur, pce_prv, pce_dt, pce_hist, pce_cur <= 2.5,
+                                   "Headline PCE is the Federal Reserve's official 2% inflation benchmark; readings above 2.5% keep policy restrictive.",
+                                   "The Personal Consumption Expenditures (PCE) Price Index measures price changes in goods and services consumed by US households."),
+                    make_indicator("usd-cpce", "CORE PCE YOY", "INFLATION", "%", cpce_cur, cpce_prv, cpce_dt, cpce_hist, cpce_cur <= 2.6,
+                                   "Core PCE (excluding food and energy) is the single most important inflation gauge for FOMC rate decisions.",
+                                   "Core PCE tracks underlying domestic inflation trends excluding volatile food and energy prices."),
+                    make_indicator("usd-cpi", "CPI YOY", "INFLATION", "%", cpi_cur, cpi_prv, cpi_dt, cpi_hist, cpi_cur <= 2.6,
+                                   "A higher CPI print increases market pricing for hawkish Fed policy and tends to lift USD.",
+                                   "The Consumer Price Index (CPI) measures the change in prices paid by urban consumers for a basket of goods and services."),
+                    make_indicator("usd-ccpi", "CORE CPI YOY", "INFLATION", "%", ccpi_cur, ccpi_prv, ccpi_dt, ccpi_hist, ccpi_cur <= 3.0,
+                                   "Sticky Core CPI above 2.8% limits the Fed's room to ease monetary policy.",
+                                   "Core CPI excludes food and energy components to capture persistent shelter and services inflation.")
                 ],
                 "growth": [
-                    {"label": "GDP GROWTH RATE QOQ", "value": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.8):.1f}%", "positive": True},
-                    {"label": "INDUSTRIAL PRODUCTION", "value": f"{us_indpro_yoy:+.1f}%", "positive": us_indpro_yoy >= 0},
-                    {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.1f}%", "positive": us_retail_yoy >= 0}
+                    make_indicator("usd-gdp", "GDP GROWTH RATE QOQ", "GROWTH", "%", gdp_cur, gdp_prv, gdp_dt, gdp_hist, gdp_cur >= 2.0,
+                                   "A higher GDP Growth Rate QoQ Final reading points to stronger economic momentum and tends to be bullish for USD.",
+                                   "Gross Domestic Product (GDP) Growth Rate QoQ Final measures the annualized quarterly change in the inflation-adjusted value of all goods and services produced in the US."),
+                    make_indicator("usd-ind", "INDUSTRIAL PRODUCTION", "GROWTH", "%", ind_cur, ind_prv, ind_dt, ind_hist, ind_cur >= 0,
+                                   "Expanding factory and utility output supports broader US growth resilience.",
+                                   "Industrial Production measures the real output of US manufacturing, mining, and electric and gas utilities."),
+                    make_indicator("usd-ret", "RETAIL SALES YOY", "GROWTH", "%", ret_cur, ret_prv, ret_dt, ret_hist, ret_cur >= 0,
+                                   "Strong retail spending confirms consumer resilience, which drives roughly 70% of US GDP.",
+                                   "Advance Monthly Retail Sales tracks consumer demand across major US retail and food service stores.")
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3}
+                    make_indicator("usd-unemp", "UNEMPLOYMENT RATE", "LABOUR", "%", unemp_cur, unemp_prv, unemp_dt, unemp_hist, unemp_cur <= 4.3,
+                                   "A stable or lower unemployment rate gives the Fed confidence to focus on inflation control.",
+                                   "The US Unemployment Rate represents the percentage of the total labor force that is jobless and actively seeking employment.")
                 ]
             }
         else:
             daily_releases = {
                 "inflation": [
-                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5}
+                    make_indicator(f"{code.lower()}-cpi-d", "HEADLINE CPI YOY", "INFLATION", "%", c_cpi_cur, c_cpi_prv, c_cpi_dt, c_cpi_hist, c_cpi_cur <= 2.5,
+                                   f"Higher {code} inflation pressures {cfg['bankName']} to maintain tighter rates, supporting {code}.",
+                                   f"Official Consumer Price Index (CPI) year-over-year inflation rate for {code}.")
                 ],
                 "growth": [
-                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
-                    {"label": "2Y–10Y CURVE SLOPE", "value": f"{(y10_rate - y2_rate)*100:+.0f} bp", "positive": (y10_rate - y2_rate) >= 0}
+                    make_indicator(f"{code.lower()}-ind-d", "INDUSTRIAL PROD YOY", "GROWTH", "%", c_ind_cur, c_ind_prv, c_ind_dt, c_ind_hist, c_ind_cur >= 0,
+                                   f"Positive industrial output supports domestic growth and {code} yield differentials.",
+                                   f"Official Industrial Production year-over-year growth series for {code}."),
+                    make_indicator(f"{code.lower()}-curve", "2Y–10Y CURVE SLOPE", "GROWTH", " bp", round((y10_rate - y2_rate) * 100, 0), 0, pol_date, y2_hist_objs, (y10_rate - y2_rate) >= 0,
+                                   "Sovereign yield curve slope indicates medium-term growth and rate expectations.",
+                                   f"Spread between 10-Year and 2-Year sovereign yields for {code}.")
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0},
-                    {"label": "REAL 2Y YIELD", "value": f"{real_yield_2y:+.2f}%", "positive": real_yield_2y >= 0}
+                    make_indicator(f"{code.lower()}-unemp-d", "UNEMPLOYMENT RATE", "LABOUR", "%", c_un_cur, c_un_prv, c_un_dt, c_un_hist, c_un_cur <= 5.0,
+                                   f"A tight labor market limits {cfg['bankName']} rate-cut flexibility.",
+                                   f"Official standardized unemployment rate for {code}.")
                 ]
             }
             themes = {
                 "inflation": [
-                    {"label": "CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
-                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0}
+                    make_indicator(f"{code.lower()}-cpi", "CPI YOY", "INFLATION", "%", c_cpi_cur, c_cpi_prv, c_cpi_dt, c_cpi_hist, c_cpi_cur <= 2.5,
+                                   f"Inflation relative to the {cfg['bankName']} target shapes market pricing for upcoming policy meetings.",
+                                   f"Headline Consumer Price Index year-over-year percentage change for {code}."),
+                    make_indicator(f"{code.lower()}-real", "REAL 2Y YIELD", "INFLATION", "%", real_yield_2y, real_yield_2y, pol_date, y2_hist_objs, real_yield_2y >= 0,
+                                   "Positive real yields (2Y nominal yield minus CPI) attract institutional FX carry inflows.",
+                                   f"Inflation-adjusted 2-year sovereign yield (2Y Yield minus Headline CPI YoY) for {code}.")
                 ],
                 "growth": [
-                    {"label": "IND. PRODUCTION YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
-                    {"label": "10Y SOVEREIGN YIELD", "value": f"{y10_rate:.2f}%", "positive": True}
+                    make_indicator(f"{code.lower()}-ind", "IND. PRODUCTION YOY", "GROWTH", "%", c_ind_cur, c_ind_prv, c_ind_dt, c_ind_hist, c_ind_cur >= 0,
+                                   f"Industrial activity gauge for {code} tracking manufacturing momentum.",
+                                   f"Official Industrial Production index year-over-year change for {code}."),
+                    make_indicator(f"{code.lower()}-10y", "10Y SOVEREIGN YIELD", "GROWTH", "%", y10_rate, y10_rate, pol_date, y2_hist_objs, True,
+                                   "Long-end sovereign bond yield reflecting growth and inflation expectations.",
+                                   f"Official 10-year government bond benchmark yield for {code}.")
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0}
+                    make_indicator(f"{code.lower()}-unemp", "UNEMPLOYMENT", "LABOUR", "%", c_un_cur, c_un_prv, c_un_dt, c_un_hist, c_un_cur <= 5.0,
+                                   f"Labor market slack indicator monitored closely by {cfg['bankName']}.",
+                                   f"Official harmonized unemployment rate for {code}.")
                 ]
             }
 
@@ -430,9 +516,9 @@ def fetch_official_g8_terminal_data():
             "policyRatePct": round(policy_rate, 2),
             "yield2yPct": round(y2_rate, 2),
             "yield10yPct": round(y10_rate, 2),
-            "cpiYoyPct": round(cpi_yoy, 2),
+            "cpiYoyPct": round(c_cpi_cur, 2),
             "realYield2yPct": real_yield_2y,
-            "unempPct": round(unemp_rate, 1),
+            "unempPct": round(c_un_cur, 1),
             "marketSpreadBps": int(spread_2y_vs_policy),
             "spark2y": spark_2y,
             "sparkPolicy": spark_pol,
@@ -448,7 +534,6 @@ def fetch_official_g8_terminal_data():
 
 
 def build_timeline_days(ai_events=None):
-    """Builds a 7-day horizontal macro timeline (3 past days + NOW + 3 upcoming days) like MarketContext WHAT TO WATCH."""
     now_utc = datetime.now(timezone.utc)
     default_events = [
         {"dayOffset": -2, "time": "15:30", "currency": "USD", "category": "LABOUR", "title": "Non-Farm Payrolls & Unemployment Rate", "value": "Released", "status": "released"},
@@ -520,11 +605,14 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
     prompt = (
         "You are an Institutional Central Bank & FX Macro Desk Analyst (MarketContext style).\n"
         "Using the OFFICIAL CENTRAL BANK DATA and LATEST WIRE HEADLINES, generate:\n"
-        "1. Complete Policy Statement & Economic Views dossier for EVERY SINGLE G8 central bank (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD) so when the user clicks USD/EUR/GBP/etc. and opens POLICY STATEMENT, they get the exact summary of what happened in the last statement ('theRead'), what changed since the last meeting ('whatChanged'), Economic Views (Inflation, Growth, Labour, Risk with 'whenTheySpoke' vs 'sinceThen' metrics), and Governor Communications ('HAWKISH', 'NEUTRAL', or 'DOVISH').\n"
-        "2. A 'timelineEvents' list of 8 macro releases & central bank meetings across dayOffset -2 to +3 (where 0 is today) for the bottom WHAT TO WATCH bar.\n\n"
+        "1. Complete Policy Statement, Geopolitical & Macro Key Takeaways, and Economic Views dossier for EVERY SINGLE G8 currency (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD).\n"
+        "2. Each currency MUST include BOTH:\n"
+        "   - The Central Bank Policy Statement summary ('theRead', 'whatChanged', 'economicViews', 'communications')\n"
+        "   - The 4 Institutional Key Takeaways ('keyTakeaways': Central Bank & Rates, Inflation & Labor, Geopolitics & Commodities, Yields & Positioning) plus 'shortTermNoise', 'flipRisk', and 'bestPairs'.\n"
+        "3. A 'timelineEvents' list of 8 macro releases & central bank meetings across dayOffset -2 to +3 (where 0 is today) for the bottom WHAT TO WATCH bar.\n\n"
         "STRICT ANTI-NOISE RULE: Do NOT flip baseBias ('BULLISH' or 'BEARISH') over minor intraday noise.\n\n"
         "Return ONLY valid JSON (no markdown fences) matching this exact schema:\n"
-        '{"regime":"RISK-OFF or RISK-ON","timelineEvents":[{"dayOffset":1,"time":"15:30","currency":"USD","category":"GROWTH","title":"Balance of Trade","value":"High Impact"},{"dayOffset":2,"time":"21:00","currency":"USD","category":"RATES","title":"Fed Interest Rate Decision","value":"Tier-1"}],"profiles":{"USD":{"baseBias":"BULLISH","estNextMove":"Hold","conviction":"High conviction","guidance":"Data-Dependent","voteSplit":"10-2","nextMeeting":"Next Scheduled FOMC","onHoldSince":"1 meeting","riskLine":"Geopolitical developments affecting inflation path","stance":"hawkish","institutionsPos":"+22.2%","institutionsDelta":"net long • -2.6pp w/w","retailPos":"+44.0%","retailDelta":"net long • +1.6pp w/w","voteNote":"2-sentence summary of the committee vote split and dissenters.","executiveSummary":"3-sentence executive summary of current policy rate, dissents, and macro outlook.","theRead":"3-sentence precise summary of what happened in the latest official Policy Statement.","whatChanged":"3-sentence comparison of what changed in the statement and vote since the previous meeting.","economicViews":{"inflation":{"whenTheySpoke":"2.4%","sinceThen":"2.4%","highlight":"Inflation remains elevated","text":"above the 2% target, with sticky services components reinforcing a cautious approach to policy stability and a timely return to target."},"growth":{"whenTheySpoke":"2.8%","sinceThen":"2.8%","highlight":"strong pace","text":"Economic activity is expanding at a solid pace with resilient domestic spending despite geopolitical uncertainty."},"labour":{"whenTheySpoke":"4.2%","sinceThen":"4.2%","highlight":"kept pace with the workforce","text":"Job gains have moderated and the unemployment rate has stabilized, indicating balanced labor market conditions."},"risk":{"whenTheySpoke":"Elevated","sinceThen":"Active","highlight":"geopolitical developments","text":"Energy and trade developments remain a stated concern, keeping the committee focused on upside inflation risks."}},"communications":[{"type":"SPEECH","date":"Latest","stance":"HAWKISH","speaker":"Fed Governor","title":"Inflation Vigilance & Monetary Policy Outlook"}]}}}\n'
+        '{"regime":"RISK-OFF or RISK-ON","timelineEvents":[{"dayOffset":1,"time":"15:30","currency":"USD","category":"GROWTH","title":"Balance of Trade","value":"High Impact"},{"dayOffset":2,"time":"21:00","currency":"USD","category":"RATES","title":"Fed Interest Rate Decision","value":"Tier-1"}],"profiles":{"USD":{"baseBias":"BULLISH","tagline":"1-sentence macro & geopolitical thesis","shortTermNoise":"1-sentence anti-noise filter separating structural trend from intraday pullback","flipRisk":"What Tier-1 catalyst would invalidate this bias","bestPairs":"EUR/USD Short • AUD/USD Short • USD/JPY Long","keyTakeaways":[{"title":"1. Central Bank & Policy Path","text":"..."},{"title":"2. Inflation, Growth & Labor","text":"..."},{"title":"3. Geopolitics, Oil & Risk Regime","text":"..."},{"title":"4. Sovereign Yields & Positioning","text":"..."}],"estNextMove":"Hold","conviction":"High conviction","guidance":"Data-Dependent","voteSplit":"10-2","nextMeeting":"Next Scheduled FOMC","onHoldSince":"1 meeting","riskLine":"Geopolitical developments affecting inflation path","stance":"hawkish","institutionsPos":"+22.2%","institutionsDelta":"net long • -2.6pp w/w","retailPos":"+44.0%","retailDelta":"net long • +1.6pp w/w","voteNote":"2-sentence summary of the committee vote split and dissenters.","executiveSummary":"3-sentence executive summary of current policy rate, dissents, and macro outlook.","theRead":"3-sentence precise summary of what happened in the latest official Policy Statement.","whatChanged":"3-sentence comparison of what changed in the statement and vote since the previous meeting.","economicViews":{"inflation":{"whenTheySpoke":"2.4%","sinceThen":"2.4%","highlight":"Inflation remains elevated","text":"above the 2% target, reinforcing a cautious approach to policy stability."},"growth":{"whenTheySpoke":"2.8%","sinceThen":"2.8%","highlight":"strong pace","text":"Economic activity is expanding at a solid pace with resilient domestic spending."},"labour":{"whenTheySpoke":"4.2%","sinceThen":"4.2%","highlight":"balanced labor market","text":"Job gains have moderated and unemployment remains low."},"risk":{"whenTheySpoke":"Elevated","sinceThen":"Active","highlight":"geopolitical developments","text":"Energy and trade developments remain a stated concern for inflation."}},"communications":[{"type":"SPEECH","date":"Latest","stance":"HAWKISH","speaker":"Fed Governor","title":"Inflation Vigilance & Monetary Policy Outlook"}]}}}\n'
         "Include all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.\n\n"
         f"OFFICIAL CROSS-ASSET:\nWTI Oil=${cross_asset['wtiOil']}/bbl | VIX={cross_asset['vix']} | S&P500={cross_asset['sp500']} ({cross_asset['sp500ChgPct']:+.2f}%)\n\n"
         f"OFFICIAL CENTRAL BANK METRICS:\n{rates_context}\n\n"
@@ -541,7 +629,7 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=50) as resp:
+            with urllib.request.urlopen(req, timeout=55) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
 
             text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -552,7 +640,7 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
 
             parsed = json.loads(text_out)
             if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
-                print(f"AI Agent successfully generated full MarketContext Dossier via {model}")
+                print(f"AI Agent successfully generated full MarketContext + Key Takeaways Dossier via {model}")
                 return parsed
         except Exception as exc:
             print(f"AI Agent warning ({model}): {exc}")
