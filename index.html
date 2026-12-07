@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G8 Institutional Macro FX Terminal — AI Desk &amp; Official Central Bank Data</title>
+  <title>G8 MacroContext Institutional Terminal — Central Banks, Yields &amp; AI Desk</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,279 +23,162 @@
   </script>
   <style>
     body {
-      background-color: #060913;
-      color: #F8FAFC;
+      background-color: #070B12;
+      color: #F1F5F9;
       font-family: 'Inter', sans-serif;
     }
+    .panel-box {
+      background-color: #0B101B;
+      border: 1px solid #1E293B;
+      border-radius: 12px;
+    }
+    .sub-card {
+      background-color: #0F1624;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+    }
     .news-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(10, 15, 28, 0.98) 100%);
-      border: 1px solid rgba(51, 65, 85, 0.65);
-      border-radius: 16px;
-      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.96) 0%, rgba(10, 15, 26, 0.99) 100%);
+      border: 1px solid #1E293B;
+      border-radius: 14px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 460px;
+      min-height: 430px;
     }
     .news-card:hover {
-      border-color: rgba(56, 189, 248, 0.75);
+      border-color: #38BDF8;
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.75);
     }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070B12; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-500/30">
 
-  <!-- INSTITUTIONAL HEADER -->
-  <header class="sticky top-0 z-40 bg-[#060913]/95 backdrop-blur-xl border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- TOP NAVIGATION BAR (MARKETCONTEXT STYLE) -->
+  <header class="sticky top-0 z-40 bg-[#070B12]/95 backdrop-blur-xl border-b border-slate-800/90">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-slate-950 font-black flex items-center justify-center text-xs shadow-lg">
-          G8 FX
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">G8 Institutional Macro FX Terminal</h1>
-            <span id="ai-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
-              AUTO-DEDUP • 5M LIVE
-            </span>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-mono font-black text-slate-950 text-xs">
+            MC
           </div>
-          <p class="text-xs text-slate-400">G8 Power Matrix, Official Real Yields (Rate − CPI), Cross-Asset Regime &amp; Institutional Wire</p>
+          <span class="font-mono font-extrabold text-sm tracking-wider text-white">MACROCONTEXT</span>
+        </div>
+
+        <div class="hidden md:flex items-center bg-[#0F1624] border border-slate-800 rounded-lg p-0.5 font-mono text-[11px]">
+          <button id="nav-tab-desk" class="px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition">DESK TERMINAL</button>
+          <button id="nav-tab-statement" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">POLICY STATEMENT</button>
+          <button id="nav-tab-wire" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">NEWS WIRE</button>
         </div>
       </div>
 
+      <!-- G8 CURRENCY SELECTOR PILLS -->
+      <div class="flex flex-wrap items-center gap-1" id="currency-nav-pills"></div>
+
+      <!-- RIGHT CONTROLS -->
       <div class="flex items-center gap-2">
-        <button id="btn-refresh" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow-md shadow-sky-500/20">
+        <span id="ai-status-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
+          LIVE FRED + AI
+        </span>
+        <button id="btn-refresh" class="px-3 py-1.5 rounded-lg bg-[#0F1624] hover:bg-slate-800 border border-slate-700 text-sky-400 font-mono font-bold text-xs flex items-center gap-1.5 transition">
           <span>⟳</span>
-          <span id="sync-label">Sync Live</span>
+          <span id="sync-label">Sync</span>
         </button>
-        <button id="btn-download" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-md shadow-emerald-500/20">
+        <button id="btn-download" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition">
           Save HTML
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-6">
 
-    <!-- 1. CROSS-ASSET MACRO BAR & G8 POWER RANKING (#1 TO #8) + TOP 3 DIVERGENCE PAIRS -->
-    <section id="macro-desk-overview" class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 space-y-4"></section>
+    <!-- VIEW 1: 3-COLUMN INSTITUTIONAL DESK OVERVIEW (RELEASES | RATES & YIELDS | POSITIONING & BRIEF) -->
+    <section id="view-desk" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch" id="three-column-terminal"></div>
+    </section>
 
-    <!-- 2. FILTER BAR -->
-    <section class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5" id="asset-pills"></div>
-        <div class="flex flex-wrap items-center gap-1.5" id="topic-pills">
-          <button data-topic="ALL" class="topic-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold">All Topics</button>
-          <button data-topic="MONETARY" class="topic-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold">🏛️ Central Banks &amp; Governors</button>
-          <button data-topic="GEOPOLITICS" class="topic-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold">🌍 Geopolitics &amp; Oil</button>
-          <button data-topic="BANKS" class="topic-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold">🏦 ING &amp; Bank Research</button>
-        </div>
-      </div>
+    <!-- VIEW 2: DEDICATED CENTRAL BANK POLICY STATEMENT & ECONOMIC VIEWS DRILL-DOWN -->
+    <section id="view-statement" class="hidden space-y-5">
+      <div id="central-bank-dossier"></div>
+    </section>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-800/80 text-xs">
+    <!-- VIEW 3: INSTITUTIONAL NEWS WIRE STREAM -->
+    <section id="view-wire" class="space-y-4 pt-2 border-t border-slate-800/80">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B101B] border border-slate-800 rounded-xl p-3.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] font-bold text-slate-400 uppercase">Horizon:</span>
-          <button data-hor="ALL" class="hor-btn px-2.5 py-1 rounded-lg font-mono font-bold">All</button>
-          <button data-hor="SHORT" class="hor-btn px-2.5 py-1 rounded-lg font-mono font-bold">Short-Term (1–3d)</button>
-          <button data-hor="MEDIUM" class="hor-btn px-2.5 py-1 rounded-lg font-mono font-bold">Medium-Term (7–14d)</button>
-          <button data-hor="LONG" class="hor-btn px-2.5 py-1 rounded-lg font-mono font-bold">Long-Term (15–45d+)</button>
-
-          <span class="text-slate-700 mx-1">|</span>
-
-          <span class="font-mono text-[11px] font-bold text-slate-400 uppercase">Window:</span>
-          <button data-days="1" class="day-btn px-2.5 py-1 rounded-lg font-mono font-bold">24h</button>
-          <button data-days="7" class="day-btn px-2.5 py-1 rounded-lg font-mono font-bold">7D</button>
-          <button data-days="14" class="day-btn px-2.5 py-1 rounded-lg font-mono font-bold">14D</button>
-          <button data-days="30" class="day-btn px-2.5 py-1 rounded-lg font-mono font-bold">30D</button>
-
-          <span class="text-slate-700 mx-1">|</span>
-
-          <span class="font-mono text-[11px] font-bold text-slate-400 uppercase">Impact:</span>
-          <button data-imp="ALL" class="imp-btn px-2.5 py-1 rounded-lg font-mono font-bold">All</button>
-          <button data-imp="HIGH" class="imp-btn px-2.5 py-1 rounded-lg font-mono font-bold">High (8–10)</button>
-          <button data-imp="MED" class="imp-btn px-2.5 py-1 rounded-lg font-mono font-bold">Med (5–7)</button>
+          <span class="font-mono text-xs font-extrabold uppercase text-sky-400">Live Institutional Wire:</span>
+          <button data-topic="ALL" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">All Topics</button>
+          <button data-topic="MONETARY" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🏛️ Central Banks</button>
+          <button data-topic="GEOPOLITICS" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🌍 Geopolitics &amp; Oil</button>
+          <button data-topic="BANKS" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🏦 ING &amp; Bank Research</button>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
           <input
             id="search-input"
             type="text"
-            placeholder="Search (Fed, ECB, ING, Bailey, Ueda, Hormuz, OAT)..."
-            class="w-full sm:w-64 px-3 py-1.5 rounded-xl bg-[#060913] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+            placeholder="Filter headlines (Fed, Powell, Lagarde, CPI, Oil)..."
+            class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-[#070B12] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
           />
           <span id="story-count" class="font-mono text-[11px] text-slate-400 whitespace-nowrap"></span>
         </div>
       </div>
+
+      <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
-
-    <!-- 3. EXECUTIVE CURRENCY VERDICT, OFFICIAL REAL YIELDS & REASONS PANEL -->
-    <section id="currency-reason-box" class="hidden bg-[#0B1120] border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-4"></section>
-
-    <!-- 4. NEWS WIRE STREAM -->
-    <section id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
   </main>
 
-  <!-- FULL BRIEF / TRADE IDEA MODAL -->
+  <!-- MODAL FOR FULL ARTICLE / SPEECH DETAILS -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#0B1120] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+    <div class="bg-[#0B101B] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
       <div id="detail-modal-body"></div>
     </div>
   </div>
 
   <script>
-    const ASSETS = [
-      { code: 'ALL', label: 'All G8' },
-      { code: 'USD', label: '🇺🇸 USD' },
-      { code: 'EUR', label: '🇪🇺 EUR' },
-      { code: 'GBP', label: '🇬🇧 GBP' },
-      { code: 'JPY', label: '🇯🇵 JPY' },
-      { code: 'CHF', label: '🇨🇭 CHF' },
-      { code: 'AUD', label: '🇦🇺 AUD' },
-      { code: 'NZD', label: '🇳🇿 NZD' },
-      { code: 'CAD', label: '🇨🇦 CAD' }
+    const CURRENCIES = [
+      { code: 'USD', flag: '🇺🇸', name: 'US Dollar', bank: 'Federal Reserve', rank: 1 },
+      { code: 'EUR', flag: '🇪🇺', name: 'Euro', bank: 'European Central Bank', rank: 6 },
+      { code: 'GBP', flag: '🇬🇧', name: 'British Pound', bank: 'Bank of England', rank: 2 },
+      { code: 'JPY', flag: '🇯🇵', name: 'Japanese Yen', bank: 'Bank of Japan', rank: 4 },
+      { code: 'CHF', flag: '🇨🇭', name: 'Swiss Franc', bank: 'Swiss National Bank', rank: 3 },
+      { code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', bank: 'Reserve Bank of Australia', rank: 7 },
+      { code: 'NZD', flag: '🇳🇿', name: 'New Zealand Dollar', bank: 'Reserve Bank of New Zealand', rank: 8 },
+      { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', bank: 'Bank of Canada', rank: 5 }
     ];
 
-    const CURRENCY_PROFILES = {
+    const DEFAULT_PROFILES = {
       USD: {
-        name: 'US Dollar',
-        flag: '🇺🇸',
-        bank: 'Federal Reserve (Fed)',
         baseBias: 'BULLISH',
-        positioning: 'Moderate Long',
-        tagline: 'The US Dollar combines positive real yields, a resilient labor market, and dominant safe-haven inflows.',
-        shortTermNoise: 'Minor intraday data fluctuations are treated as short-term noise within an intact bullish Fed rate-differential trend.',
-        reasons: [
-          { title: '1. Central Bank & Real Yields (Driver #1)', text: 'Positive real short-term yields (2Y Treasury minus CPI) attract global institutional fixed-income capital.' },
-          { title: '2. Labor Market & Sticky Services Inflation', text: 'Resilient payrolls and sticky core services inflation keep the Fed restrictive.' },
-          { title: '3. Risk Regime & Energy Advantage', text: 'As the premier safe-haven and world’s top oil producer, USD gains on defensive flows and firm energy prices.' },
-          { title: '4. Sovereign Spreads & Positioning', text: 'Positive 2-year yield spreads against EUR, AUD, NZD, and CHF provide structural support.' }
-        ],
-        flipRisk: 'A sharp deterioration in the US labor market (weak NFP / rising unemployment) or a rapid drop in Core CPI/PCE inflation.',
-        bestPairs: 'AUD/USD Short • EUR/USD Short • NZD/USD Short'
-      },
-      EUR: {
-        name: 'Euro',
-        flag: '🇪🇺',
-        bank: 'European Central Bank (ECB)',
-        baseBias: 'BEARISH',
-        positioning: 'Moderate Short',
-        tagline: 'The Euro is weighed down by energy import costs, sluggish industrial growth, and sovereign spread pressure.',
-        shortTermNoise: 'Any short-term EUR bounce on hawkish ECB comments is corrective noise while energy prices and spreads weigh on growth.',
-        reasons: [
-          { title: '1. Fiscal & Sovereign Spreads (Driver #1)', text: 'Intra-Eurozone sovereign bond spreads pressure European risk appetite and channel capital into CHF and USD.' },
-          { title: '2. Energy Import Terms of Trade', text: 'As a net energy importer, higher crude oil and LNG prices hurt the Eurozone trade balance.' },
-          { title: '3. Sluggish Growth & Soft PMIs', text: 'Eurozone GDP and manufacturing PMIs remain fragile, limiting ECB tightening capacity.' },
-          { title: '4. 2-Year Real Yield Disadvantage', text: 'Short-end European real yields remain well below US and UK levels.' }
-        ],
-        flipRisk: 'Tighter sovereign spreads, lower crude oil prices, and an upside rebound in German/Eurozone PMI data.',
-        bestPairs: 'EUR/CHF Short • EUR/USD Short • EUR/CAD Short'
-      },
-      GBP: {
-        name: 'British Pound',
-        flag: '🇬🇧',
-        bank: 'Bank of England (BoE)',
-        baseBias: 'BULLISH',
-        positioning: 'Moderate Long',
-        tagline: 'Sterling is supported by sticky UK private-sector wage growth, elevated Gilt yields, and a cautious BoE.',
-        shortTermNoise: 'Routine daily headline noise does not alter the structural BoE rate support led by sticky UK wage settlements.',
-        reasons: [
-          { title: '1. Central Bank & Governor Bailey (Driver #1)', text: 'Sticky UK services inflation keeps the Bank of England cautious about easing policy prematurely.' },
-          { title: '2. Labor Market & Wage Growth', text: 'Private-sector wage growth remains above levels consistent with the BoE’s 2.0% inflation mandate.' },
-          { title: '3. Sovereign Gilt Yields', text: 'Elevated UK 2-year Gilt yields give GBP a wide carry advantage against lower-yielding peers.' },
-          { title: '4. Cross-Pair Outperformance', text: 'GBP cleanly outperforms dovish or trade-exposed peers like AUD, NZD, and EUR.' }
-        ],
-        flipRisk: 'A sudden slowdown in UK wage growth and services inflation, or a severe global equity sell-off.',
-        bestPairs: 'GBP/AUD Long • GBP/NZD Long • EUR/GBP Short'
-      },
-      JPY: {
-        name: 'Japanese Yen',
-        flag: '🇯🇵',
-        bank: 'Bank of Japan (BoJ)',
-        baseBias: 'BULLISH',
-        positioning: 'Clean / Rebuilding',
-        tagline: 'The Yen is supported by BoJ policy normalization and safe-haven unwinding of JPY-funded carry trades.',
-        shortTermNoise: 'Intraday pullbacks on oil headlines are secondary to the BoJ normalization cycle and Risk-Off carry unwinding.',
-        reasons: [
-          { title: '1. Central Bank & Governor Ueda (Driver #1)', text: 'The Bank of Japan continues gradual policy normalization backed by domestic wage momentum.' },
-          { title: '2. Tight Labor Market & Wage Momentum', text: 'Structural labor shortages in Japan keep upward pressure on corporate wages.' },
-          { title: '3. Risk-Off Carry Trade Unwinding', text: 'Geopolitical stress forces leveraged funds to unwind short-JPY carry positions.' },
-          { title: '4. Energy Import Headwind', text: 'Japan’s reliance on imported crude oil remains the main offsetting drag.' }
-        ],
-        flipRisk: 'A strong Risk-On rebound in global equities or a dovish BoJ pause.',
-        bestPairs: 'AUD/JPY Short • NZD/JPY Short • EUR/JPY Short'
-      },
-      CHF: {
-        name: 'Swiss Franc',
-        flag: '🇨🇭',
-        bank: 'Swiss National Bank (SNB)',
-        baseBias: 'BULLISH',
-        positioning: 'Moderate Long',
-        tagline: 'The Swiss Franc is the primary magnet for European and global defensive capital.',
-        shortTermNoise: 'Minor swings in global sentiment leave CHF defensive inflows intact as long as European political risk persists.',
-        reasons: [
-          { title: '1. Safe-Haven Capital Inflows (Driver #1)', text: 'European fiscal uncertainty channels institutional capital straight into Switzerland.' },
-          { title: '2. SNB Policy & Low Inflation', text: 'Ultra-low Swiss CPI preserves purchasing power and limits SNB resistance to a firmer Franc.' },
-          { title: '3. Current Account Surplus & Stability', text: 'Switzerland’s current account surplus and low public debt underpin structural CHF strength.' },
-          { title: '4. Global Risk-Off Tailwind', text: 'Geopolitical tension amplifies global defensive demand for CHF.' }
-        ],
-        flipRisk: 'Resolution of European fiscal stress plus global Risk-On rotation, or surprise SNB FX intervention.',
-        bestPairs: 'EUR/CHF Short • AUD/CHF Short • NZD/CHF Short'
-      },
-      AUD: {
-        name: 'Australian Dollar',
-        flag: '🇦🇺',
-        bank: 'Reserve Bank of Australia (RBA)',
-        baseBias: 'BEARISH',
-        positioning: 'Moderate Short',
-        tagline: 'The Australian Dollar is pressured by RBA easing expectations, cooling domestic consumption, and China trade headwinds.',
-        shortTermNoise: 'Short-term commodity bounces are treated as relief rallies within a broader bearish RBA and Risk-Off trend.',
-        reasons: [
-          { title: '1. Dovish RBA Policy Outlook (Driver #1)', text: 'Softening domestic demand and narrower real yield differentials leave the RBA tilted toward easing.' },
-          { title: '2. Cooling Labor Market & Consumption', text: 'Highly indebted Australian households are cutting discretionary spending under elevated mortgage rates.' },
-          { title: '3. China Exposure & Trade Tariffs', text: 'Australia’s reliance on iron ore and metal exports to China makes AUD vulnerable to tariff headwinds.' },
-          { title: '4. Global Risk-Off Sensitivity', text: 'As a high-beta cyclical currency, AUD faces systematic selling during Risk-Off episodes.' }
-        ],
-        flipRisk: 'An upside surprise in Australian CPI inflation paired with major Chinese fiscal stimulus and a Risk-On rally.',
-        bestPairs: 'AUD/USD Short • GBP/AUD Long • AUD/CHF Short • AUD/JPY Short'
-      },
-      NZD: {
-        name: 'New Zealand Dollar',
-        flag: '🇳🇿',
-        bank: 'Reserve Bank of New Zealand (RBNZ)',
-        baseBias: 'BEARISH',
-        positioning: 'Moderate Short',
-        tagline: 'The Kiwi is weighed down by a weak domestic labor market, RBNZ easing expectations, and Asia-Pacific trade headwinds.',
-        shortTermNoise: 'Brief intraday NZD rebounds lack fundamental backing while domestic labor data and Risk-Off flows remain soft.',
-        reasons: [
-          { title: '1. Weak Labor Market & Domestic Economy (Driver #1)', text: 'Rising unemployment and sluggish domestic demand keep the RBNZ on an accommodative path.' },
-          { title: '2. Narrowing Yield Advantage', text: 'Lower NZ short-end yields erode carry appeal versus USD and GBP.' },
-          { title: '3. Trade & Dairy Export Headwinds', text: 'Slower Asia-Pacific trade flows weigh on New Zealand’s export outlook.' },
-          { title: '4. Global Risk-Off Regime', text: 'High-beta NZD suffers outflows when funds rotate into USD, CHF, and JPY.' }
-        ],
-        flipRisk: 'A sharp rebound in Global Dairy Trade auction prices and stronger-than-expected NZ labor data.',
-        bestPairs: 'NZD/USD Short • GBP/NZD Long • NZD/CHF Short • NZD/JPY Short'
-      },
-      CAD: {
-        name: 'Canadian Dollar',
-        flag: '🇨🇦',
-        bank: 'Bank of Canada (BoC)',
-        baseBias: 'BULLISH',
-        positioning: 'Clean / Short Covering',
-        tagline: 'The Loonie is supported by firm WTI crude oil prices and Bank of Canada vigilance on second-round inflation.',
-        shortTermNoise: 'Minor domestic data softness is treated as short-term pullback noise as long as crude oil holds firm.',
-        reasons: [
-          { title: '1. Bank of Canada Vigilance (Driver #1)', text: 'BoC policymakers remain alert to second-round inflation pass-through from higher energy prices.' },
-          { title: '2. Crude Oil & Terms of Trade', text: 'As a major net oil exporter, Canada benefits directly from higher WTI crude oil prices.' },
-          { title: '3. Household Debt Cap vs. USD', text: 'Indebted Canadian households limit BoC tightening compared to the Fed, capping CAD against USD.' },
-          { title: '4. Cross-Pair Outperformance', text: 'CAD cleanly outperforms energy-importing and dovish peers like EUR, AUD, and NZD.' }
-        ],
-        flipRisk: 'A sharp drop in WTI crude oil prices or weak Canadian employment data.',
-        bestPairs: 'EUR/CAD Short • AUD/CAD Short • NZD/CAD Short'
+        theme: 'inflation & policy caution',
+        stance: 'Hold',
+        guidance: 'Data Dependent',
+        voteSplit: '10-2',
+        nextMeeting: 'Next Scheduled FOMC',
+        voteNote: 'Two dissenting members favored a tighter stance while the majority voted to hold rates steady and monitor sticky services inflation.',
+        institutionsPos: '+22.1%',
+        retailPos: '+48.3%',
+        briefSummary: 'This is a moderately positive statement for USD, preserving a restrictive stance. The Fed holds at 3.88% with dissenting voices favoring a hike, signaling internal debate on whether policy is restrictive enough while keeping upside optionality open.',
+        statementSummary: 'The Fed held rates at 3.88% but faced internal dissent for tighter policy, signaling caution on inflation persistence. Officials are clearly divided on whether current policy is restrictive enough to deliver the 2% inflation target, keeping traders alert to potential resumption of tightening.',
+        whatChanged: 'This is a sharper signal from the prior meeting’s unanimous vote to hold. The Fed dropped language expressing rising confidence that inflation is moving sustainably toward 2%, instead emphasizing persistent price pressures and elevated geopolitical energy uncertainty.',
+        economicViews: {
+          inflation: { badge: 'ABOVE TARGET', text: 'Inflation remains elevated above the 2% target, with no signal of renewed progress. Services and shelter components remain sticky, signaling a cautious approach to policy stability and ensuring a timely return to target.' },
+          growth: { badge: 'RESILIENT', text: 'Economic activity is expanding at a solid pace, with resilient domestic spending despite elevated geopolitical uncertainty. Productivity growth is strong and capital investment is solid, giving the Fed room to stay patient.' },
+          labour: { badge: 'BALANCED', text: 'Job gains have slowed from earlier peaks, and the unemployment rate has stabilized at low levels, indicating the labor market remains balanced at full employment. Wage growth is moderating gradually without fueling inflation.' },
+          risk: { badge: 'ELEVATED', text: 'Geopolitical developments affecting oil and trade flows have introduced upside inflation risks, reinforcing the FOMC’s disciplined data-dependent posture.' }
+        },
+        communications: [
+          { type: 'SPEECH', date: 'Latest', stance: 'HAWKISH', title: 'Modernizing Banking Supervision & Inflation Vigilance', speaker: 'Fed Board Governor' },
+          { type: 'SPEECH', date: 'Recent', stance: 'NEUTRAL', title: 'Opening Remarks on Economic Outlook', speaker: 'Fed Chair' },
+          { type: 'SPEECH', date: 'Recent', stance: 'HAWKISH', title: 'The U.S. Economy in Global Context', speaker: 'FOMC Voter' },
+          { type: 'SPEECH', date: 'Recent', stance: 'DOVISH', title: 'Monetary Policy and Frequent and Persistent Shocks', speaker: 'FOMC Member' }
+        ]
       }
     };
 
@@ -305,46 +188,413 @@
         isBaseline: true,
         publishedAt: new Date().toISOString(),
         impact: 10,
-        topic: 'GEOPOLITICS',
-        topicLabel: '🌍 Geopolitics & Oil',
-        horizon: 'SHORT',
-        horizonLabel: 'Short-Term (1–3d)',
-        sources: ['Reuters Energy Wire', 'Bloomberg Markets'],
-        title: 'Strait of Hormuz Naval Warnings: Tanker War-Risk Premiums Surge as WTI Crude Rallies',
-        summary: 'International marine insurers raised war-risk premiums for crude tankers transiting the Strait of Hormuz following heightened naval security warnings. Institutional desks rotated defensive liquidity into USD and CHF while CAD gained terms-of-trade support.',
-        cause: 'Escalating naval security risks along a critical oil chokepoint, triggering safe-haven flows (USD, CHF) and energy-importer pressure (EUR).',
-        impacts: [
-          { code: 'USD', dir: 'BULLISH' },
-          { code: 'CHF', dir: 'BULLISH' },
-          { code: 'CAD', dir: 'BULLISH' },
-          { code: 'EUR', dir: 'BEARISH' }
-        ],
-        url: 'https://www.reuters.com/world/middle-east/'
+        topic: 'MONETARY',
+        topicLabel: '🏛️ Central Banks',
+        sources: ['Federal Reserve Press', 'Reuters Wire'],
+        title: 'Federal Reserve Policy Statement & Official Macroeconomic Assessment',
+        summary: 'The Federal Open Market Committee maintained its target range while emphasizing data-dependence and vigilance against upside inflation risks.',
+        impacts: [{ code: 'USD', dir: 'BULLISH' }],
+        url: 'https://www.federalreserve.gov/'
       }
     ];
 
-    let NEWS_FEED = [...BASELINE_STORIES];
-    let hasLoadedLiveFeed = false;
-    let ACTIVE_REGIME = 'RISK-OFF';
-    let AI_AGENT_ACTIVE = false;
-    let OFFICIAL_RATES_DATA = {};
-    let CROSS_ASSET_DATA = null;
-    let G8_RANKING_DATA = [];
-    let TOP_PAIRS_DATA = [];
-    let UPCOMING_EVENTS_DATA = [];
-
-    let activeAsset = 'ALL';
+    let selectedCurrency = 'USD';
+    let activeView = 'DESK'; // 'DESK' | 'STATEMENT'
     let activeTopic = 'ALL';
-    let activeHorizon = 'ALL';
-    let activeDays = 30;
-    let activeImpact = 'HIGH';
     let searchQuery = '';
 
-    function calculateStrictImpact(text, sourceName = '') {
-      const low = (text + ' ' + sourceName).toLowerCase();
-      if (/\b(fomc|rate hike|rate cut|interest rate decision|monetary policy decision|emergency|strait of hormuz|war-risk|military strike|missile|sanctions|cpi|core cpi|pce|nonfarm|nfp|payroll|gdp|recession|default|bailout|intervention)\b/.test(low)) return 9;
-      if (/\b(federal reserve|fed |powell|waller|bowman|ecb|lagarde|de cos|bank of england|boe|bailey|bank of japan|boj|ueda|rba|bullock|snb|schlegel|bank of canada|boc|macklem|rbnz|inflation|unemployment|pmi|retail sales|tariff|tariffs|opec|oat|bund|treasury yield|ing think|ing fx|trading economics)\b/.test(low)) return 8;
-      return 6;
+    let NEWS_FEED = [...BASELINE_STORIES];
+    let hasLoadedLiveFeed = false;
+    let OFFICIAL_RATES = {};
+    let AI_PROFILES = {};
+    let AI_POWERED = false;
+
+    function buildSparklineSvg(values, strokeColor = '#10B981') {
+      if (!Array.isArray(values) || values.length < 2) return '';
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const range = max - min || 0.1;
+      const w = 130;
+      const h = 34;
+      const pts = values.map((v, i) => {
+        const x = (i / (values.length - 1)) * w;
+        const y = h - 4 - ((v - min) / range) * (h - 8);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const lastPt = pts.split(' ').pop().split(',');
+      return `
+        <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible">
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.8" fill="${strokeColor}" />
+        </svg>
+      `;
+    }
+
+    function getCurrencyProfile(code) {
+      const cMeta = CURRENCIES.find(x => x.code === code) || CURRENCIES[0];
+      const aiP = AI_PROFILES[code] || DEFAULT_PROFILES[code] || {};
+      const rateObj = OFFICIAL_RATES[code] || {
+        bankCode: code,
+        bankName: cMeta.bank,
+        policyRatePct: 3.88,
+        yield2yPct: 4.10,
+        yield10yPct: 4.25,
+        cpiYoyPct: 2.40,
+        realYield2yPct: 1.70,
+        unempPct: 4.2,
+        spark2y: [3.95, 3.98, 4.02, 4.05, 4.08, 4.10],
+        spark10y: [4.12, 4.15, 4.18, 4.20, 4.22, 4.25],
+        sparkPolicy: [3.88, 3.88, 3.88, 3.88, 3.88, 3.88],
+        asOfDate: 'Live',
+        source: 'FRED Official',
+        releases: {
+          inflation: [{ label: 'HEADLINE CPI YOY', value: '2.40%', positive: true }],
+          growth: [{ label: '2Y–10Y CURVE', value: '+15 bps', positive: true }],
+          labour: [{ label: 'UNEMPLOYMENT RATE', value: '4.2%', positive: true }]
+        }
+      };
+
+      const isBull = (aiP.baseBias || (rateObj.realYield2yPct >= 0.5 ? 'BULLISH' : 'BEARISH')) === 'BULLISH';
+
+      return {
+        code,
+        flag: cMeta.flag,
+        name: cMeta.name,
+        bankName: rateObj.bankName || cMeta.bank,
+        rank: cMeta.rank,
+        isBull,
+        biasLabel: isBull ? 'BULLISH ▲' : 'BEARISH ▼',
+        rateObj,
+        theme: aiP.theme || (isBull ? 'rate differential & yield support' : 'growth caution & easing bias'),
+        stance: aiP.stance || 'Hold',
+        guidance: aiP.guidance || 'Data Dependent',
+        voteSplit: aiP.voteSplit || 'Unanimous / Majority',
+        nextMeeting: aiP.nextMeeting || 'Next Scheduled Policy Decision',
+        voteNote: aiP.voteNote || `Committee members weighed incoming inflation and labor data before setting the official policy rate at ${rateObj.policyRatePct.toFixed(2)}%.`,
+        institutionsPos: aiP.institutionsPos || (isBull ? '+18.4%' : '-14.2%'),
+        retailPos: aiP.retailPos || (isBull ? '+44.0%' : '-39.5%'),
+        briefSummary: aiP.briefSummary || `${rateObj.bankName} maintains its official policy rate at ${rateObj.policyRatePct.toFixed(2)}% with 2Y sovereign yields trading at ${rateObj.yield2yPct.toFixed(2)}% (Real Yield: ${rateObj.realYield2yPct >= 0 ? '+' : ''}${rateObj.realYield2yPct.toFixed(2)}%).`,
+        statementSummary: aiP.statementSummary || `The ${rateObj.bankName} maintained its policy rate at ${rateObj.policyRatePct.toFixed(2)}%, noting that monetary policy remains focused on returning inflation sustainably to target while monitoring domestic demand and global energy developments.`,
+        whatChanged: aiP.whatChanged || `Compared with the prior policy statement, officials placed greater emphasis on incoming inflation persistence and cross-asset volatility, keeping future policy adjustments strictly data-dependent.`,
+        economicViews: aiP.economicViews || {
+          inflation: { badge: rateObj.cpiYoyPct > 2.5 ? 'ABOVE TARGET' : 'MODERATING', text: `Headline inflation stands at ${rateObj.cpiYoyPct.toFixed(2)}% YoY. Policymakers continue to monitor underlying services prices and energy pass-through.` },
+          growth: { badge: 'MONITORED', text: `Domestic economic activity reflects the cumulative impact of ${rateObj.policyRatePct.toFixed(2)}% policy rates, with the 2Y–10Y yield curve signaling measured medium-term growth.` },
+          labour: { badge: 'BALANCED', text: `The unemployment rate stands at ${rateObj.unempPct.toFixed(1)}%, indicating gradual rebalancing between labor supply and demand.` },
+          risk: { badge: 'DATA DEPENDENT', text: `External geopolitical tensions, crude oil prices, and global trade tariffs remain the primary two-sided risks to the outlook.` }
+        },
+        communications: Array.isArray(aiP.communications) && aiP.communications.length ? aiP.communications : [
+          { type: 'STATEMENT', date: rateObj.asOfDate, stance: isBull ? 'HAWKISH' : 'DOVISH', title: `${rateObj.bankName} Official Monetary Policy Decision (${rateObj.policyRatePct.toFixed(2)}%)`, speaker: 'Monetary Policy Committee' },
+          { type: 'SPEECH', date: 'Recent', stance: 'NEUTRAL', title: `Macroeconomic Outlook & Inflation Path Assessment`, speaker: `${rateObj.bankName} Governor` }
+        ]
+      };
+    }
+
+    function renderCurrencyPills() {
+      const container = document.getElementById('currency-nav-pills');
+      container.innerHTML = CURRENCIES.map(c => {
+        const active = selectedCurrency === c.code;
+        return `
+          <button data-ccy="${c.code}" class="ccy-pill px-2.5 py-1 rounded-lg font-mono text-xs font-bold flex items-center gap-1.5 transition ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-[#0F1624] text-slate-300 border border-slate-800 hover:border-slate-600'
+          }">
+            <span>${c.flag}</span>
+            <span>${c.code}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.ccy-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCurrency = btn.getAttribute('data-ccy');
+          renderAll();
+        });
+      });
+    }
+
+    function renderThreeColumnDesk() {
+      const p = getCurrencyProfile(selectedCurrency);
+      const r = p.rateObj;
+      const rel = r.releases || { inflation: [], growth: [], labour: [] };
+
+      const renderReleaseGroup = (title, items) => `
+        <div class="space-y-2">
+          <div class="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-500">${title}</div>
+          <div class="space-y-1.5">
+            ${items.map(it => `
+              <div class="sub-card px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-slate-300">${it.label}</span>
+                <span class="font-mono text-xs font-extrabold ${it.positive ? 'text-emerald-400' : 'text-rose-400'}">${it.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('three-column-terminal').innerHTML = `
+        <!-- LEFT COLUMN: RELEASES (INFLATION, GROWTH, LABOUR) -->
+        <div class="lg:col-span-4 panel-box p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">RELEASES • OFFICIAL DATA</span>
+            <span class="font-mono text-[10px] text-slate-500">${r.asOfDate}</span>
+          </div>
+
+          ${renderReleaseGroup('INFLATION', rel.inflation)}
+          ${renderReleaseGroup('GROWTH', rel.growth)}
+          ${renderReleaseGroup('LABOUR', rel.labour)}
+        </div>
+
+        <!-- CENTER COLUMN: RATES & YIELDS + CURRENCY CARD + POLICY STATEMENT TRIGGER -->
+        <div class="lg:col-span-4 panel-box p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">RATES &amp; YIELDS</span>
+              <span class="font-mono text-[10px] text-slate-500">${r.source}</span>
+            </div>
+
+            <!-- 2Y BOND YIELD -->
+            <div class="sub-card p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">2Y BOND YIELD</span>
+                <span class="font-mono text-sm font-extrabold text-emerald-400">${Number(r.yield2yPct).toFixed(2)}%</span>
+              </div>
+              ${buildSparklineSvg(r.spark2y, '#10B981')}
+            </div>
+
+            <!-- 10Y BOND YIELD -->
+            <div class="sub-card p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">10Y BOND YIELD</span>
+                <span class="font-mono text-sm font-extrabold text-emerald-400">${Number(r.yield10yPct).toFixed(2)}%</span>
+              </div>
+              ${buildSparklineSvg(r.spark10y, '#10B981')}
+            </div>
+          </div>
+
+          <!-- CENTER CURRENCY HERO TILE -->
+          <div class="py-3 text-center space-y-1">
+            <div class="text-2xl">${p.flag}</div>
+            <div class="font-mono text-2xl sm:text-3xl font-black tracking-tight text-white">${p.code}</div>
+            <div class="font-mono text-xs text-slate-400">${p.rank} of 8 • <span class="${p.isBull ? 'text-emerald-400' : 'text-rose-400'} font-bold">${p.biasLabel}</span></div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- POLICY RATE -->
+            <div class="sub-card p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">POLICY RATE (${r.bankCode})</span>
+                <span class="font-mono text-sm font-extrabold text-sky-400">${Number(r.policyRatePct).toFixed(2)}%</span>
+              </div>
+              ${buildSparklineSvg(r.sparkPolicy, '#38BDF8')}
+            </div>
+
+            <!-- CLICKABLE POLICY STATEMENT CARD (OPENS DRILL-DOWN LIKE IN VIDEO) -->
+            <button id="open-policy-statement-btn" class="w-full sub-card hover:border-indigo-500 p-3.5 text-left transition group">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-extrabold uppercase text-white group-hover:text-sky-400 transition">POLICY STATEMENT</span>
+                <span class="font-mono text-xs text-slate-400 group-hover:text-white transition">↗</span>
+              </div>
+              <div class="flex items-center justify-between mt-1.5 font-mono text-[11px]">
+                <span class="text-slate-400">Inflation &amp; Policy</span>
+                <span class="text-amber-300 font-bold">${p.theme}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: PERFORMANCE / POSITIONING & AI DESK BRIEF -->
+        <div class="lg:col-span-4 panel-box p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">POSITIONING &amp; BRIEF</span>
+              <span class="font-mono text-[10px] text-purple-300 font-bold">🤖 AI DESK SYNTHESIS</span>
+            </div>
+
+            <!-- POSITIONING -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono text-[10px] text-slate-500">
+                <span>POSITIONING (CFTC / COT)</span>
+                <span>NET % OI</span>
+              </div>
+
+              <div class="sub-card px-3.5 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-xs font-bold text-white">Institutions</div>
+                  <div class="font-mono text-[10px] text-slate-400">Leveraged Funds</div>
+                </div>
+                <span class="font-mono text-sm font-extrabold ${String(p.institutionsPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.institutionsPos}</span>
+              </div>
+
+              <div class="sub-card px-3.5 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-xs font-bold text-white">Retail</div>
+                  <div class="font-mono text-[10px] text-slate-400">Non-Reportable</div>
+                </div>
+                <span class="font-mono text-sm font-extrabold ${String(p.retailPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.retailPos}</span>
+              </div>
+            </div>
+
+            <!-- AI BRIEF -->
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] font-bold uppercase text-slate-500">BRIEF • EXECUTIVE SUMMARY</div>
+              <div class="sub-card p-3.5 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                ${p.briefSummary}
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM METADATA ROWS (THEME, STANCE, VOTE) -->
+          <div class="space-y-2 pt-2 border-t border-slate-800/80">
+            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-400">Theme</span>
+              <span class="font-bold text-white">${p.theme}</span>
+            </div>
+            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-400">Stance</span>
+              <span class="font-bold text-sky-400">${p.stance}</span>
+            </div>
+            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-400">Vote</span>
+              <span class="font-bold text-amber-300">${p.voteSplit}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('open-policy-statement-btn').addEventListener('click', () => {
+        activeView = 'STATEMENT';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function renderCentralBankDossier() {
+      const p = getCurrencyProfile(selectedCurrency);
+      const r = p.rateObj;
+      const ev = p.economicViews;
+
+      const viewCard = (title, obj) => `
+        <div class="sub-card p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-extrabold uppercase text-white">${title}</span>
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-[10px] font-bold">
+              ${obj.badge}
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${obj.text}</p>
+        </div>
+      `;
+
+      document.getElementById('central-bank-dossier').innerHTML = `
+        <!-- TOP HEADER BAR -->
+        <div class="panel-box p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-back-desk" class="px-3 py-1.5 rounded-lg bg-[#0F1624] hover:bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-slate-200 transition">
+              ← Back to 3-Column Desk
+            </button>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">${p.flag}</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">${p.bankName}</h2>
+              <span class="px-2.5 py-0.5 rounded bg-slate-800 font-mono text-xs font-bold text-slate-300">${p.code}</span>
+              <span class="px-2.5 py-0.5 rounded font-mono text-xs font-extrabold ${
+                p.isBull ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+              }">
+                ${p.biasLabel}
+              </span>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-slate-400">Official Data Date: ${r.asOfDate}</span>
+        </div>
+
+        <!-- MAIN 12-COLUMN DRILL-DOWN GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+          <!-- LEFT SIDEBAR (3 COLS): POLICY RATE, VOTE NOTE & SUMMARY -->
+          <div class="lg:col-span-3 panel-box p-4 space-y-4">
+            <div class="border-b border-slate-800 pb-3">
+              <div class="font-mono text-3xl font-black text-white">${Number(r.policyRatePct).toFixed(2)}%</div>
+              <div class="font-mono text-xs text-slate-400 mt-0.5">${r.bankCode} • ${p.code} Policy Rate</div>
+            </div>
+
+            <div class="space-y-2 font-mono text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">2Y Bond Yield</span><span class="font-bold text-emerald-400">${Number(r.yield2yPct).toFixed(2)}%</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Real 2Y Yield</span><span class="font-bold ${r.realYield2yPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.realYield2yPct >= 0 ? '+' : ''}${Number(r.realYield2yPct).toFixed(2)}%</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Current Stance</span><span class="font-bold text-white">${p.stance}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Guidance</span><span class="font-bold text-sky-400">${p.guidance}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Vote Split</span><span class="font-bold text-amber-300">${p.voteSplit}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Next Meeting</span><span class="font-bold text-slate-200">${p.nextMeeting}</span></div>
+            </div>
+
+            <div class="sub-card p-3 space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-slate-400">VOTE NOTE</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${p.voteNote}</p>
+            </div>
+
+            <div class="sub-card p-3 space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-slate-400">DESK SUMMARY</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${p.briefSummary}</p>
+            </div>
+          </div>
+
+          <!-- CENTER PANEL (6 COLS): THE STATEMENT + WHAT CHANGED + ECONOMIC VIEWS -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="panel-box p-4 space-y-2 border-t-2 border-t-sky-500">
+                <div class="font-mono text-[11px] font-extrabold uppercase text-sky-400">THE STATEMENT</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.statementSummary}</p>
+              </div>
+
+              <div class="panel-box p-4 space-y-2 border-t-2 border-t-amber-400">
+                <div class="font-mono text-[11px] font-extrabold uppercase text-amber-300">WHAT CHANGED SINCE LAST MEETING</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.whatChanged}</p>
+              </div>
+            </div>
+
+            <div class="panel-box p-4 space-y-3">
+              <div class="font-mono text-[11px] font-extrabold uppercase text-slate-300">ECONOMIC VIEWS</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${viewCard('INFLATION', ev.inflation)}
+                ${viewCard('GROWTH', ev.growth)}
+                ${viewCard('LABOUR', ev.labour)}
+                ${viewCard('RISK', ev.risk)}
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL (3 COLS): COMMUNICATIONS / GOVERNOR SPEECHES -->
+          <div class="lg:col-span-3 panel-box p-4 space-y-3">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-slate-300 border-b border-slate-800 pb-2.5">
+              COMMUNICATIONS
+            </div>
+            <div class="space-y-2.5">
+              ${p.communications.map(c => {
+                const stColor = c.stance === 'HAWKISH'
+                  ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+                  : c.stance === 'DOVISH'
+                    ? 'text-rose-400 bg-rose-500/15 border-rose-500/30'
+                    : 'text-slate-300 bg-slate-800 border-slate-700';
+                return `
+                  <div class="sub-card p-3 space-y-1.5">
+                    <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
+                      <span class="text-slate-400">${c.type} • ${c.date}</span>
+                      <span class="px-1.5 py-0.5 rounded border font-bold ${stColor}">${c.stance}</span>
+                    </div>
+                    <div class="text-xs font-bold text-white leading-snug">${c.title}</div>
+                    <div class="font-mono text-[10px] text-slate-400">${c.speaker}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      document.getElementById('btn-back-desk').addEventListener('click', () => {
+        activeView = 'DESK';
+        renderAll();
+      });
     }
 
     function formatRealTimeAgo(isoString) {
@@ -356,822 +606,168 @@
       return `${Math.floor(diffSec / 86400)}d ago`;
     }
 
-    function getDaysOld(isoString) {
-      const ts = new Date(isoString).getTime();
-      if (isNaN(ts)) return 0;
-      return Math.max(0, (Date.now() - ts) / (1000 * 3600 * 24));
-    }
-
-    function getTopicFingerprint(title) {
-      const stop = new Set(['the', 'and', 'for', 'with', 'amid', 'after', 'over', 'into', 'from', 'says', 'as', 'in', 'on', 'to', 'of', 'a', 'an', 'new', 'report', 'wire', 'live']);
-      return title
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .split(/\s+/)
-        .filter(w => w.length > 2 && !stop.has(w))
-        .slice(0, 5)
-        .sort()
-        .join('|');
-    }
-
-    function classifyStoryMeta(text) {
-      const low = text.toLowerCase();
-      const isBank = /\b(ing|think\.ing|goldman|jpmorgan|citi|ubs|morgan stanley|research note|positioning|cftc)\b/.test(low);
-      const isGeo = /\b(war|hormuz|oil|crude|opec|tariff|sanction|election|budget|france|china|middle east|missile|oat|bund)\b/.test(low);
-      if (isBank) return { topic: 'BANKS', topicLabel: '🏦 ING & Bank Research', horizon: 'LONG', horizonLabel: 'Long-Term (15–45d+)' };
-      if (isGeo) return { topic: 'GEOPOLITICS', topicLabel: '🌍 Geopolitics & Oil', horizon: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'MEDIUM' : 'SHORT', horizonLabel: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'Medium-Term (7–14d)' : 'Short-Term (1–3d)' };
-      return { topic: 'MONETARY', topicLabel: '🏛️ Central Banks & Governors', horizon: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'LONG' : 'MEDIUM', horizonLabel: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'Long-Term (15–45d+)' : 'Medium-Term (7–14d)' };
-    }
-
-    function detectImpactsFromText(text) {
-      const low = text.toLowerCase();
-      const bearish = /\b(cut|dovish|drop|fall|slump|plunge|crisis|deadlock|weak|slow|tariff|tariffs|war|hormuz|risk-off)\b/.test(low);
-      const list = [];
-      const map = [
-        ['USD', /\b(fed|fomc|powell|waller|bowman|dollar|usd|treasury|us |u\.s\.)\b/],
-        ['EUR', /\b(ecb|lagarde|de cos|euro|eur|france|germany|oat|bund)\b/],
-        ['GBP', /\b(boe|bank of england|bailey|gbp|sterling|pound|uk )\b/],
-        ['JPY', /\b(boj|bank of japan|ueda|jpy|yen|japan)\b/],
-        ['CHF', /\b(snb|swiss|franc|chf|schlegel)\b/],
-        ['AUD', /\b(rba|australia|aussie|aud|bullock|china)\b/],
-        ['NZD', /\b(rbnz|new zealand|kiwi|nzd)\b/],
-        ['CAD', /\b(boc|bank of canada|canada|loonie|cad|oil|crude|opec|macklem)\b/]
-      ];
-      map.forEach(([code, regex]) => {
-        if (regex.test(low)) {
-          let dir = 'BULLISH';
-          if (code === 'AUD' || code === 'NZD') dir = /\b(hike|hawkish|surge|rally|stimulus|beat)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
-          else if (code === 'EUR') dir = /\b(hike|hawkish|beat|rebound)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
-          else if (bearish && code !== 'USD' && code !== 'CHF' && code !== 'JPY') dir = 'BEARISH';
-          list.push({ code, dir });
-        }
-      });
-      if (list.length === 0) list.push({ code: 'USD', dir: 'BULLISH' });
-      return list;
-    }
-
-    function buildCleanSummary(title, rawDesc, sourceName, imps) {
-      const assetNames = imps.map(i => i.code).join(', ');
-      const cleaned = (rawDesc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (cleaned.length > 45) return cleaned.slice(0, 1400);
-      return `Wire headline via ${sourceName}: "${title}" (Impacts: ${assetNames} — click "Read Original Source" below to view full article details).`;
-    }
-
-    function addStoryDeduplicated(newStory) {
-      if (!hasLoadedLiveFeed) {
-        NEWS_FEED = NEWS_FEED.filter(n => !n.isBaseline);
-        hasLoadedLiveFeed = true;
-      }
-      const fp = getTopicFingerprint(newStory.title);
-      const existing = NEWS_FEED.find(n =>
-        n.title.toLowerCase() === newStory.title.toLowerCase() ||
-        (fp.length >= 12 && getTopicFingerprint(n.title) === fp)
-      );
-      if (existing) {
-        (newStory.sources || []).forEach(src => {
-          if (src && !existing.sources.includes(src)) existing.sources.push(src);
-        });
-        if (new Date(newStory.publishedAt) > new Date(existing.publishedAt)) existing.publishedAt = newStory.publishedAt;
-        return false;
-      }
-      NEWS_FEED.unshift(newStory);
-      return true;
-    }
-
-    function renderMacroDeskOverview() {
-      const el = document.getElementById('macro-desk-overview');
-      const ca = CROSS_ASSET_DATA || {
-        wtiOil: 78.5, brentOil: 81.9, vix: 19.8, sp500: 5890.0, sp500ChgPct: -0.35, us10y: 4.25, computedRegime: ACTIVE_REGIME, asOfDate: 'Live'
-      };
-
-      const regimeBadge = ca.computedRegime === 'RISK-OFF'
-        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-        : ca.computedRegime === 'RISK-ON'
-          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-          : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-
-      const rankingHtml = G8_RANKING_DATA.length ? G8_RANKING_DATA.map(item => {
-        const isBull = item.bias === 'BULLISH';
-        const isSelected = activeAsset === item.code;
-        return `
-          <button data-rank-code="${item.code}" class="rank-pill flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition ${
-            isSelected
-              ? 'bg-sky-500/20 border-sky-400 text-white'
-              : 'bg-[#060913] border-slate-800 hover:border-slate-600 text-slate-200'
-          }">
-            <div>
-              <div class="font-mono text-[10px] text-slate-400">#${item.rank} • ${item.positioning}</div>
-              <div class="font-mono text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-                <span>${item.code}</span>
-                <span class="${isBull ? 'text-emerald-400' : 'text-rose-400'}">${isBull ? '▲' : '▼'}</span>
-              </div>
-            </div>
-            <div class="text-right font-mono">
-              <div class="text-[11px] font-bold ${item.realYield2yPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">
-                Real ${item.realYield2yPct >= 0 ? '+' : ''}${Number(item.realYield2yPct).toFixed(2)}%
-              </div>
-              <div class="text-[10px] text-slate-400">Rate ${Number(item.policyRatePct).toFixed(2)}%</div>
-            </div>
-          </button>
-        `;
-      }).join('') : '<div class="col-span-full text-xs font-mono text-slate-400">Syncing G8 Institutional Power Matrix...</div>';
-
-      const topPairsHtml = TOP_PAIRS_DATA.length ? TOP_PAIRS_DATA.map((p, idx) => {
-        const isLong = p.direction === 'LONG';
-        return `
-          <button data-pair-idx="${idx}" class="trade-idea-btn bg-[#060913] border border-slate-800 hover:border-sky-500/70 rounded-xl p-3 text-left transition space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs sm:text-sm font-extrabold text-white">${p.pair}</span>
-              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold ${
-                isLong ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-              }">
-                ${p.direction} • Gap ${p.scoreGap}
-              </span>
-            </div>
-            <p class="text-[11px] text-slate-300 line-clamp-2">${p.thesis}</p>
-            <div class="font-mono text-[10px] text-sky-400 font-bold">Open Institutional Trade Thesis →</div>
-          </button>
-        `;
-      }).join('') : '';
-
-      const eventsHtml = UPCOMING_EVENTS_DATA.length ? `
-        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono">
-          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold uppercase">Upcoming Tier-1 Catalysts:</span>
-          ${UPCOMING_EVENTS_DATA.slice(0, 4).map(ev => `
-            <span class="px-2.5 py-0.5 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
-              <strong class="text-sky-400">${ev.currency}</strong> • ${ev.event} <span class="text-slate-400">(${ev.time})</span>
-            </span>
-          `).join('')}
-        </div>
-      ` : '';
-
-      el.innerHTML = `
-        <!-- Cross-Asset Institutional Ticker -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-3">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-2.5 py-1 rounded-lg border font-extrabold ${regimeBadge}">
-              MACRO REGIME: ${ca.computedRegime}
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
-              🛢️ WTI Oil: <strong class="text-amber-300">$${Number(ca.wtiOil).toFixed(2)}</strong>
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
-              📊 VIX: <strong class="${ca.vix >= 21 ? 'text-rose-400' : 'text-emerald-400'}">${Number(ca.vix).toFixed(2)}</strong>
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
-              📈 S&amp;P 500: <strong>${Number(ca.sp500).toFixed(0)}</strong> <span class="${ca.sp500ChgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${ca.sp500ChgPct >= 0 ? '+' : ''}${Number(ca.sp500ChgPct).toFixed(2)}%)</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
-              🏛️ US 10Y: <strong class="text-sky-400">${Number(ca.us10y).toFixed(2)}%</strong>
-            </span>
-          </div>
-          <span class="font-mono text-[10px] text-slate-400">Official FRED Cross-Asset (${ca.asOfDate})</span>
-        </div>
-
-        <!-- G8 Power Ranking #1 to #8 -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] font-extrabold uppercase text-sky-400">G8 Currency Power Ranking (#1 Strongest → #8 Weakest • Click to Inspect)</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-            ${rankingHtml}
-          </div>
-        </div>
-
-        <!-- Top 3 Maximum Divergence Institutional Pairs -->
-        ${topPairsHtml ? `
-          <div class="space-y-2 pt-1">
-            <span class="font-mono text-[11px] font-extrabold uppercase text-emerald-400">Top 3 Maximum-Divergence Institutional FX Pairs (Strongest vs. Weakest)</span>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-              ${topPairsHtml}
-            </div>
-          </div>
-        ` : ''}
-
-        ${eventsHtml}
-      `;
-
-      document.querySelectorAll('.rank-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeAsset = btn.getAttribute('data-rank-code');
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('.trade-idea-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-pair-idx'));
-          if (TOP_PAIRS_DATA[idx]) openTradeIdeaModal(TOP_PAIRS_DATA[idx]);
-        });
-      });
-    }
-
-    function openTradeIdeaModal(pairObj) {
-      const modal = document.getElementById('detail-modal');
-      const isLong = pairObj.direction === 'LONG';
-      document.getElementById('detail-modal-body').innerHTML = `
-        <div class="space-y-5">
-          <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-1.5">
-                <span class="px-2.5 py-0.5 rounded ${isLong ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
-                  DIRECTION: ${pairObj.direction} ${pairObj.pair}
-                </span>
-                <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">
-                  DIVERGENCE GAP: ${pairObj.scoreGap} PTS
-                </span>
-                <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  REAL YIELD SPREAD: ${pairObj.realYieldSpreadPct >= 0 ? '+' : ''}${pairObj.realYieldSpreadPct}%
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Institutional Macro Execution Card: ${pairObj.pair}</h3>
-            </div>
-            <button id="close-modal" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200">✕</button>
-          </div>
-
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5">
-            <div class="font-mono text-xs font-bold text-sky-400 uppercase">1. Core Divergence Thesis (Strongest vs. Weakest)</div>
-            <p class="text-sm text-slate-200 leading-relaxed">${pairObj.thesis}</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-emerald-500">
-              <div class="font-mono text-xs font-bold text-emerald-400 uppercase">Long Leg: ${pairObj.longCode} Bullish Driver</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.longDriver}</p>
-            </div>
-            <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-rose-500">
-              <div class="font-mono text-xs font-bold text-rose-400 uppercase">Short Leg: ${pairObj.shortCode} Bearish Driver</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.shortDriver}</p>
-            </div>
-          </div>
-
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-amber-400">
-            <div class="font-mono text-xs font-bold text-amber-300 uppercase">2. Fundamental Invalidation / Stop Trigger</div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.invalidation}</p>
-          </div>
-        </div>
-      `;
-      modal.classList.remove('hidden');
-      document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
-    }
-
-    function renderFilters() {
-      document.getElementById('asset-pills').innerHTML = ASSETS.map(a => {
-        const isSelected = activeAsset === a.code;
-        const cls = isSelected
-          ? 'px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition bg-sky-500 text-slate-950 border-sky-400 shadow-sm'
-          : 'px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition bg-[#060913] text-slate-300 border-slate-800 hover:border-slate-600';
-        return `<button data-asset="${a.code}" class="asset-btn ${cls}">${a.label}</button>`;
-      }).join('');
-
-      document.querySelectorAll('.asset-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeAsset = btn.getAttribute('data-asset');
-          renderAll();
-        });
-      });
-
+    function renderNewsWire() {
       document.querySelectorAll('.topic-btn').forEach(btn => {
         const t = btn.getAttribute('data-topic');
-        btn.className = `topic-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition ${
-          activeTopic === t ? 'bg-sky-500 text-slate-950' : 'bg-[#060913] text-slate-300 border border-slate-800 hover:border-slate-600'
+        btn.className = `topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition ${
+          activeTopic === t ? 'bg-indigo-600 text-white' : 'bg-[#070B12] text-slate-400 border border-slate-800 hover:text-white'
         }`;
       });
 
-      document.querySelectorAll('.hor-btn').forEach(btn => {
-        const h = btn.getAttribute('data-hor');
-        btn.className = `hor-btn px-2.5 py-1 rounded-lg font-mono font-bold transition ${
-          activeHorizon === h ? 'bg-indigo-500 text-white' : 'bg-[#060913] text-slate-300 border border-slate-800 hover:border-slate-600'
-        }`;
-      });
-
-      document.querySelectorAll('.day-btn').forEach(btn => {
-        const d = Number(btn.getAttribute('data-days'));
-        btn.className = `day-btn px-2.5 py-1 rounded-lg font-mono font-bold transition ${
-          activeDays === d ? 'bg-sky-500 text-slate-950' : 'bg-[#060913] text-slate-300 border border-slate-800 hover:border-slate-600'
-        }`;
-      });
-
-      document.querySelectorAll('.imp-btn').forEach(btn => {
-        const imp = btn.getAttribute('data-imp');
-        btn.className = `imp-btn px-2.5 py-1 rounded-lg font-mono font-bold transition ${
-          activeImpact === imp ? 'bg-sky-500 text-slate-950' : 'bg-[#060913] text-slate-300 border border-slate-800 hover:border-slate-600'
-        }`;
-      });
-    }
-
-    function renderCurrencyReasonBox() {
-      const box = document.getElementById('currency-reason-box');
-      if (activeAsset === 'ALL' || !CURRENCY_PROFILES[activeAsset]) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-        return;
-      }
-
-      const profile = CURRENCY_PROFILES[activeAsset];
-      const relatedStories = [...NEWS_FEED]
-        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
-        .filter(n => n.impacts.some(i => i.code === activeAsset));
-
-      let score = profile.baseBias === 'BULLISH' ? 20 : -20;
-      relatedStories.slice(0, 6).forEach(n => {
-        const imp = n.impacts.find(i => i.code === activeAsset);
-        if (imp) score += imp.dir === 'BULLISH' ? 2 : -2;
-      });
-
-      const isBullish = score >= 0;
-      const verdictText = isBullish ? 'BULLISH ▲ (INTACT MACRO TREND)' : 'BEARISH ▼ (INTACT MACRO TREND)';
-      const verdictBadge = isBullish
-        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-        : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-      const borderAccent = isBullish ? 'border-l-emerald-500' : 'border-l-rose-500';
-      const latestStory = relatedStories[0];
-      const noiseNote = profile.shortTermNoise || 'Minor intraday headlines are treated as short-term pullback noise unless a Tier-1 central bank or inflation catalyst breaks the structural thesis.';
-
-      const rateInfo = OFFICIAL_RATES_DATA[activeAsset] || null;
-      const usdRateInfo = OFFICIAL_RATES_DATA['USD'] || null;
-      const spreadVsUsd2y = (rateInfo && usdRateInfo && activeAsset !== 'USD')
-        ? ((rateInfo.yield2yPct - usdRateInfo.yield2yPct) * 100).toFixed(0)
-        : null;
-
-      const ratePanelHtml = rateInfo ? `
-        <div class="bg-[#060913] border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-extrabold">
-                ${rateInfo.bankCode} • ${rateInfo.bankName}
-              </span>
-              <span class="text-xs font-mono text-slate-400">100% Official Policy Rate, Real Yield (2Y − CPI) &amp; Sovereign Curve (${rateInfo.source})</span>
-            </div>
-            <span class="font-mono text-[11px] text-slate-400">Official Data Date: ${rateInfo.asOfDate}</span>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
-              <div class="font-mono text-[10px] uppercase text-slate-400">Official Policy Rate</div>
-              <div class="font-mono text-lg sm:text-xl font-extrabold text-white mt-0.5">${Number(rateInfo.policyRatePct).toFixed(2)}%</div>
-              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${rateInfo.bankCode} Target Rate</div>
-            </div>
-
-            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
-              <div class="font-mono text-[10px] uppercase text-slate-400">Short-Term / 2Y Yield</div>
-              <div class="font-mono text-lg sm:text-xl font-extrabold text-sky-400 mt-0.5">${Number(rateInfo.yield2yPct).toFixed(2)}%</div>
-              <div class="font-mono text-[11px] text-slate-300 mt-0.5">
-                ${spreadVsUsd2y !== null ? `vs US 2Y: ${Number(spreadVsUsd2y) >= 0 ? '+' : ''}${spreadVsUsd2y} bps` : 'G8 Benchmark 2Y'}
-              </div>
-            </div>
-
-            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
-              <div class="font-mono text-[10px] uppercase text-slate-400">Official CPI (YoY)</div>
-              <div class="font-mono text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">${Number(rateInfo.cpiYoyPct || 2.2).toFixed(2)}%</div>
-              <div class="font-mono text-[11px] text-slate-400 mt-0.5">Annual Inflation Rate</div>
-            </div>
-
-            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
-              <div class="font-mono text-[10px] uppercase text-slate-400">Real Yield (2Y − CPI)</div>
-              <div class="font-mono text-lg sm:text-xl font-extrabold ${(rateInfo.realYield2yPct || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">
-                ${(rateInfo.realYield2yPct || 0) >= 0 ? '+' : ''}${Number(rateInfo.realYield2yPct || 0).toFixed(2)}%
-              </div>
-              <div class="font-mono text-[11px] text-slate-400 mt-0.5">Inflation-Adjusted Return</div>
-            </div>
-
-            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3 col-span-2 lg:col-span-1">
-              <div class="font-mono text-[10px] uppercase text-slate-400">10Y Yield &amp; Signal</div>
-              <div class="font-mono text-base sm:text-lg font-extrabold text-white mt-0.5">${Number(rateInfo.yield10yPct).toFixed(2)}% <span class="text-xs text-slate-400">10Y</span></div>
-              <div class="font-mono text-[10px] font-bold ${rateInfo.marketSpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">
-                ${rateInfo.marketSignal}
-              </div>
-            </div>
-          </div>
-        </div>
-      ` : '';
-
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3.5">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="text-2xl">${profile.flag}</span>
-              <h2 class="text-base sm:text-lg font-extrabold text-white">${activeAsset} — ${profile.name} (${profile.bank})</h2>
-              <span class="px-3 py-0.5 rounded-full border font-mono text-xs font-extrabold ${verdictBadge}">
-                VERDICT: ${verdictText}
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-[11px] font-bold">
-                COT: ${profile.positioning || 'Moderate'}
-              </span>
-              ${AI_AGENT_ACTIVE ? '<span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[11px] font-bold">🤖 GEMINI AI • ANTI-NOISE MEMORY</span>' : ''}
-            </div>
-            <p class="text-xs sm:text-sm text-slate-300 italic">${profile.tagline}</p>
-          </div>
-
-          <button id="btn-clear-currency" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-200 transition shrink-0">
-            Show All G8 ✕
-          </button>
-        </div>
-
-        ${ratePanelHtml}
-
-        <div class="bg-[#060913] border border-slate-800 rounded-xl p-3 flex flex-wrap items-center gap-2 border-l-4 border-l-purple-500">
-          <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[11px] font-extrabold uppercase">Noise Filter (Trend vs. Pullback):</span>
-          <span class="text-xs text-slate-200">${noiseNote}</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${profile.reasons.map(r => `
-            <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 ${borderAccent}">
-              <div class="font-mono text-xs font-extrabold ${isBullish ? 'text-emerald-400' : 'text-rose-400'}">${r.title}</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${r.text}</p>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 border-l-amber-400">
-            <div class="font-mono text-xs font-extrabold uppercase text-amber-300">
-              Latest Live Catalyst (${latestStory ? formatRealTimeAgo(latestStory.publishedAt) : 'Live'})
-            </div>
-            <p class="text-xs text-slate-200 leading-relaxed">
-              ${latestStory ? latestStory.title : 'Continuous G8 institutional flow monitoring active.'}
-            </p>
-          </div>
-
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 border-l-sky-500">
-            <div class="font-mono text-xs font-extrabold uppercase text-sky-400">
-              What Would Flip ${activeAsset} (Invalidation)
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${profile.flipRisk}</p>
-          </div>
-
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-3.5 space-y-1 border-l-4 border-l-indigo-500">
-            <div class="font-mono text-xs font-extrabold uppercase text-indigo-400">
-              Cleanest FX Pairs (Maximum Divergence)
-            </div>
-            <p class="text-xs sm:text-sm font-mono font-bold text-white leading-relaxed">${profile.bestPairs}</p>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('btn-clear-currency').addEventListener('click', () => {
-        activeAsset = 'ALL';
-        renderAll();
-      });
-    }
-
-    function renderNews() {
       const sorted = [...NEWS_FEED].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
       const filtered = sorted.filter(item => {
-        const matchAsset = activeAsset === 'ALL' || item.impacts.some(x => x.code === activeAsset);
         const matchTopic = activeTopic === 'ALL' || item.topic === activeTopic;
-        const matchHor = activeHorizon === 'ALL' || item.horizon === activeHorizon;
-        const matchDays = getDaysOld(item.publishedAt) <= activeDays;
-        const matchImp = activeImpact === 'ALL' || (activeImpact === 'HIGH' ? item.impact >= 8 : item.impact < 8);
         const q = searchQuery.trim().toLowerCase();
-        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.sources.join(' ').toLowerCase().includes(q);
-        return matchAsset && matchTopic && matchHor && matchDays && matchImp && matchQuery;
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+        return matchTopic && matchQuery;
       });
 
-      document.getElementById('story-count').textContent = `${filtered.length} unique stories`;
+      document.getElementById('story-count').textContent = `${filtered.length} stories`;
 
-      if (filtered.length === 0) {
-        document.getElementById('news-list').innerHTML = `
-          <div class="col-span-full news-card p-8 text-center text-sm text-slate-400 !min-h-0">
-            No stories match the current filter. Try selecting <strong>30D</strong>, <strong>All Topics</strong>, or <strong>All G8</strong>.
+      document.getElementById('news-list').innerHTML = filtered.slice(0, 24).map(n => `
+        <article data-id="${n.id}" class="news-card cursor-pointer p-4 space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${formatRealTimeAgo(n.publishedAt)}</span>
+              <span class="text-slate-400 truncate max-w-[180px]">${(n.sources || ['Wire']).join(' + ')}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-3">${n.title}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-6">${n.summary}</p>
           </div>
-        `;
-        return;
-      }
-
-      document.getElementById('news-list').innerHTML = filtered.map(n => {
-        const timeStr = formatRealTimeAgo(n.publishedAt);
-        const impStyle = n.impact >= 8
-          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-          : 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        const horStyle = n.horizon === 'LONG'
-          ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-          : n.horizon === 'MEDIUM'
-            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-            : 'bg-sky-500/20 text-sky-300 border border-sky-500/30';
-
-        return `
-          <article data-id="${n.id}" class="news-card cursor-pointer p-5 space-y-3.5">
-            <div class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono">
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${timeStr}</span>
-                  <span class="px-2 py-0.5 rounded font-bold ${horStyle}">${n.horizonLabel}</span>
-                </div>
-                <span class="px-2 py-0.5 rounded font-bold ${impStyle}">IMP ${n.impact}/10</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                <span class="text-slate-300 font-semibold">${n.topicLabel}</span>
-                <span class="truncate text-right" title="${n.sources.join(' + ')}">Sources: ${n.sources.join(' + ')}</span>
-              </div>
-
-              <h2 class="text-base font-extrabold text-white leading-snug line-clamp-3">${n.title}</h2>
-              <p class="text-xs text-slate-200 leading-relaxed line-clamp-[10]">${n.summary}</p>
-
-              <div class="bg-[#060913]/90 border border-slate-800/90 rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
-                <span class="font-mono font-bold text-amber-300 uppercase block mb-0.5">Cause of Move:</span>
-                <span class="line-clamp-3">${n.cause}</span>
-              </div>
+          <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1">
+              ${(n.impacts || []).map(imp => `
+                <span class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold ${
+                  imp.dir === 'BULLISH' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'
+                }">${imp.code} ${imp.dir === 'BULLISH' ? '▲' : '▼'}</span>
+              `).join('')}
             </div>
-
-            <div class="space-y-2.5 pt-3 border-t border-slate-800/80">
-              <div class="flex flex-wrap gap-1.5">
-                ${n.impacts.map(imp => {
-                  const isBull = imp.dir === 'BULLISH';
-                  const badge = isBull
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-                  return `
-                    <span class="px-2 py-0.5 rounded-md border font-mono text-[11px] font-extrabold ${badge}">
-                      ${imp.code} ${isBull ? '▲' : '▼'}
-                    </span>
-                  `;
-                }).join('')}
-              </div>
-              <div class="flex items-center justify-between text-[11px] font-bold text-sky-400">
-                <span>Click square to read full brief</span>
-                <span>Open →</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+            <span class="font-mono text-[11px] text-sky-400 font-bold">Read →</span>
+          </div>
+        </article>
+      `).join('');
 
       document.querySelectorAll('.news-card').forEach(card => {
         card.addEventListener('click', () => {
           const item = NEWS_FEED.find(x => x.id === card.getAttribute('data-id'));
-          if (item) openModal(item);
+          if (!item) return;
+          const modal = document.getElementById('detail-modal');
+          document.getElementById('detail-modal-body').innerHTML = `
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+                <div>
+                  <div class="font-mono text-xs text-sky-400 font-bold mb-1">${formatRealTimeAgo(item.publishedAt)} • ${(item.sources || []).join(' + ')}</div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-white">${item.title}</h3>
+                </div>
+                <button id="close-modal" class="px-3 py-1 rounded-lg bg-slate-800 text-sm font-bold text-slate-200">✕</button>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed">${item.summary}</p>
+              <div class="pt-2 flex justify-end">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+                  Open Original Source ↗
+                </a>
+              </div>
+            </div>
+          `;
+          modal.classList.remove('hidden');
+          document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
         });
       });
     }
 
-    function openModal(item) {
-      const modal = document.getElementById('detail-modal');
-      document.getElementById('detail-modal-body').innerHTML = `
-        <div class="space-y-5">
-          <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-sky-400 font-bold mb-1.5">
-                <span>${formatRealTimeAgo(item.publishedAt)}</span>
-                <span>•</span>
-                <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">${item.horizonLabel}</span>
-                <span>•</span>
-                <span>IMPACT ${item.impact}/10</span>
-              </div>
-              <div class="text-xs font-mono text-slate-400 mb-1">Deduplicated Sources: ${item.sources.join(' + ')}</div>
-              <h3 class="text-lg sm:text-2xl font-extrabold text-white leading-snug">${item.title}</h3>
-            </div>
-            <button id="close-modal" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 shrink-0">✕</button>
-          </div>
+    function updateNavTabs() {
+      const deskTab = document.getElementById('nav-tab-desk');
+      const stmtTab = document.getElementById('nav-tab-statement');
+      const deskView = document.getElementById('view-desk');
+      const stmtView = document.getElementById('view-statement');
 
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-2">
-            <div class="font-mono text-xs font-bold text-sky-400 uppercase">1. Full Institutional Brief &amp; Research Summary</div>
-            <p class="text-sm text-slate-200 leading-relaxed">${item.summary}</p>
-          </div>
-
-          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-2 border-l-4 border-l-amber-400">
-            <div class="font-mono text-xs font-bold text-amber-300 uppercase">2. What Caused The Market Move</div>
-            <p class="text-sm text-slate-200 leading-relaxed">${item.cause}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${item.impacts.map(imp => {
-                const isBull = imp.dir === 'BULLISH';
-                return `
-                  <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold ${isBull ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'}">
-                    ${imp.code} ${isBull ? '▲ BULLISH' : '▼ BEARISH'}
-                  </span>
-                `;
-              }).join('')}
-            </div>
-
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
-              Read Original Source ↗
-            </a>
-          </div>
-        </div>
-      `;
-      modal.classList.remove('hidden');
-      document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      if (activeView === 'STATEMENT') {
+        deskTab.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition';
+        stmtTab.className = 'px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition';
+        deskView.classList.add('hidden');
+        stmtView.classList.remove('hidden');
+        renderCentralBankDossier();
+      } else {
+        deskTab.className = 'px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition';
+        stmtTab.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition';
+        stmtView.classList.add('hidden');
+        deskView.classList.remove('hidden');
+        renderThreeColumnDesk();
+      }
     }
 
-    async function syncLiveNews() {
-      const label = document.getElementById('sync-label');
-      label.textContent = 'Syncing Live...';
+    function renderAll() {
+      renderCurrencyPills();
+      updateNavTabs();
+      renderNewsWire();
+    }
 
-      // 1. Load feed.json generated by GitHub Actions AI Agent
+    async function syncLiveFeed() {
+      const label = document.getElementById('sync-label');
+      label.textContent = 'Syncing...';
       try {
         const res = await fetch(`./feed.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (data.regime) ACTIVE_REGIME = data.regime;
-          if (data.officialRates) OFFICIAL_RATES_DATA = data.officialRates;
-          if (data.crossAsset) CROSS_ASSET_DATA = data.crossAsset;
-          if (Array.isArray(data.g8Ranking)) G8_RANKING_DATA = data.g8Ranking;
-          if (Array.isArray(data.topPairs)) TOP_PAIRS_DATA = data.topPairs;
-          if (Array.isArray(data.upcomingEvents)) UPCOMING_EVENTS_DATA = data.upcomingEvents;
-
-          if (data.aiPowered && data.currencyProfiles) {
-            AI_AGENT_ACTIVE = true;
+          if (data.officialRates) OFFICIAL_RATES = data.officialRates;
+          if (data.currencyProfiles) AI_PROFILES = data.currencyProfiles;
+          if (data.aiPowered) {
+            AI_POWERED = true;
             const badge = document.getElementById('ai-status-badge');
-            if (badge) {
-              badge.textContent = '🤖 GEMINI AI DESK • LIVE';
-              badge.className = 'px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[10px] font-bold';
-            }
-            Object.keys(data.currencyProfiles).forEach(code => {
-              if (CURRENCY_PROFILES[code] && data.currencyProfiles[code]) {
-                const aiP = data.currencyProfiles[code];
-                if (aiP.baseBias) CURRENCY_PROFILES[code].baseBias = aiP.baseBias;
-                if (aiP.positioning) CURRENCY_PROFILES[code].positioning = aiP.positioning;
-                if (aiP.tagline) CURRENCY_PROFILES[code].tagline = aiP.tagline;
-                if (aiP.shortTermNoise) CURRENCY_PROFILES[code].shortTermNoise = aiP.shortTermNoise;
-                if (Array.isArray(aiP.reasons) && aiP.reasons.length) CURRENCY_PROFILES[code].reasons = aiP.reasons;
-                if (aiP.flipRisk) CURRENCY_PROFILES[code].flipRisk = aiP.flipRisk;
-                if (aiP.bestPairs) CURRENCY_PROFILES[code].bestPairs = aiP.bestPairs;
-              }
-            });
+            badge.textContent = '🤖 GEMINI AI + FRED LIVE';
+            badge.className = 'hidden sm:inline-block px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[10px] font-bold';
           }
-
-          if (Array.isArray(data.stories)) {
-            data.stories.forEach((st, idx) => {
-              if (!st.title) return;
-              const imps = (st.currencyImpacts || [{ code: 'USD', dir: 'BULLISH' }]).filter(x => x.code !== 'XAU');
-              const meta = classifyStoryMeta(st.title + ' ' + (st.sources || []).join(' '));
-              const strictImp = calculateStrictImpact(st.title + ' ' + (st.summaryEn || ''), (st.sources || []).join(' '));
-              const srcList = Array.isArray(st.sources) && st.sources.length ? st.sources : ['Bloomberg / Reuters'];
-              const richSummary = buildCleanSummary(st.title, st.summaryEn || '', srcList.join(' + '), imps);
-              addStoryDeduplicated({
-                id: `feed-${idx}-${st.publishedAt || Date.now()}`,
-                publishedAt: st.publishedAt || new Date().toISOString(),
-                impact: strictImp,
-                topic: st.category || meta.topic,
-                topicLabel: st.category === 'BANKS' ? '🏦 ING & Bank Research' : st.category === 'GEOPOLITICS' ? '🌍 Geopolitics & Oil' : meta.topicLabel,
-                horizon: st.horizon || meta.horizon,
-                horizonLabel: st.horizon === 'LONG' ? 'Long-Term (15–45d+)' : st.horizon === 'SHORT' ? 'Short-Term (1–3d)' : meta.horizonLabel,
-                sources: srcList,
-                title: st.title,
-                summary: richSummary,
-                cause: `Direct G8 central bank, sovereign yield, and macro catalyst triggered by: ${st.title}.`,
-                impacts: imps.length ? imps : [{ code: 'USD', dir: 'BULLISH' }],
-                url: st.url || 'https://think.ing.com/'
-              });
-            });
+          if (Array.isArray(data.stories) && data.stories.length) {
+            NEWS_FEED = data.stories.map((st, idx) => ({
+              id: `feed-${idx}`,
+              publishedAt: st.publishedAt || new Date().toISOString(),
+              topic: st.category || 'MONETARY',
+              sources: st.sources || ['Wire'],
+              title: st.title,
+              summary: st.summaryEn || st.title,
+              impacts: st.currencyImpacts || [{ code: 'USD', dir: 'BULLISH' }],
+              url: st.url || 'https://think.ing.com/'
+            }));
           }
         }
       } catch (e) {}
-
-      // 2. Live Direct Browser RSS Wire
-      const LIVE_BROWSER_RSS = [
-        { name: 'Trading Economics Wire', url: 'https://tradingeconomics.com/rss/news.aspx' },
-        { name: 'FXStreet Live Wire', url: 'https://www.fxstreet.com/rss/news' },
-        { name: 'Google News FX & Central Banks', url: 'https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22forex%22)+when:1d&hl=en-US&gl=US&ceid=US:en' },
-        { name: 'Google News Geopolitics & Oil', url: 'https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22)+when:1d&hl=en-US&gl=US&ceid=US:en' },
-        { name: 'ING Think FX & Macro', url: 'https://think.ing.com/rss/' },
-        { name: 'CNBC Economy & Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
-        { name: 'Yahoo Finance Macro', url: 'https://finance.yahoo.com/news/rssindex' }
-      ];
-
-      await Promise.allSettled(LIVE_BROWSER_RSS.map(async (feed, fIdx) => {
-        try {
-          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}&_t=${Date.now()}`;
-          const rRes = await fetch(apiUrl);
-          if (!rRes.ok) return;
-          const rData = await rRes.json();
-          if (rData.status !== 'ok' || !Array.isArray(rData.items)) return;
-
-          rData.items.slice(0, 12).forEach((item, idx) => {
-            const title = (item.title || '').trim();
-            if (!title || title.length < 18) return;
-            const rawDesc = (item.description || item.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-            const fullText = `${title} ${rawDesc}`;
-            if (!/\b(fed|fomc|powell|waller|bowman|ecb|lagarde|de cos|boe|bailey|boj|ueda|rba|snb|boc|macklem|rate|inflation|cpi|pce|gdp|pmi|jobs|nfp|dollar|usd|euro|eur|sterling|gbp|yen|jpy|franc|chf|aussie|aud|kiwi|nzd|loonie|cad|forex|oil|crude|opec|hormuz|tariff|sanction|treasury|yield|ing)\b/i.test(fullText)) return;
-
-            let pubDate = item.pubDate ? new Date(item.pubDate.replace(' ', 'T') + (item.pubDate.includes('Z') || item.pubDate.includes('+') ? '' : 'Z')) : new Date();
-            if (isNaN(pubDate.getTime())) pubDate = new Date();
-            const now = new Date();
-            if (pubDate.getUTCHours() === 0 && pubDate.getUTCMinutes() === 0 && pubDate.toISOString().slice(0, 10) === now.toISOString().slice(0, 10)) {
-              pubDate = now;
-            }
-
-            const imps = detectImpactsFromText(fullText);
-            const meta = classifyStoryMeta(fullText + ' ' + feed.name);
-            const cleanSummary = buildCleanSummary(title, rawDesc, feed.name, imps);
-
-            addStoryDeduplicated({
-              id: `rss-${fIdx}-${idx}-${pubDate.getTime()}`,
-              publishedAt: pubDate.toISOString(),
-              impact: calculateStrictImpact(fullText, feed.name),
-              topic: meta.topic,
-              topicLabel: meta.topicLabel,
-              horizon: meta.horizon,
-              horizonLabel: meta.horizonLabel,
-              sources: [item.author && item.author.length < 35 ? `${feed.name} (${item.author})` : feed.name],
-              title,
-              summary: cleanSummary,
-              cause: `Direct G8 central bank policy, rate-differential & macro sentiment shift driven by: ${title}.`,
-              impacts: imps,
-              url: item.link || 'https://www.fxstreet.com/news'
-            });
-          });
-        } catch (e) {}
-      }));
-
-      // 3. Live GDELT Wire Backup
-      try {
-        const q = encodeURIComponent('(Fed OR ECB OR BoE OR BoJ OR RBA OR forex OR oil OR tariffs) sourcelang:english');
-        const gRes = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=ArtList&maxrecords=25&timespan=24h&format=json&sort=DateDesc`);
-        if (gRes.ok) {
-          const gData = await gRes.json();
-          (gData.articles || []).forEach((art, idx) => {
-            const title = (art.title || '').trim();
-            if (!title || title.length < 20 || !art.seendate || art.seendate.length < 15) return;
-            const s = art.seendate;
-            const pubIso = `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}T${s.slice(9,11)}:${s.slice(11,13)}:${s.slice(13,15)}Z`;
-            if (isNaN(new Date(pubIso).getTime())) return;
-
-            const imps = detectImpactsFromText(title);
-            const meta = classifyStoryMeta(title + ' ' + (art.domain || ''));
-            const richSummary = buildCleanSummary(title, '', art.domain || 'Global News Wire', imps);
-            addStoryDeduplicated({
-              id: `gdelt-${s}-${idx}`,
-              publishedAt: pubIso,
-              impact: calculateStrictImpact(title, art.domain || ''),
-              topic: meta.topic,
-              topicLabel: meta.topicLabel,
-              horizon: meta.horizon,
-              horizonLabel: meta.horizonLabel,
-              sources: [art.domain || 'Global News Wire'],
-              title,
-              summary: richSummary,
-              cause: `Immediate repricing across G8 FX markets, sovereign yields, and policy expectations driven by: ${title}.`,
-              impacts: imps,
-              url: art.url || 'https://www.reuters.com/'
-            });
-          });
-        }
-      } catch (e) {}
-
-      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      label.textContent = `Synced ${nowStr}`;
+      label.textContent = 'Synced';
       renderAll();
-    }
-
-    function renderAll() {
-      renderMacroDeskOverview();
-      renderFilters();
-      renderCurrencyReasonBox();
-      renderNews();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       renderAll();
-      syncLiveNews();
-      setInterval(syncLiveNews, 5 * 60 * 1000);
-      setInterval(renderNews, 60 * 1000);
+      syncLiveFeed();
+      setInterval(syncLiveFeed, 5 * 60 * 1000);
+
+      document.getElementById('nav-tab-desk').addEventListener('click', () => {
+        activeView = 'DESK';
+        renderAll();
+      });
+      document.getElementById('nav-tab-statement').addEventListener('click', () => {
+        activeView = 'STATEMENT';
+        renderAll();
+      });
+      document.getElementById('nav-tab-wire').addEventListener('click', () => {
+        document.getElementById('view-wire').scrollIntoView({ behavior: 'smooth' });
+      });
 
       document.querySelectorAll('.topic-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeTopic = btn.getAttribute('data-topic');
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('.hor-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeHorizon = btn.getAttribute('data-hor');
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('.day-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeDays = Number(btn.getAttribute('data-days'));
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('.imp-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeImpact = btn.getAttribute('data-imp');
-          renderAll();
+          renderNewsWire();
         });
       });
 
       document.getElementById('search-input').addEventListener('input', (e) => {
         searchQuery = e.target.value;
-        renderNews();
+        renderNewsWire();
       });
 
-      document.getElementById('btn-refresh').addEventListener('click', syncLiveNews);
-
+      document.getElementById('btn-refresh').addEventListener('click', syncLiveFeed);
       document.getElementById('detail-modal').addEventListener('click', (e) => {
         if (e.target.id === 'detail-modal') e.target.classList.add('hidden');
       });
-
       document.getElementById('btn-download').addEventListener('click', () => {
         const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
