@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G8 MacroContext Institutional Terminal — Central Banks, Yields &amp; AI Desk</title>
+  <title>MacroContext G8 Terminal — Central Banks, Releases &amp; AI Agent</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,99 +23,97 @@
   </script>
   <style>
     body {
-      background-color: #070B12;
-      color: #F1F5F9;
+      background-color: #08070E;
+      color: #F3F4F6;
       font-family: 'Inter', sans-serif;
     }
-    .panel-box {
-      background-color: #0B101B;
-      border: 1px solid #1E293B;
-      border-radius: 12px;
-    }
-    .sub-card {
-      background-color: #0F1624;
-      border: 1px solid #1E293B;
+    .mc-panel {
+      background-color: #0E0D17;
+      border: 1px solid #221F33;
       border-radius: 10px;
     }
+    .mc-row {
+      background-color: #141222;
+      border: 1px solid #252238;
+      border-radius: 6px;
+    }
+    .mc-highlight {
+      background-color: rgba(139, 92, 246, 0.25);
+      color: #DDD6FE;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
     .news-card {
-      background: linear-gradient(180deg, rgba(15, 22, 36, 0.96) 0%, rgba(10, 15, 26, 0.99) 100%);
-      border: 1px solid #1E293B;
-      border-radius: 14px;
+      background: #0E0D17;
+      border: 1px solid #221F33;
+      border-radius: 12px;
       transition: border-color 0.2s ease, transform 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 430px;
+      min-height: 410px;
     }
     .news-card:hover {
-      border-color: #38BDF8;
+      border-color: #8B5CF6;
       transform: translateY(-2px);
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070B12; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #08070E; }
+    ::-webkit-scrollbar-thumb { background: #2E2A45; border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30">
+<body class="min-h-screen antialiased pb-24 selection:bg-purple-500/30">
 
-  <!-- TOP NAVIGATION BAR (MARKETCONTEXT STYLE) -->
-  <header class="sticky top-0 z-40 bg-[#070B12]/95 backdrop-blur-xl border-b border-slate-800/90">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-mono font-black text-slate-950 text-xs">
-            MC
-          </div>
-          <span class="font-mono font-extrabold text-sm tracking-wider text-white">MACROCONTEXT</span>
-        </div>
-
-        <div class="hidden md:flex items-center bg-[#0F1624] border border-slate-800 rounded-lg p-0.5 font-mono text-[11px]">
-          <button id="nav-tab-desk" class="px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition">DESK TERMINAL</button>
-          <button id="nav-tab-statement" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">POLICY STATEMENT</button>
-          <button id="nav-tab-wire" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">NEWS WIRE</button>
-        </div>
+  <!-- TOP NAVIGATION BAR (EXACT MARKETCONTEXT STYLE) -->
+  <header class="sticky top-0 z-40 bg-[#08070E]/95 backdrop-blur-xl border-b border-[#221F33]">
+    <div class="max-w-[1540px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5" id="currency-nav-pills"></div>
       </div>
 
-      <!-- G8 CURRENCY SELECTOR PILLS -->
-      <div class="flex flex-wrap items-center gap-1" id="currency-nav-pills"></div>
+      <div class="flex items-center gap-1.5 bg-[#141222] border border-[#252238] rounded-lg p-0.5 font-mono text-[11px]">
+        <button id="nav-tab-desk" class="px-3 py-1 rounded-md bg-purple-600 text-white font-bold transition">DESK TERMINAL</button>
+        <button id="nav-tab-statement" class="px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">POLICY STATEMENT</button>
+        <button id="nav-tab-wire" class="hidden md:inline-block px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition">LIVE WIRE</button>
+      </div>
 
-      <!-- RIGHT CONTROLS -->
       <div class="flex items-center gap-2">
-        <span id="ai-status-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
-          LIVE FRED + AI
+        <span id="ai-status-badge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 font-mono text-[10px] font-bold">
+          LIVE FRED + AI AGENT
         </span>
-        <button id="btn-refresh" class="px-3 py-1.5 rounded-lg bg-[#0F1624] hover:bg-slate-800 border border-slate-700 text-sky-400 font-mono font-bold text-xs flex items-center gap-1.5 transition">
+        <button id="btn-refresh" class="px-2.5 py-1 rounded bg-[#141222] hover:bg-[#1E1B33] border border-[#2B2742] text-purple-300 font-mono font-bold text-xs flex items-center gap-1 transition">
           <span>⟳</span>
           <span id="sync-label">Sync</span>
         </button>
-        <button id="btn-download" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition">
+        <button id="btn-download" class="px-2.5 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition">
           Save HTML
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-6">
+  <main class="max-w-[1540px] mx-auto px-3 sm:px-5 py-4 space-y-6">
 
-    <!-- VIEW 1: 3-COLUMN INSTITUTIONAL DESK OVERVIEW (RELEASES | RATES & YIELDS | POSITIONING & BRIEF) -->
-    <section id="view-desk" class="space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch" id="three-column-terminal"></div>
+    <!-- VIEW 1: 5-COLUMN MARKETCONTEXT TERMINAL (RELEASES | THEMES | RATES & YIELDS | PERFORMANCE | BRIEF) -->
+    <section id="view-desk">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3 items-stretch" id="five-column-terminal"></div>
     </section>
 
-    <!-- VIEW 2: DEDICATED CENTRAL BANK POLICY STATEMENT & ECONOMIC VIEWS DRILL-DOWN -->
-    <section id="view-statement" class="hidden space-y-5">
+    <!-- VIEW 2: CENTRAL BANK POLICY STATEMENT DRILL-DOWN (THE READ | WHAT CHANGED | ECONOMIC VIEWS | COMMUNICATIONS) -->
+    <section id="view-statement" class="hidden">
       <div id="central-bank-dossier"></div>
     </section>
 
-    <!-- VIEW 3: INSTITUTIONAL NEWS WIRE STREAM -->
-    <section id="view-wire" class="space-y-4 pt-2 border-t border-slate-800/80">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B101B] border border-slate-800 rounded-xl p-3.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-xs font-extrabold uppercase text-sky-400">Live Institutional Wire:</span>
-          <button data-topic="ALL" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">All Topics</button>
-          <button data-topic="MONETARY" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🏛️ Central Banks</button>
-          <button data-topic="GEOPOLITICS" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🌍 Geopolitics &amp; Oil</button>
-          <button data-topic="BANKS" class="topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">🏦 ING &amp; Bank Research</button>
+    <!-- VIEW 3: LIVE INSTITUTIONAL WIRE STREAM -->
+    <section id="view-wire" class="space-y-3 pt-3 border-t border-[#221F33]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mc-panel p-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-mono text-xs font-extrabold uppercase text-purple-300 mr-1">Institutional Wire:</span>
+          <button data-topic="ALL" class="topic-btn px-2.5 py-1 rounded font-mono text-[11px] font-bold">All</button>
+          <button data-topic="MONETARY" class="topic-btn px-2.5 py-1 rounded font-mono text-[11px] font-bold">🏛️ Central Banks</button>
+          <button data-topic="GEOPOLITICS" class="topic-btn px-2.5 py-1 rounded font-mono text-[11px] font-bold">🌍 Geopolitics &amp; Oil</button>
+          <button data-topic="BANKS" class="topic-btn px-2.5 py-1 rounded font-mono text-[11px] font-bold">🏦 ING &amp; Bank Research</button>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -123,109 +121,123 @@
             id="search-input"
             type="text"
             placeholder="Filter headlines (Fed, Powell, Lagarde, CPI, Oil)..."
-            class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-[#070B12] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+            class="w-full sm:w-64 px-3 py-1.5 rounded bg-[#08070E] border border-[#2B2742] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
           />
           <span id="story-count" class="font-mono text-[11px] text-slate-400 whitespace-nowrap"></span>
         </div>
       </div>
 
-      <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
   </main>
 
-  <!-- MODAL FOR FULL ARTICLE / SPEECH DETAILS -->
+  <!-- STICKY BOTTOM WHAT TO WATCH BAR + EXPANDABLE HORIZONTAL TIMELINE (EXACTLY LIKE IMAGE 3) -->
+  <div id="what-to-watch-dock" class="fixed bottom-0 inset-x-0 z-40 bg-[#0B0A12]/98 border-t border-[#2A2640] shadow-2xl backdrop-blur-xl">
+    <!-- EXPANDABLE TIMELINE DRAWER -->
+    <div id="watch-timeline-drawer" class="hidden border-b border-[#221F33] bg-[#08070E] max-h-[55vh] overflow-x-auto overflow-y-auto">
+      <div class="min-w-[1100px] max-w-[1540px] mx-auto p-3" id="watch-timeline-grid"></div>
+    </div>
+
+    <!-- COLLAPSED BOTTOM BAR -->
+    <div class="max-w-[1540px] mx-auto px-4 py-2.5 flex items-center justify-between cursor-pointer hover:bg-[#12101F] transition" id="toggle-watch-bar">
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <span class="font-extrabold tracking-wider uppercase text-white">WHAT TO WATCH</span>
+        <span id="watch-summary-counts" class="text-slate-400">3 released • 5 upcoming</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-xs font-bold text-purple-300">
+        <span id="watch-toggle-label">OPEN TIMELINE ▲</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR FULL WIRE ARTICLE -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#0B101B] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+    <div class="mc-panel border-[#353052] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
       <div id="detail-modal-body"></div>
     </div>
   </div>
 
   <script>
     const CURRENCIES = [
-      { code: 'USD', flag: '🇺🇸', name: 'US Dollar', bank: 'Federal Reserve', rank: 1 },
-      { code: 'EUR', flag: '🇪🇺', name: 'Euro', bank: 'European Central Bank', rank: 6 },
-      { code: 'GBP', flag: '🇬🇧', name: 'British Pound', bank: 'Bank of England', rank: 2 },
-      { code: 'JPY', flag: '🇯🇵', name: 'Japanese Yen', bank: 'Bank of Japan', rank: 4 },
-      { code: 'CHF', flag: '🇨🇭', name: 'Swiss Franc', bank: 'Swiss National Bank', rank: 3 },
-      { code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', bank: 'Reserve Bank of Australia', rank: 7 },
-      { code: 'NZD', flag: '🇳🇿', name: 'New Zealand Dollar', bank: 'Reserve Bank of New Zealand', rank: 8 },
-      { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', bank: 'Bank of Canada', rank: 5 }
+      { code: 'USD', flag: '🇺🇸', name: 'US Dollar', bank: 'Federal Reserve', rank: 1, flagGradient: 'from-blue-950/50 via-red-950/30 to-[#0E0D17]' },
+      { code: 'EUR', flag: '🇪🇺', name: 'Euro', bank: 'European Central Bank', rank: 6, flagGradient: 'from-blue-950/60 via-indigo-950/30 to-[#0E0D17]' },
+      { code: 'GBP', flag: '🇬🇧', name: 'British Pound', bank: 'Bank of England', rank: 2, flagGradient: 'from-indigo-950/60 via-rose-950/30 to-[#0E0D17]' },
+      { code: 'JPY', flag: '🇯🇵', name: 'Japanese Yen', bank: 'Bank of Japan', rank: 4, flagGradient: 'from-slate-900/70 via-rose-950/30 to-[#0E0D17]' },
+      { code: 'CHF', flag: '🇨🇭', name: 'Swiss Franc', bank: 'Swiss National Bank', rank: 3, flagGradient: 'from-red-950/50 via-rose-950/20 to-[#0E0D17]' },
+      { code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', bank: 'Reserve Bank of Australia', rank: 7, flagGradient: 'from-blue-950/60 via-sky-950/20 to-[#0E0D17]' },
+      { code: 'NZD', flag: '🇳🇿', name: 'New Zealand Dollar', bank: 'Reserve Bank of New Zealand', rank: 8, flagGradient: 'from-indigo-950/60 via-slate-900/30 to-[#0E0D17]' },
+      { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', bank: 'Bank of Canada', rank: 5, flagGradient: 'from-red-950/50 via-slate-900/30 to-[#0E0D17]' }
     ];
 
     const DEFAULT_PROFILES = {
       USD: {
         baseBias: 'BULLISH',
-        theme: 'inflation & policy caution',
-        stance: 'Hold',
-        guidance: 'Data Dependent',
+        estNextMove: 'Hold',
+        conviction: 'High conviction',
+        guidance: 'Data-Dependent',
         voteSplit: '10-2',
         nextMeeting: 'Next Scheduled FOMC',
-        voteNote: 'Two dissenting members favored a tighter stance while the majority voted to hold rates steady and monitor sticky services inflation.',
-        institutionsPos: '+22.1%',
-        retailPos: '+48.3%',
-        briefSummary: 'This is a moderately positive statement for USD, preserving a restrictive stance. The Fed holds at 3.88% with dissenting voices favoring a hike, signaling internal debate on whether policy is restrictive enough while keeping upside optionality open.',
-        statementSummary: 'The Fed held rates at 3.88% but faced internal dissent for tighter policy, signaling caution on inflation persistence. Officials are clearly divided on whether current policy is restrictive enough to deliver the 2% inflation target, keeping traders alert to potential resumption of tightening.',
-        whatChanged: 'This is a sharper signal from the prior meeting’s unanimous vote to hold. The Fed dropped language expressing rising confidence that inflation is moving sustainably toward 2%, instead emphasizing persistent price pressures and elevated geopolitical energy uncertainty.',
+        onHoldSince: 'since last meeting • data dependent',
+        riskLine: 'Geopolitical developments affecting inflation path',
+        stance: 'hawkish',
+        institutionsPos: '+22.2%',
+        institutionsDelta: 'net long • -2.6pp w/w',
+        retailPos: '+44.0%',
+        retailDelta: 'net long • +1.6pp w/w',
+        voteNote: 'The 10–2 split with dissenting voters preferring a tighter stance marks a hawkish shift from prior unanimity, signaling internal pressure to keep policy restrictive.',
+        executiveSummary: 'This is a moderately positive statement for USD, preserving a restrictive posture. The Fed holds at 3.88% with two dissents favoring a hike, signaling internal division on whether policy is restrictive enough while keeping upside rate optionality alive.',
+        theRead: 'The Fed holds at 3.88% but faces internal dissent for tighter policy, signaling hawkish pressure is building. With two members preferring a hike, the Committee is clearly divided on whether current policy is restrictive enough to deliver the 2% inflation target, keeping traders alert to potential resumption of tightening.',
+        whatChanged: 'This is a sharp shift from the prior meeting’s unanimous decision. The Fed now holds policy steady but faces two hawkish dissents, indicating the Committee has splintered on whether current restriction is sufficient. The internal debate has shifted to a divided pause with hawkish pressure.',
         economicViews: {
-          inflation: { badge: 'ABOVE TARGET', text: 'Inflation remains elevated above the 2% target, with no signal of renewed progress. Services and shelter components remain sticky, signaling a cautious approach to policy stability and ensuring a timely return to target.' },
-          growth: { badge: 'RESILIENT', text: 'Economic activity is expanding at a solid pace, with resilient domestic spending despite elevated geopolitical uncertainty. Productivity growth is strong and capital investment is solid, giving the Fed room to stay patient.' },
-          labour: { badge: 'BALANCED', text: 'Job gains have slowed from earlier peaks, and the unemployment rate has stabilized at low levels, indicating the labor market remains balanced at full employment. Wage growth is moderating gradually without fueling inflation.' },
-          risk: { badge: 'ELEVATED', text: 'Geopolitical developments affecting oil and trade flows have introduced upside inflation risks, reinforcing the FOMC’s disciplined data-dependent posture.' }
+          inflation: { whenTheySpoke: '2.4%', sinceThen: '2.4%', highlight: 'Inflation remains elevated', text: 'above the 2% target, with no signal of renewed disinflation progress. The explicit commitment to deliver price stability and ensure a timely return to goal indicates the Committee sees current inflation readings as persistent.' },
+          growth: { whenTheySpoke: '2.8%', sinceThen: '2.8%', highlight: 'strong pace', text: 'Economic activity is expanding at a solid pace with resilient domestic spending despite elevated geopolitical uncertainty. Productivity growth is strong and capital investment is robust, giving the Fed ample room to maintain restrictive policy.' },
+          labour: { whenTheySpoke: '4.2%', sinceThen: '4.2%', highlight: 'kept pace with the workforce', text: 'Job gains have moderated and the unemployment rate has changed little, indicating the labor market remains balanced at full employment. This stable backdrop removes any employment-side constraint on policy.' },
+          risk: { whenTheySpoke: 'Elevated', sinceThen: 'Active', highlight: 'geopolitical developments', text: 'Geopolitical developments affecting the inflation path remain a stated concern, likely tied to energy markets and supply chains. However, the Committee is prioritizing inflation control over external risks.' }
         },
         communications: [
-          { type: 'SPEECH', date: 'Latest', stance: 'HAWKISH', title: 'Modernizing Banking Supervision & Inflation Vigilance', speaker: 'Fed Board Governor' },
-          { type: 'SPEECH', date: 'Recent', stance: 'NEUTRAL', title: 'Opening Remarks on Economic Outlook', speaker: 'Fed Chair' },
-          { type: 'SPEECH', date: 'Recent', stance: 'HAWKISH', title: 'The U.S. Economy in Global Context', speaker: 'FOMC Voter' },
-          { type: 'SPEECH', date: 'Recent', stance: 'DOVISH', title: 'Monetary Policy and Frequent and Persistent Shocks', speaker: 'FOMC Member' }
+          { type: 'SPEECH', date: 'LATEST', stance: 'HAWKISH', speaker: 'Fed Governor', title: 'Modernizing Banking Supervision & Shared Agenda for the Americas' },
+          { type: 'SPEECH', date: 'RECENT', stance: 'NEUTRAL', speaker: 'Fed Chair', title: 'Opening Remarks on Economic Outlook' },
+          { type: 'SPEECH', date: 'RECENT', stance: 'CLEARLY HAWKISH', speaker: 'FOMC Voter', title: 'The U.S. Economy in Global Context' },
+          { type: 'SPEECH', date: 'RECENT', stance: 'HAWKISH SIGNS', speaker: 'FOMC Member', title: 'Monetary Policy amid Frequent and Complex Shocks' }
         ]
       }
     };
 
-    const BASELINE_STORIES = [
-      {
-        id: 's1',
-        isBaseline: true,
-        publishedAt: new Date().toISOString(),
-        impact: 10,
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks',
-        sources: ['Federal Reserve Press', 'Reuters Wire'],
-        title: 'Federal Reserve Policy Statement & Official Macroeconomic Assessment',
-        summary: 'The Federal Open Market Committee maintained its target range while emphasizing data-dependence and vigilance against upside inflation risks.',
-        impacts: [{ code: 'USD', dir: 'BULLISH' }],
-        url: 'https://www.federalreserve.gov/'
-      }
-    ];
-
     let selectedCurrency = 'USD';
     let activeView = 'DESK'; // 'DESK' | 'STATEMENT'
+    let isWatchDrawerOpen = false;
     let activeTopic = 'ALL';
     let searchQuery = '';
 
-    let NEWS_FEED = [...BASELINE_STORIES];
-    let hasLoadedLiveFeed = false;
+    let NEWS_FEED = [];
     let OFFICIAL_RATES = {};
     let AI_PROFILES = {};
-    let AI_POWERED = false;
+    let TIMELINE_DAYS = [];
 
     function buildSparklineSvg(values, strokeColor = '#10B981') {
       if (!Array.isArray(values) || values.length < 2) return '';
       const min = Math.min(...values);
       const max = Math.max(...values);
       const range = max - min || 0.1;
-      const w = 130;
-      const h = 34;
+      const w = 160;
+      const h = 42;
       const pts = values.map((v, i) => {
         const x = (i / (values.length - 1)) * w;
-        const y = h - 4 - ((v - min) / range) * (h - 8);
+        const y = h - 5 - ((v - min) / range) * (h - 10);
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
-      const lastPt = pts.split(' ').pop().split(',');
+      const areaPts = `0,${h} ${pts} ${w},${h}`;
       return `
         <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible">
-          <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
-          <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.8" fill="${strokeColor}" />
+          <defs>
+            <linearGradient id="grad-${strokeColor.replace('#','')}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <polygon fill="url(#grad-${strokeColor.replace('#','')})" points="${areaPts}" />
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
         </svg>
       `;
     }
@@ -242,15 +254,21 @@
         cpiYoyPct: 2.40,
         realYield2yPct: 1.70,
         unempPct: 4.2,
+        marketSpreadBps: 22,
         spark2y: [3.95, 3.98, 4.02, 4.05, 4.08, 4.10],
-        spark10y: [4.12, 4.15, 4.18, 4.20, 4.22, 4.25],
         sparkPolicy: [3.88, 3.88, 3.88, 3.88, 3.88, 3.88],
+        sparkPerf: [100, 100.3, 100.2, 100.6, 100.9, 101.2],
         asOfDate: 'Live',
         source: 'FRED Official',
-        releases: {
-          inflation: [{ label: 'HEADLINE CPI YOY', value: '2.40%', positive: true }],
-          growth: [{ label: '2Y–10Y CURVE', value: '+15 bps', positive: true }],
-          labour: [{ label: 'UNEMPLOYMENT RATE', value: '4.2%', positive: true }]
+        dailyReleases: {
+          inflation: [{ label: 'CPI YOY', value: '2.4%', positive: true }],
+          growth: [{ label: '2Y–10Y SPREAD', value: '+15 bp', positive: true }],
+          labor: [{ label: 'UNEMPLOYMENT', value: '4.2%', positive: true }]
+        },
+        themes: {
+          inflation: [{ label: 'HEADLINE CPI', value: '2.4%', positive: true }],
+          growth: [{ label: '10Y YIELD', value: '4.25%', positive: true }],
+          labor: [{ label: 'UNEMPLOYMENT RATE', value: '4.2%', positive: true }]
         }
       };
 
@@ -259,32 +277,38 @@
       return {
         code,
         flag: cMeta.flag,
+        flagGradient: cMeta.flagGradient,
         name: cMeta.name,
         bankName: rateObj.bankName || cMeta.bank,
         rank: cMeta.rank,
         isBull,
-        biasLabel: isBull ? 'BULLISH ▲' : 'BEARISH ▼',
+        biasBadge: isBull ? 'MILDLY POSITIVE' : 'MILDLY NEGATIVE',
         rateObj,
-        theme: aiP.theme || (isBull ? 'rate differential & yield support' : 'growth caution & easing bias'),
-        stance: aiP.stance || 'Hold',
-        guidance: aiP.guidance || 'Data Dependent',
-        voteSplit: aiP.voteSplit || 'Unanimous / Majority',
-        nextMeeting: aiP.nextMeeting || 'Next Scheduled Policy Decision',
-        voteNote: aiP.voteNote || `Committee members weighed incoming inflation and labor data before setting the official policy rate at ${rateObj.policyRatePct.toFixed(2)}%.`,
-        institutionsPos: aiP.institutionsPos || (isBull ? '+18.4%' : '-14.2%'),
-        retailPos: aiP.retailPos || (isBull ? '+44.0%' : '-39.5%'),
-        briefSummary: aiP.briefSummary || `${rateObj.bankName} maintains its official policy rate at ${rateObj.policyRatePct.toFixed(2)}% with 2Y sovereign yields trading at ${rateObj.yield2yPct.toFixed(2)}% (Real Yield: ${rateObj.realYield2yPct >= 0 ? '+' : ''}${rateObj.realYield2yPct.toFixed(2)}%).`,
-        statementSummary: aiP.statementSummary || `The ${rateObj.bankName} maintained its policy rate at ${rateObj.policyRatePct.toFixed(2)}%, noting that monetary policy remains focused on returning inflation sustainably to target while monitoring domestic demand and global energy developments.`,
-        whatChanged: aiP.whatChanged || `Compared with the prior policy statement, officials placed greater emphasis on incoming inflation persistence and cross-asset volatility, keeping future policy adjustments strictly data-dependent.`,
+        estNextMove: aiP.estNextMove || 'Hold',
+        conviction: aiP.conviction || 'Medium conviction',
+        guidance: aiP.guidance || 'Data-Dependent',
+        voteSplit: aiP.voteSplit || 'Majority',
+        nextMeeting: aiP.nextMeeting || 'Next Scheduled Meeting',
+        onHoldSince: aiP.onHoldSince || 'current policy cycle',
+        riskLine: aiP.riskLine || 'Geopolitical & energy developments affecting inflation path',
+        stance: aiP.stance || (isBull ? 'hawkish' : 'dovish'),
+        institutionsPos: aiP.institutionsPos || (isBull ? '+22.2%' : '-14.8%'),
+        institutionsDelta: aiP.institutionsDelta || 'CFTC leveraged funds',
+        retailPos: aiP.retailPos || (isBull ? '+44.0%' : '-38.1%'),
+        retailDelta: aiP.retailDelta || 'non-reportable net',
+        voteNote: aiP.voteNote || `The Monetary Policy Committee voted to maintain the official policy rate at ${Number(rateObj.policyRatePct).toFixed(2)}% while monitoring inflation persistence.`,
+        executiveSummary: aiP.executiveSummary || `The ${rateObj.bankName} holds its official rate at ${Number(rateObj.policyRatePct).toFixed(2)}% with 2Y bond yields at ${Number(rateObj.yield2yPct).toFixed(2)}% (Real 2Y Yield: ${rateObj.realYield2yPct >= 0 ? '+' : ''}${Number(rateObj.realYield2yPct).toFixed(2)}%).`,
+        theRead: aiP.theRead || `The ${rateObj.bankName} maintained its policy rate at ${Number(rateObj.policyRatePct).toFixed(2)}%, signaling that policy remains focused on bringing inflation sustainably back to target while monitoring domestic demand and global energy developments.`,
+        whatChanged: aiP.whatChanged || `Compared with the prior policy statement, officials placed heightened emphasis on incoming inflation persistence and geopolitical energy risks, keeping future rate adjustments strictly data-dependent.`,
         economicViews: aiP.economicViews || {
-          inflation: { badge: rateObj.cpiYoyPct > 2.5 ? 'ABOVE TARGET' : 'MODERATING', text: `Headline inflation stands at ${rateObj.cpiYoyPct.toFixed(2)}% YoY. Policymakers continue to monitor underlying services prices and energy pass-through.` },
-          growth: { badge: 'MONITORED', text: `Domestic economic activity reflects the cumulative impact of ${rateObj.policyRatePct.toFixed(2)}% policy rates, with the 2Y–10Y yield curve signaling measured medium-term growth.` },
-          labour: { badge: 'BALANCED', text: `The unemployment rate stands at ${rateObj.unempPct.toFixed(1)}%, indicating gradual rebalancing between labor supply and demand.` },
-          risk: { badge: 'DATA DEPENDENT', text: `External geopolitical tensions, crude oil prices, and global trade tariffs remain the primary two-sided risks to the outlook.` }
+          inflation: { whenTheySpoke: `${Number(rateObj.cpiYoyPct).toFixed(1)}%`, sinceThen: `${Number(rateObj.cpiYoyPct).toFixed(1)}%`, highlight: 'Inflation remains monitored', text: `relative to target, with policymakers watching services prices and energy pass-through.` },
+          growth: { whenTheySpoke: 'Steady', sinceThen: 'Monitored', highlight: 'economic activity', text: `reflects the cumulative impact of ${Number(rateObj.policyRatePct).toFixed(2)}% interest rates across domestic demand.` },
+          labour: { whenTheySpoke: `${Number(rateObj.unempPct).toFixed(1)}%`, sinceThen: `${Number(rateObj.unempPct).toFixed(1)}%`, highlight: 'labor market balance', text: `as unemployment holds near ${Number(rateObj.unempPct).toFixed(1)}%, keeping wage pressures contained.` },
+          risk: { whenTheySpoke: 'Elevated', sinceThen: 'Active', highlight: 'geopolitical developments', text: `affecting energy supply chains and trade tariffs remain the primary two-sided risks.` }
         },
         communications: Array.isArray(aiP.communications) && aiP.communications.length ? aiP.communications : [
-          { type: 'STATEMENT', date: rateObj.asOfDate, stance: isBull ? 'HAWKISH' : 'DOVISH', title: `${rateObj.bankName} Official Monetary Policy Decision (${rateObj.policyRatePct.toFixed(2)}%)`, speaker: 'Monetary Policy Committee' },
-          { type: 'SPEECH', date: 'Recent', stance: 'NEUTRAL', title: `Macroeconomic Outlook & Inflation Path Assessment`, speaker: `${rateObj.bankName} Governor` }
+          { type: 'STATEMENT', date: rateObj.asOfDate, stance: isBull ? 'HAWKISH' : 'DOVISH', speaker: 'Policy Committee', title: `${rateObj.bankName} Official Policy Statement (${Number(rateObj.policyRatePct).toFixed(2)}%)` },
+          { type: 'SPEECH', date: 'RECENT', stance: 'NEUTRAL', speaker: `${rateObj.bankName} Governor`, title: 'Macroeconomic Outlook & Policy Guidance' }
         ]
       };
     }
@@ -294,10 +318,10 @@
       container.innerHTML = CURRENCIES.map(c => {
         const active = selectedCurrency === c.code;
         return `
-          <button data-ccy="${c.code}" class="ccy-pill px-2.5 py-1 rounded-lg font-mono text-xs font-bold flex items-center gap-1.5 transition ${
+          <button data-ccy="${c.code}" class="ccy-pill px-2.5 py-1 rounded font-mono text-xs font-bold flex items-center gap-1.5 transition ${
             active
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'bg-[#0F1624] text-slate-300 border border-slate-800 hover:border-slate-600'
+              ? 'bg-purple-600 text-white shadow-sm'
+              : 'bg-[#141222] text-slate-300 border border-[#252238] hover:border-purple-500/50'
           }">
             <span>${c.flag}</span>
             <span>${c.code}</span>
@@ -313,156 +337,236 @@
       });
     }
 
-    function renderThreeColumnDesk() {
-      const p = getCurrencyProfile(selectedCurrency);
-      const r = p.rateObj;
-      const rel = r.releases || { inflation: [], growth: [], labour: [] };
-
-      const renderReleaseGroup = (title, items) => `
-        <div class="space-y-2">
-          <div class="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-500">${title}</div>
-          <div class="space-y-1.5">
-            ${items.map(it => `
-              <div class="sub-card px-3 py-2 flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold text-slate-300">${it.label}</span>
-                <span class="font-mono text-xs font-extrabold ${it.positive ? 'text-emerald-400' : 'text-rose-400'}">${it.value}</span>
-              </div>
-            `).join('')}
-          </div>
+    function renderDataRow(item) {
+      return `
+        <div class="mc-row px-2.5 py-2 flex items-center justify-between gap-2">
+          <span class="font-mono text-[10px] font-bold uppercase text-slate-300 truncate">${item.label}</span>
+          <span class="font-mono text-[11px] font-extrabold shrink-0 ${item.positive ? 'text-emerald-400' : 'text-rose-400'}">
+            ${item.value} ${item.positive ? '▲' : '▼'}
+          </span>
         </div>
       `;
+    }
 
-      document.getElementById('three-column-terminal').innerHTML = `
-        <!-- LEFT COLUMN: RELEASES (INFLATION, GROWTH, LABOUR) -->
-        <div class="lg:col-span-4 panel-box p-4 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-            <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">RELEASES • OFFICIAL DATA</span>
-            <span class="font-mono text-[10px] text-slate-500">${r.asOfDate}</span>
+    function renderFiveColumnDesk() {
+      const p = getCurrencyProfile(selectedCurrency);
+      const r = p.rateObj;
+      const rel = r.dailyReleases || { inflation: [], growth: [], labor: [] };
+      const thm = r.themes || { inflation: [], growth: [], labor: [] };
+
+      document.getElementById('five-column-terminal').innerHTML = `
+        <!-- COL 1 (2 COLS): RELEASES • DAYS -->
+        <div class="xl:col-span-2 mc-panel p-3 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#221F33] pb-2">
+            <span class="font-mono text-[10px] font-extrabold tracking-wider uppercase text-slate-300">RELEASES <span class="text-slate-500">• days</span></span>
           </div>
 
-          ${renderReleaseGroup('INFLATION', rel.inflation)}
-          ${renderReleaseGroup('GROWTH', rel.growth)}
-          ${renderReleaseGroup('LABOUR', rel.labour)}
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">INFLATION</div>
+            ${(rel.inflation || []).map(renderDataRow).join('')}
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">GROWTH</div>
+            ${(rel.growth || []).map(renderDataRow).join('')}
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">LABOR</div>
+            ${(rel.labor || []).map(renderDataRow).join('')}
+          </div>
         </div>
 
-        <!-- CENTER COLUMN: RATES & YIELDS + CURRENCY CARD + POLICY STATEMENT TRIGGER -->
-        <div class="lg:col-span-4 panel-box p-4 flex flex-col justify-between space-y-4">
+        <!-- COL 2 (2 COLS): THEMES • WEEKS (INFLATION / GROWTH / LABOR) -->
+        <div class="xl:col-span-2 mc-panel p-3 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#221F33] pb-2">
+            <span class="font-mono text-[10px] font-extrabold tracking-wider uppercase text-slate-300">THEMES <span class="text-slate-500">• weeks</span></span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">INFLATION</div>
+            ${(thm.inflation || []).map(renderDataRow).join('')}
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">GROWTH</div>
+            ${(thm.growth || []).map(renderDataRow).join('')}
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] font-bold uppercase text-slate-500">LABOR</div>
+            ${(thm.labor || []).map(renderDataRow).join('')}
+          </div>
+        </div>
+
+        <!-- COL 3 (2 COLS): RATES & YIELDS • MONTHS + POLICY STATEMENT TRIGGER -->
+        <div class="xl:col-span-2 mc-panel p-3 flex flex-col justify-between space-y-3">
           <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">RATES &amp; YIELDS</span>
-              <span class="font-mono text-[10px] text-slate-500">${r.source}</span>
+            <div class="flex items-center justify-between border-b border-[#221F33] pb-2">
+              <span class="font-mono text-[10px] font-extrabold tracking-wider uppercase text-slate-300">RATES &amp; YIELDS <span class="text-slate-500">• months</span></span>
             </div>
 
-            <!-- 2Y BOND YIELD -->
-            <div class="sub-card p-3 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">2Y BOND YIELD</span>
-                <span class="font-mono text-sm font-extrabold text-emerald-400">${Number(r.yield2yPct).toFixed(2)}%</span>
+            <div class="mc-row p-2.5 space-y-2">
+              <div class="font-mono text-[9px] font-bold uppercase text-slate-400">BOND YIELDS</div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-slate-300">2Y</span>
+                <span class="font-extrabold text-emerald-400">${Number(r.yield2yPct).toFixed(2)}%</span>
+              </div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-slate-300">10Y</span>
+                <span class="font-extrabold text-emerald-400">${Number(r.yield10yPct).toFixed(2)}%</span>
               </div>
               ${buildSparklineSvg(r.spark2y, '#10B981')}
+              <div class="text-center font-mono text-[9px] text-slate-500">2Y BOND YIELDS • 1M</div>
             </div>
 
-            <!-- 10Y BOND YIELD -->
-            <div class="sub-card p-3 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">10Y BOND YIELD</span>
-                <span class="font-mono text-sm font-extrabold text-emerald-400">${Number(r.yield10yPct).toFixed(2)}%</span>
+            <div class="mc-row p-2.5 space-y-2">
+              <div class="font-mono text-[9px] font-bold uppercase text-slate-400">INTEREST RATES</div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-slate-300">POLICY RATE</span>
+                <span class="font-extrabold text-emerald-400">${Number(r.policyRatePct).toFixed(2)}%</span>
               </div>
-              ${buildSparklineSvg(r.spark10y, '#10B981')}
+              ${buildSparklineSvg(r.sparkPolicy, '#10B981')}
+              <div class="text-center font-mono text-[9px] text-slate-500">POLICY RATE • 1Y</div>
             </div>
           </div>
 
-          <!-- CENTER CURRENCY HERO TILE -->
-          <div class="py-3 text-center space-y-1">
-            <div class="text-2xl">${p.flag}</div>
-            <div class="font-mono text-2xl sm:text-3xl font-black tracking-tight text-white">${p.code}</div>
-            <div class="font-mono text-xs text-slate-400">${p.rank} of 8 • <span class="${p.isBull ? 'text-emerald-400' : 'text-rose-400'} font-bold">${p.biasLabel}</span></div>
+          <!-- CLICKABLE POLICY STATEMENT BOX (EXACTLY AS IN IMAGE 1) -->
+          <button id="open-policy-statement-btn" class="w-full mc-row hover:border-purple-500 p-3 text-left transition group">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-extrabold uppercase text-white group-hover:text-purple-300">POLICY STATEMENT</span>
+              <span class="font-mono text-xs text-slate-400 group-hover:text-white">↗</span>
+            </div>
+            <div class="font-mono text-[11px] font-bold text-emerald-400 mt-1">Est. next move ${p.estNextMove}</div>
+            <div class="font-mono text-[10px] text-slate-400">${p.conviction}</div>
+          </button>
+        </div>
+
+        <!-- COL 4 (2 COLS): PERFORMANCE + FLAG BACKDROP + 2Y VS POLICY -->
+        <div class="xl:col-span-2 mc-panel p-3 flex flex-col justify-between bg-gradient-to-b ${p.flagGradient}">
+          <div class="flex items-center justify-between border-b border-[#221F33] pb-2">
+            <span class="font-mono text-[10px] font-extrabold tracking-wider uppercase text-slate-300">PERFORMANCE</span>
           </div>
 
-          <div class="space-y-3">
-            <!-- POLICY RATE -->
-            <div class="sub-card p-3 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] font-bold uppercase text-slate-400">POLICY RATE (${r.bankCode})</span>
-                <span class="font-mono text-sm font-extrabold text-sky-400">${Number(r.policyRatePct).toFixed(2)}%</span>
-              </div>
-              ${buildSparklineSvg(r.sparkPolicy, '#38BDF8')}
-            </div>
+          <div class="py-6 text-center space-y-1">
+            <div class="text-4xl drop-shadow">${p.flag}</div>
+            <div class="font-mono text-2xl font-black text-white tracking-tight">${p.code}</div>
+            <div class="font-mono text-[11px] text-slate-300">${p.rank} OF 8</div>
+          </div>
 
-            <!-- CLICKABLE POLICY STATEMENT CARD (OPENS DRILL-DOWN LIKE IN VIDEO) -->
-            <button id="open-policy-statement-btn" class="w-full sub-card hover:border-indigo-500 p-3.5 text-left transition group">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-extrabold uppercase text-white group-hover:text-sky-400 transition">POLICY STATEMENT</span>
-                <span class="font-mono text-xs text-slate-400 group-hover:text-white transition">↗</span>
-              </div>
-              <div class="flex items-center justify-between mt-1.5 font-mono text-[11px]">
-                <span class="text-slate-400">Inflation &amp; Policy</span>
-                <span class="text-amber-300 font-bold">${p.theme}</span>
-              </div>
+          <div class="space-y-2.5">
+            ${buildSparklineSvg(r.sparkPerf, '#10B981')}
+            <div class="text-center font-mono text-[9px] text-slate-400 uppercase">${p.code} PERFORMANCE • 1M</div>
+
+            <button id="btn-open-statement-2" class="w-full mc-row hover:border-purple-500 px-2.5 py-2 flex items-center justify-between font-mono text-[10px] font-bold text-slate-200 transition">
+              <span>OPEN POLICY STATEMENT</span>
+              <span>↗</span>
             </button>
+
+            <div class="mc-row px-2.5 py-2 flex items-center justify-between font-mono text-[11px]">
+              <span class="text-slate-400">2Y VS POLICY</span>
+              <span class="font-extrabold ${r.marketSpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                ${r.marketSpreadBps >= 0 ? '+' : ''}${r.marketSpreadBps}bp
+              </span>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: PERFORMANCE / POSITIONING & AI DESK BRIEF -->
-        <div class="lg:col-span-4 panel-box p-4 flex flex-col justify-between space-y-4">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <span class="font-mono text-[11px] font-extrabold tracking-wider uppercase text-slate-300">POSITIONING &amp; BRIEF</span>
-              <span class="font-mono text-[10px] text-purple-300 font-bold">🤖 AI DESK SYNTHESIS</span>
+        <!-- COL 5 (4 COLS): BRIEF (POSITIONING + AI STATEMENT BRIEF + RISK/NEXT + STANCE/VOTE) -->
+        <div class="xl:col-span-4 mc-panel p-3.5 flex flex-col justify-between space-y-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#221F33] pb-2">
+              <span class="font-mono text-[10px] font-extrabold tracking-wider uppercase text-slate-300">BRIEF</span>
+              <span class="font-mono text-[10px] text-purple-300 font-bold">🤖 AI AGENT LIVE</span>
             </div>
 
             <!-- POSITIONING -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between font-mono text-[10px] text-slate-500">
-                <span>POSITIONING (CFTC / COT)</span>
-                <span>NET % OI</span>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[9px] text-slate-500 uppercase">
+                <span>POSITIONING</span>
+                <span>CFTC • LATEST</span>
               </div>
 
-              <div class="sub-card px-3.5 py-2.5 flex items-center justify-between">
+              <div class="mc-row px-3 py-2.5 flex items-center justify-between">
                 <div>
-                  <div class="font-mono text-xs font-bold text-white">Institutions</div>
-                  <div class="font-mono text-[10px] text-slate-400">Leveraged Funds</div>
+                  <div class="text-xs font-bold text-white">Institutions</div>
+                  <div class="font-mono text-[10px] text-slate-400">${p.institutionsDelta}</div>
                 </div>
-                <span class="font-mono text-sm font-extrabold ${String(p.institutionsPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.institutionsPos}</span>
+                <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-extrabold ${String(p.institutionsPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">
+                  ${p.institutionsPos}
+                </span>
               </div>
 
-              <div class="sub-card px-3.5 py-2.5 flex items-center justify-between">
+              <div class="mc-row px-3 py-2.5 flex items-center justify-between">
                 <div>
-                  <div class="font-mono text-xs font-bold text-white">Retail</div>
-                  <div class="font-mono text-[10px] text-slate-400">Non-Reportable</div>
+                  <div class="text-xs font-bold text-white">Retail</div>
+                  <div class="font-mono text-[10px] text-slate-400">${p.retailDelta}</div>
                 </div>
-                <span class="font-mono text-sm font-extrabold ${String(p.retailPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.retailPos}</span>
+                <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-extrabold ${String(p.retailPos).startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">
+                  ${p.retailPos}
+                </span>
               </div>
             </div>
 
-            <!-- AI BRIEF -->
-            <div class="space-y-2">
-              <div class="font-mono text-[10px] font-bold uppercase text-slate-500">BRIEF • EXECUTIVE SUMMARY</div>
-              <div class="sub-card p-3.5 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-                ${p.briefSummary}
+            <!-- RATES & YIELDS AI STATEMENT SUMMARY -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[9px] text-slate-400 uppercase">
+                <span>RATES &amp; YIELDS • ${r.bankName.toUpperCase()}</span>
+                <span>${r.asOfDate}</span>
+              </div>
+              <div class="mc-row p-3 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                ${p.executiveSummary}
+              </div>
+            </div>
+
+            <!-- RISK / ON HOLD / NEXT -->
+            <div class="grid grid-cols-3 gap-2 font-mono text-[10px]">
+              <div class="mc-row p-2">
+                <div class="text-[9px] text-slate-500 uppercase">RISK</div>
+                <div class="text-slate-200 font-semibold mt-0.5 line-clamp-2">${p.riskLine}</div>
+              </div>
+              <div class="mc-row p-2">
+                <div class="text-[9px] text-slate-500 uppercase">ON HOLD</div>
+                <div class="text-slate-200 font-semibold mt-0.5">${p.onHoldSince}</div>
+              </div>
+              <div class="mc-row p-2">
+                <div class="text-[9px] text-slate-500 uppercase">NEXT</div>
+                <div class="text-slate-200 font-semibold mt-0.5">${p.nextMeeting}</div>
               </div>
             </div>
           </div>
 
-          <!-- BOTTOM METADATA ROWS (THEME, STANCE, VOTE) -->
-          <div class="space-y-2 pt-2 border-t border-slate-800/80">
-            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
-              <span class="text-slate-400">Theme</span>
-              <span class="font-bold text-white">${p.theme}</span>
+          <!-- STANCE & VOTE BOTTOM ROWS -->
+          <div class="space-y-1.5 pt-2 border-t border-[#221F33]">
+            <div class="mc-row px-3 py-2 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">Stance</div>
+                <div class="font-mono text-[10px] text-slate-400">${p.conviction}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-extrabold text-emerald-400">
+                ${p.stance}
+              </span>
             </div>
-            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
-              <span class="text-slate-400">Stance</span>
-              <span class="font-bold text-sky-400">${p.stance}</span>
-            </div>
-            <div class="sub-card px-3.5 py-2 flex items-center justify-between font-mono text-xs">
-              <span class="text-slate-400">Vote</span>
-              <span class="font-bold text-amber-300">${p.voteSplit}</span>
+
+            <div class="mc-row px-3 py-2 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">Vote</div>
+                <div class="font-mono text-[10px] text-slate-400">Committee split</div>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-extrabold text-emerald-400">
+                ${p.voteSplit}
+              </span>
             </div>
           </div>
         </div>
       `;
 
       document.getElementById('open-policy-statement-btn').addEventListener('click', () => {
+        activeView = 'STATEMENT';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('btn-open-statement-2').addEventListener('click', () => {
         activeView = 'STATEMENT';
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -474,114 +578,119 @@
       const r = p.rateObj;
       const ev = p.economicViews;
 
-      const viewCard = (title, obj) => `
-        <div class="sub-card p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-extrabold uppercase text-white">${title}</span>
-            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-[10px] font-bold">
-              ${obj.badge}
-            </span>
+      const renderEconViewCol = (title, obj) => `
+        <div class="space-y-2 border-r border-[#221F33] last:border-r-0 pr-3 last:pr-0">
+          <div class="font-mono text-xs font-extrabold uppercase text-white flex items-center gap-1">
+            <span>${title}</span>
+            <span class="text-slate-500">›</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${obj.text}</p>
+          <div class="font-mono text-[10px] space-y-0.5">
+            <div class="text-slate-400">WHEN THEY SPOKE <span class="text-white font-bold">${obj.whenTheySpoke}</span></div>
+            <div class="text-purple-300">SINCE THEN <span class="text-white font-bold">${obj.sinceThen}</span></div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed pt-1">
+            <span class="mc-highlight">${obj.highlight}</span> ${obj.text}
+          </p>
         </div>
       `;
 
       document.getElementById('central-bank-dossier').innerHTML = `
-        <!-- TOP HEADER BAR -->
-        <div class="panel-box p-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- HEADER BAR (EXACTLY AS IN IMAGE 2) -->
+        <div class="mc-panel p-3.5 mb-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
-            <button id="btn-back-desk" class="px-3 py-1.5 rounded-lg bg-[#0F1624] hover:bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-slate-200 transition">
-              ← Back to 3-Column Desk
+            <button id="btn-back-desk" class="px-3 py-1.5 rounded bg-[#141222] hover:bg-[#1E1B33] border border-[#2B2742] font-mono text-xs font-bold text-slate-200 transition">
+              ← Back to Desk
             </button>
-            <div class="flex items-center gap-2.5">
-              <span class="text-2xl">${p.flag}</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-white">${p.bankName}</h2>
-              <span class="px-2.5 py-0.5 rounded bg-slate-800 font-mono text-xs font-bold text-slate-300">${p.code}</span>
-              <span class="px-2.5 py-0.5 rounded font-mono text-xs font-extrabold ${
-                p.isBull ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-              }">
-                ${p.biasLabel}
-              </span>
-            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">${p.bankName}</h2>
+            <span class="font-mono text-xs font-bold text-slate-400">${p.code}</span>
+            <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-extrabold ${
+              p.isBull ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+            }">
+              ${p.biasBadge}
+            </span>
           </div>
-          <span class="font-mono text-xs text-slate-400">Official Data Date: ${r.asOfDate}</span>
+          <span class="font-mono text-xs text-slate-400">AI Agent Policy Statement Analysis • ${r.asOfDate}</span>
         </div>
 
-        <!-- MAIN 12-COLUMN DRILL-DOWN GRID -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- 12-COLUMN CENTRAL BANK DRILL-DOWN -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
 
-          <!-- LEFT SIDEBAR (3 COLS): POLICY RATE, VOTE NOTE & SUMMARY -->
-          <div class="lg:col-span-3 panel-box p-4 space-y-4">
-            <div class="border-b border-slate-800 pb-3">
+          <!-- LEFT SIDEBAR (3 COLS): RATE, VOTE NOTE, EXECUTIVE SUMMARY -->
+          <div class="lg:col-span-3 mc-panel p-4 space-y-4">
+            <div class="border-b border-[#221F33] pb-3">
               <div class="font-mono text-3xl font-black text-white">${Number(r.policyRatePct).toFixed(2)}%</div>
-              <div class="font-mono text-xs text-slate-400 mt-0.5">${r.bankCode} • ${p.code} Policy Rate</div>
+              <div class="font-mono text-xs text-slate-400 mt-0.5">${p.code} • ${r.bankCode}</div>
             </div>
 
             <div class="space-y-2 font-mono text-xs">
-              <div class="flex justify-between"><span class="text-slate-400">2Y Bond Yield</span><span class="font-bold text-emerald-400">${Number(r.yield2yPct).toFixed(2)}%</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Real 2Y Yield</span><span class="font-bold ${r.realYield2yPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.realYield2yPct >= 0 ? '+' : ''}${Number(r.realYield2yPct).toFixed(2)}%</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Current Stance</span><span class="font-bold text-white">${p.stance}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Guidance</span><span class="font-bold text-sky-400">${p.guidance}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Vote Split</span><span class="font-bold text-amber-300">${p.voteSplit}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Est. Next Move</span><span class="font-bold text-white">${p.estNextMove}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Conviction</span><span class="font-bold text-slate-200">${p.conviction}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Guidance</span><span class="font-bold text-purple-300">${p.guidance}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Vote Split</span><span class="font-bold text-emerald-400">${p.voteSplit}</span></div>
               <div class="flex justify-between"><span class="text-slate-400">Next Meeting</span><span class="font-bold text-slate-200">${p.nextMeeting}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Statement</span><span class="font-bold text-purple-300">${r.asOfDate} ↗</span></div>
             </div>
 
-            <div class="sub-card p-3 space-y-1.5">
+            <div class="pt-3 border-t border-[#221F33] space-y-1.5">
               <div class="font-mono text-[10px] font-bold uppercase text-slate-400">VOTE NOTE</div>
               <p class="text-xs text-slate-300 leading-relaxed">${p.voteNote}</p>
             </div>
 
-            <div class="sub-card p-3 space-y-1.5">
-              <div class="font-mono text-[10px] font-bold uppercase text-slate-400">DESK SUMMARY</div>
-              <p class="text-xs text-slate-300 leading-relaxed">${p.briefSummary}</p>
+            <div class="pt-3 border-t border-[#221F33] space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-slate-400">EXECUTIVE SUMMARY</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${p.executiveSummary}</p>
             </div>
           </div>
 
-          <!-- CENTER PANEL (6 COLS): THE STATEMENT + WHAT CHANGED + ECONOMIC VIEWS -->
-          <div class="lg:col-span-6 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="panel-box p-4 space-y-2 border-t-2 border-t-sky-500">
-                <div class="font-mono text-[11px] font-extrabold uppercase text-sky-400">THE STATEMENT</div>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.statementSummary}</p>
+          <!-- CENTER (6 COLS): THE READ + WHAT CHANGED SINCE LAST MEETING + ECONOMIC VIEWS (4 COLUMNS) -->
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="mc-panel p-4 space-y-2">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-slate-400">THE READ</div>
+                <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${p.theRead}</p>
               </div>
 
-              <div class="panel-box p-4 space-y-2 border-t-2 border-t-amber-400">
-                <div class="font-mono text-[11px] font-extrabold uppercase text-amber-300">WHAT CHANGED SINCE LAST MEETING</div>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.whatChanged}</p>
+              <div class="mc-panel p-4 space-y-2">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-slate-400">WHAT CHANGED SINCE LAST MEETING</div>
+                <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${p.whatChanged}</p>
               </div>
             </div>
 
-            <div class="panel-box p-4 space-y-3">
-              <div class="font-mono text-[11px] font-extrabold uppercase text-slate-300">ECONOMIC VIEWS</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${viewCard('INFLATION', ev.inflation)}
-                ${viewCard('GROWTH', ev.growth)}
-                ${viewCard('LABOUR', ev.labour)}
-                ${viewCard('RISK', ev.risk)}
+            <div class="mc-panel p-4 space-y-3">
+              <div class="font-mono text-[10px] font-extrabold uppercase text-slate-400 border-b border-[#221F33] pb-2">
+                ECONOMIC VIEWS
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${renderEconViewCol('INFLATION', ev.inflation)}
+                ${renderEconViewCol('GROWTH', ev.growth)}
+                ${renderEconViewCol('LABOUR', ev.labour)}
+                ${renderEconViewCol('RISK', ev.risk)}
               </div>
             </div>
           </div>
 
-          <!-- RIGHT PANEL (3 COLS): COMMUNICATIONS / GOVERNOR SPEECHES -->
-          <div class="lg:col-span-3 panel-box p-4 space-y-3">
-            <div class="font-mono text-[11px] font-extrabold uppercase text-slate-300 border-b border-slate-800 pb-2.5">
+          <!-- RIGHT (3 COLS): COMMUNICATIONS -->
+          <div class="lg:col-span-3 mc-panel p-4 space-y-3">
+            <div class="font-mono text-[10px] font-extrabold uppercase text-slate-400 border-b border-[#221F33] pb-2">
               COMMUNICATIONS
             </div>
-            <div class="space-y-2.5">
+            <div class="space-y-3">
               ${p.communications.map(c => {
-                const stColor = c.stance === 'HAWKISH'
+                const isHawk = String(c.stance).toUpperCase().includes('HAWK');
+                const isDov = String(c.stance).toUpperCase().includes('DOV');
+                const badgeCls = isHawk
                   ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
-                  : c.stance === 'DOVISH'
+                  : isDov
                     ? 'text-rose-400 bg-rose-500/15 border-rose-500/30'
                     : 'text-slate-300 bg-slate-800 border-slate-700';
                 return `
-                  <div class="sub-card p-3 space-y-1.5">
-                    <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
+                  <div class="border-b border-[#221F33] last:border-b-0 pb-2.5 last:pb-0 space-y-1">
+                    <div class="flex items-center justify-between gap-1 font-mono text-[9px]">
                       <span class="text-slate-400">${c.type} • ${c.date}</span>
-                      <span class="px-1.5 py-0.5 rounded border font-bold ${stColor}">${c.stance}</span>
+                      <span class="px-1.5 py-0.5 rounded border font-bold ${badgeCls}">${c.stance}</span>
                     </div>
-                    <div class="text-xs font-bold text-white leading-snug">${c.title}</div>
                     <div class="font-mono text-[10px] text-slate-400">${c.speaker}</div>
+                    <div class="text-xs font-bold text-white leading-snug">${c.title}</div>
                   </div>
                 `;
               }).join('')}
@@ -597,6 +706,59 @@
       });
     }
 
+    function renderWhatToWatchTimeline() {
+      const days = TIMELINE_DAYS.length ? TIMELINE_DAYS : [
+        { dayOffset: -2, isToday: false, dayName: 'PREVIOUS', dayNum: 'D-2', events: [{ time: '15:30', currency: 'USD', category: 'LABOUR', title: 'Non-Farm Payrolls', value: 'Released' }] },
+        { dayOffset: -1, isToday: false, dayName: 'YESTERDAY', dayNum: 'D-1', events: [{ time: '14:00', currency: 'EUR', category: 'INFLATION', title: 'Eurozone CPI YoY', value: 'Released' }] },
+        { dayOffset: 0, isToday: true, dayName: 'TODAY', dayNum: 'NOW', events: [{ time: 'LIVE', currency: 'G8', category: 'MACRO', title: 'Active Session • AI Desk Monitoring', value: 'NOW' }] },
+        { dayOffset: 1, isToday: false, dayName: 'TOMORROW', dayNum: 'D+1', events: [{ time: '15:30', currency: 'USD', category: 'GROWTH', title: 'Balance of Trade & Retail Sales', value: 'Upcoming' }] },
+        { dayOffset: 2, isToday: false, dayName: 'NEXT', dayNum: 'D+2', events: [{ time: '21:00', currency: 'USD', category: 'RATES', title: 'Central Bank Interest Rate Decision & Press Conf.', value: 'Tier-1' }] },
+        { dayOffset: 3, isToday: false, dayName: 'UPCOMING', dayNum: 'D+3', events: [{ time: '15:30', currency: 'USD', category: 'INFLATION • LABOUR', title: 'Core CPI & Initial Jobless Claims', value: 'Tier-1' }] }
+      ];
+
+      let releasedCount = 0;
+      let upcomingCount = 0;
+      days.forEach(d => {
+        (d.events || []).forEach(ev => {
+          if (d.dayOffset < 0) releasedCount++;
+          else upcomingCount++;
+        });
+      });
+
+      document.getElementById('watch-summary-counts').textContent = `${releasedCount} released • ${upcomingCount} upcoming`;
+
+      document.getElementById('watch-timeline-grid').innerHTML = `
+        <div class="grid grid-cols-${days.length} gap-2">
+          ${days.map(d => `
+            <div class="border-r border-[#221F33] last:border-r-0 pr-2 relative ${d.isToday ? 'bg-purple-950/15 rounded-lg p-1.5 border border-purple-500/40' : ''}">
+              <div class="text-center border-b border-[#221F33] pb-1.5 mb-2 font-mono">
+                <div class="text-[10px] ${d.isToday ? 'text-purple-300 font-extrabold' : 'text-slate-400'}">${d.dayName}</div>
+                <div class="text-xs font-black text-white">${d.dayNum}</div>
+              </div>
+
+              ${d.isToday ? `
+                <div class="flex justify-center my-2">
+                  <span class="px-2.5 py-0.5 rounded bg-purple-600 text-white font-mono text-[10px] font-extrabold shadow-lg shadow-purple-500/40">NOW</span>
+                </div>
+              ` : ''}
+
+              <div class="space-y-1.5">
+                ${(d.events || []).map(ev => `
+                  <div class="mc-row p-2 flex items-center justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <div class="font-mono text-[9px] text-slate-400">${ev.time} • <span class="text-purple-300 font-bold">${ev.currency}</span> • ${ev.category}</div>
+                      <div class="text-[11px] font-bold text-white truncate">${ev.title}</div>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded bg-[#1D1A30] font-mono text-[9px] font-bold text-slate-200 shrink-0">${ev.value}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function formatRealTimeAgo(isoString) {
       const ts = new Date(isoString).getTime();
       if (isNaN(ts)) return 'Live';
@@ -609,8 +771,8 @@
     function renderNewsWire() {
       document.querySelectorAll('.topic-btn').forEach(btn => {
         const t = btn.getAttribute('data-topic');
-        btn.className = `topic-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition ${
-          activeTopic === t ? 'bg-indigo-600 text-white' : 'bg-[#070B12] text-slate-400 border border-slate-800 hover:text-white'
+        btn.className = `topic-btn px-2.5 py-1 rounded font-mono text-[11px] font-bold transition ${
+          activeTopic === t ? 'bg-purple-600 text-white' : 'bg-[#08070E] text-slate-400 border border-[#252238] hover:text-white'
         }`;
       });
 
@@ -626,23 +788,23 @@
 
       document.getElementById('news-list').innerHTML = filtered.slice(0, 24).map(n => `
         <article data-id="${n.id}" class="news-card cursor-pointer p-4 space-y-3">
-          <div class="space-y-2.5">
+          <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${formatRealTimeAgo(n.publishedAt)}</span>
+              <span class="px-2 py-0.5 rounded bg-[#141222] text-purple-300 font-bold">${formatRealTimeAgo(n.publishedAt)}</span>
               <span class="text-slate-400 truncate max-w-[180px]">${(n.sources || ['Wire']).join(' + ')}</span>
             </div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-3">${n.title}</h3>
+            <h3 class="text-sm font-extrabold text-white leading-snug line-clamp-3">${n.title}</h3>
             <p class="text-xs text-slate-300 leading-relaxed line-clamp-6">${n.summary}</p>
           </div>
-          <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-2.5 border-t border-[#221F33] flex items-center justify-between">
             <div class="flex flex-wrap gap-1">
               ${(n.impacts || []).map(imp => `
                 <span class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold ${
-                  imp.dir === 'BULLISH' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'
+                  imp.dir === 'BULLISH' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'
                 }">${imp.code} ${imp.dir === 'BULLISH' ? '▲' : '▼'}</span>
               `).join('')}
             </div>
-            <span class="font-mono text-[11px] text-sky-400 font-bold">Read →</span>
+            <span class="font-mono text-[11px] text-purple-300 font-bold">Read →</span>
           </div>
         </article>
       `).join('');
@@ -654,16 +816,16 @@
           const modal = document.getElementById('detail-modal');
           document.getElementById('detail-modal-body').innerHTML = `
             <div class="space-y-4">
-              <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+              <div class="flex items-start justify-between gap-3 border-b border-[#221F33] pb-3">
                 <div>
-                  <div class="font-mono text-xs text-sky-400 font-bold mb-1">${formatRealTimeAgo(item.publishedAt)} • ${(item.sources || []).join(' + ')}</div>
+                  <div class="font-mono text-xs text-purple-300 font-bold mb-1">${formatRealTimeAgo(item.publishedAt)} • ${(item.sources || []).join(' + ')}</div>
                   <h3 class="text-lg sm:text-xl font-extrabold text-white">${item.title}</h3>
                 </div>
-                <button id="close-modal" class="px-3 py-1 rounded-lg bg-slate-800 text-sm font-bold text-slate-200">✕</button>
+                <button id="close-modal" class="px-3 py-1 rounded bg-[#141222] text-sm font-bold text-slate-200">✕</button>
               </div>
               <p class="text-sm text-slate-200 leading-relaxed">${item.summary}</p>
               <div class="pt-2 flex justify-end">
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs">
                   Open Original Source ↗
                 </a>
               </div>
@@ -683,22 +845,23 @@
 
       if (activeView === 'STATEMENT') {
         deskTab.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition';
-        stmtTab.className = 'px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition';
+        stmtTab.className = 'px-3 py-1 rounded-md bg-purple-600 text-white font-bold transition';
         deskView.classList.add('hidden');
         stmtView.classList.remove('hidden');
         renderCentralBankDossier();
       } else {
-        deskTab.className = 'px-3 py-1 rounded-md bg-indigo-600 text-white font-bold transition';
+        deskTab.className = 'px-3 py-1 rounded-md bg-purple-600 text-white font-bold transition';
         stmtTab.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white font-bold transition';
         stmtView.classList.add('hidden');
         deskView.classList.remove('hidden');
-        renderThreeColumnDesk();
+        renderFiveColumnDesk();
       }
     }
 
     function renderAll() {
       renderCurrencyPills();
       updateNavTabs();
+      renderWhatToWatchTimeline();
       renderNewsWire();
     }
 
@@ -711,11 +874,10 @@
           const data = await res.json();
           if (data.officialRates) OFFICIAL_RATES = data.officialRates;
           if (data.currencyProfiles) AI_PROFILES = data.currencyProfiles;
+          if (Array.isArray(data.timelineDays) && data.timelineDays.length) TIMELINE_DAYS = data.timelineDays;
           if (data.aiPowered) {
-            AI_POWERED = true;
             const badge = document.getElementById('ai-status-badge');
             badge.textContent = '🤖 GEMINI AI + FRED LIVE';
-            badge.className = 'hidden sm:inline-block px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[10px] font-bold';
           }
           if (Array.isArray(data.stories) && data.stories.length) {
             NEWS_FEED = data.stories.map((st, idx) => ({
@@ -750,6 +912,19 @@
       });
       document.getElementById('nav-tab-wire').addEventListener('click', () => {
         document.getElementById('view-wire').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('toggle-watch-bar').addEventListener('click', () => {
+        isWatchDrawerOpen = !isWatchDrawerOpen;
+        const drawer = document.getElementById('watch-timeline-drawer');
+        const lbl = document.getElementById('watch-toggle-label');
+        if (isWatchDrawerOpen) {
+          drawer.classList.remove('hidden');
+          lbl.textContent = 'CLOSE TIMELINE ▼';
+        } else {
+          drawer.classList.add('hidden');
+          lbl.textContent = 'OPEN TIMELINE ▲';
+        }
       });
 
       document.querySelectorAll('.topic-btn').forEach(btn => {
