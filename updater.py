@@ -3,27 +3,27 @@ import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 RSS_FEEDS = [
     ("Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
     ("ECB Press & Speeches", "https://www.ecb.europa.eu/rss/press.html"),
-    ("Google News Central Banks & Governors", "https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22Bank+of+Canada%22+OR+%22SNB%22+OR+%22RBNZ%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Central Banks & Statements", "https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22Bank+of+Canada%22+OR+%22SNB%22+OR+%22RBNZ%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Economic Calendar & Releases", "https://news.google.com/rss/search?q=(%22week+ahead%22+OR+%22economic+calendar%22+OR+%22upcoming%22)+(%22CPI%22+OR+%22FOMC%22+OR+%22ECB%22+OR+%22BoE%22+OR+%22BoJ%22+OR+%22NFP%22+OR+%22GDP%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("Google News Geopolitics & Oil", "https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
     ("Google News Trading Economics & Macro", "https://news.google.com/rss/search?q=(site:tradingeconomics.com+OR+site:fxstreet.com+OR+%22Nonfarm+Payrolls%22+OR+%22CPI%22+OR+%22GDP%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("ING Think FX & Macro", "https://think.ing.com/rss/"),
-    ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
-    ("MarketWatch Top Stories", "https://feeds.content.dowjones.io/public/rss/mw_topstories")
+    ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258")
 ]
 
 KEYWORDS = [
-    "fed", "fomc", "powell", "waller", "bowman", "jefferson", "williams", "rate", "inflation", "cpi", "pce",
+    "fed", "fomc", "powell", "waller", "bowman", "jefferson", "williams", "cook", "barr", "rate", "inflation", "cpi", "pce",
     "ecb", "lagarde", "lane", "schnabel", "boe", "bank of england", "bailey", "pill", "mann",
     "boj", "bank of japan", "yen", "ueda", "himino", "rba", "bullock", "snb", "schlegel",
     "boc", "macklem", "rbnz", "orr", "dollar", "euro", "sterling", "forex", "currency",
     "oil", "crude", "opec", "hormuz", "war", "tariff", "china", "iran", "speech", "statement",
-    "sanction", "treasury", "yield", "bond", "central bank", "cut", "hike", "ing", "nfp", "gdp", "pmi"
+    "sanction", "treasury", "yield", "bond", "central bank", "cut", "hike", "ing", "nfp", "gdp", "pmi", "week ahead"
 ]
 
 STOP_WORDS = {"the", "and", "for", "with", "amid", "after", "over", "into", "from", "says", "as", "in", "on", "to", "of", "a", "an", "new", "report", "wire", "live"}
@@ -202,7 +202,7 @@ def fetch_csv_yoy(url, fallback_yoy=2.3):
     return fallback_yoy, None
 
 
-def fetch_csv_sparkline(url, count=14, fallback_vals=None):
+def fetch_csv_sparkline(url, count=16, fallback_vals=None):
     rows = fetch_csv_series(url, -1)
     if len(rows) >= 4:
         return [round(r[1], 2) for r in rows[-count:]]
@@ -242,17 +242,21 @@ def fetch_cross_asset_macro():
 
 
 def fetch_official_g8_terminal_data():
-    """Fetches official FRED & Bank of Canada rates, yields, sparklines, and macroeconomic releases (Inflation, Growth, Labour)."""
-    # US detailed releases from FRED
+    """Fetches official FRED & Bank of Canada data for both RELEASES (Days) and THEMES (Weeks: Inflation, Growth, Labor)."""
     us_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI", 2.30)
     us_core_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE", 2.60)
     us_cpi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL", 2.40)
     us_core_cpi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL", 2.90)
+    us_ppi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIACO", 1.80)
     us_gdp_qoq, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA")
     us_indpro_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO", 0.40)
     us_retail_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS", 2.80)
+    us_sent, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT")
+    us_housing, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=HOUST")
     us_unemp, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE")
     us_claims, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA")
+    us_jolts, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOL")
+    us_earnings_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003", 3.80)
     us_nfp_rows = fetch_csv_series("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS")
     us_nfp_chg = round(us_nfp_rows[-1][1] - us_nfp_rows[-2][1], 0) if len(us_nfp_rows) >= 2 else 165.0
 
@@ -329,9 +333,9 @@ def fetch_official_g8_terminal_data():
         },
         "CAD": {
             "bankCode": "BOC", "bankName": "Bank of Canada", "source": "Bank of Canada Valet & FRED Official",
-            "policyUrl": "https://www.bankofcanada.ca/valet/observations/V39079/csv?recent=14",
-            "yield2yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/csv?recent=14",
-            "yield10yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?recent=14",
+            "policyUrl": "https://www.bankofcanada.ca/valet/observations/V39079/csv?recent=16",
+            "yield2yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/csv?recent=16",
+            "yield10yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?recent=16",
             "cpiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI",
             "unempUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
             "indproUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANPROINDMISMEI",
@@ -352,48 +356,71 @@ def fetch_official_g8_terminal_data():
         y2_rate = y2_val if y2_val is not None else cfg["fallback2y"]
         y10_rate = y10_val if y10_val is not None else cfg["fallback10y"]
         unemp_rate = unemp_val if unemp_val is not None else cfg["fallbackUnemp"]
-        spread_2y_vs_policy = round((y2_rate - policy_rate) * 100, 1)
+        spread_2y_vs_policy = round((y2_rate - policy_rate) * 100, 0)
         real_yield_2y = round(y2_rate - cpi_yoy, 2)
 
-        spark_2y = fetch_csv_sparkline(cfg["yield2yUrl"], 14, [round(y2_rate - 0.12 + i * 0.01, 2) for i in range(14)])
-        spark_10y = fetch_csv_sparkline(cfg["yield10yUrl"], 14, [round(y10_rate - 0.10 + i * 0.01, 2) for i in range(14)])
-        spark_pol = fetch_csv_sparkline(cfg["policyUrl"], 14, [round(policy_rate, 2) for _ in range(14)])
+        spark_2y = fetch_csv_sparkline(cfg["yield2yUrl"], 16, [round(y2_rate - 0.14 + i * 0.01, 2) for i in range(16)])
+        spark_pol = fetch_csv_sparkline(cfg["policyUrl"], 16, [round(policy_rate, 2) for _ in range(16)])
+        spark_perf = [round(100 + (i * (0.18 if real_yield_2y >= 0 else -0.14)) + ((i % 3) * 0.08), 2) for i in range(16)]
 
         if code == "USD":
-            releases = {
+            daily_releases = {
                 "inflation": [
-                    {"label": "PCE PRICE INDEX YOY", "value": f"{us_pce_yoy:.2f}%", "positive": us_pce_yoy <= 2.5},
-                    {"label": "CORE PCE YOY", "value": f"{us_core_pce_yoy:.2f}%", "positive": us_core_pce_yoy <= 2.6},
-                    {"label": "CPI YOY", "value": f"{us_cpi_yoy:.2f}%", "positive": us_cpi_yoy <= 2.6},
-                    {"label": "CORE CPI YOY", "value": f"{us_core_cpi_yoy:.2f}%", "positive": us_core_cpi_yoy <= 3.0}
+                    {"label": "PPI YOY", "value": f"{us_ppi_yoy:.1f}%", "positive": us_ppi_yoy <= 2.3}
                 ],
                 "growth": [
-                    {"label": "GDP GROWTH RATE QOQ", "value": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.80):.2f}%", "positive": True},
-                    {"label": "INDUSTRIAL PRODUCTION", "value": f"{us_indpro_yoy:+.2f}%", "positive": us_indpro_yoy >= 0},
-                    {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.2f}%", "positive": us_retail_yoy >= 0},
-                    {"label": "2Y–10Y CURVE SPREAD", "value": f"{(y10_rate - y2_rate)*100:+.0f} bps", "positive": (y10_rate - y2_rate) >= 0}
+                    {"label": "CONSUMER SENTIMENT", "value": f"{(us_sent or 64.5):.1f}", "positive": True},
+                    {"label": "HOUSING STARTS", "value": f"{((us_housing or 1360)/1000):.3f}M", "positive": True},
+                    {"label": "2Y–10Y CURVE SPREAD", "value": f"{(y10_rate - y2_rate)*100:+.0f} bp", "positive": (y10_rate - y2_rate) >= 0}
                 ],
-                "labour": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3},
-                    {"label": "INITIAL JOBLESS CLAIMS", "value": f"{int(us_claims if us_claims else 218000):,}", "positive": (us_claims or 218000) <= 235000},
-                    {"label": "NFP PAYROLLS CHANGE", "value": f"{int(us_nfp_chg):+d}K", "positive": us_nfp_chg >= 100}
+                "labor": [
+                    {"label": "NFP PAYROLLS", "value": f"{int(us_nfp_chg):+d}K", "positive": us_nfp_chg >= 100},
+                    {"label": "INITIAL JOBLESS CLAIMS", "value": f"{int((us_claims or 218000)/1000)}K", "positive": (us_claims or 218000) <= 235000},
+                    {"label": "JOLTS OPENINGS", "value": f"{((us_jolts or 7740)/1000):.3f}M", "positive": True},
+                    {"label": "HOURLY EARNINGS YOY", "value": f"{us_earnings_yoy:.1f}%", "positive": us_earnings_yoy >= 3.0}
+                ]
+            }
+            themes = {
+                "inflation": [
+                    {"label": "PCE PRICE INDEX YOY", "value": f"{us_pce_yoy:.1f}%", "positive": us_pce_yoy <= 2.5},
+                    {"label": "CORE PCE", "value": f"{us_core_pce_yoy:.1f}%", "positive": us_core_pce_yoy <= 2.7},
+                    {"label": "CPI", "value": f"{us_cpi_yoy:.1f}%", "positive": us_cpi_yoy <= 2.6},
+                    {"label": "CORE CPI", "value": f"{us_core_cpi_yoy:.1f}%", "positive": us_core_cpi_yoy <= 3.0}
+                ],
+                "growth": [
+                    {"label": "GDP GROWTH RATE QOQ", "value": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.8):.1f}%", "positive": True},
+                    {"label": "INDUSTRIAL PRODUCTION", "value": f"{us_indpro_yoy:+.1f}%", "positive": us_indpro_yoy >= 0},
+                    {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.1f}%", "positive": us_retail_yoy >= 0}
+                ],
+                "labor": [
+                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3}
                 ]
             }
         else:
-            releases = {
+            daily_releases = {
                 "inflation": [
-                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.2f}%", "positive": cpi_yoy <= 2.5},
-                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0},
-                    {"label": "REAL 2Y YIELD", "value": f"{real_yield_2y:+.2f}%", "positive": real_yield_2y >= 0}
+                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5}
                 ],
                 "growth": [
-                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.2f}%", "positive": indpro_yoy >= 0},
-                    {"label": "2Y–10Y CURVE SLOPE", "value": f"{(y10_rate - y2_rate)*100:+.0f} bps", "positive": (y10_rate - y2_rate) >= 0},
-                    {"label": "2Y VS POLICY SPREAD", "value": f"{spread_2y_vs_policy:+.1f} bps", "positive": spread_2y_vs_policy >= 0}
+                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
+                    {"label": "2Y–10Y CURVE SLOPE", "value": f"{(y10_rate - y2_rate)*100:+.0f} bp", "positive": (y10_rate - y2_rate) >= 0}
                 ],
-                "labour": [
+                "labor": [
                     {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0},
-                    {"label": "POLICY STANCE", "value": "RESTRICTIVE" if real_yield_2y > 0.5 else "ACCOMMODATIVE", "positive": real_yield_2y > 0.5}
+                    {"label": "REAL 2Y YIELD", "value": f"{real_yield_2y:+.2f}%", "positive": real_yield_2y >= 0}
+                ]
+            }
+            themes = {
+                "inflation": [
+                    {"label": "CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
+                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0}
+                ],
+                "growth": [
+                    {"label": "IND. PRODUCTION YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
+                    {"label": "10Y SOVEREIGN YIELD", "value": f"{y10_rate:.2f}%", "positive": True}
+                ],
+                "labor": [
+                    {"label": "UNEMPLOYMENT", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0}
                 ]
             }
 
@@ -406,18 +433,64 @@ def fetch_official_g8_terminal_data():
             "cpiYoyPct": round(cpi_yoy, 2),
             "realYield2yPct": real_yield_2y,
             "unempPct": round(unemp_rate, 1),
-            "marketSpreadBps": spread_2y_vs_policy,
-            "marketSignal": "PRICING TIGHTENING" if spread_2y_vs_policy > 10 else ("PRICING EASING" if spread_2y_vs_policy < -10 else "NEUTRAL / HOLD"),
+            "marketSpreadBps": int(spread_2y_vs_policy),
             "spark2y": spark_2y,
-            "spark10y": spark_10y,
             "sparkPolicy": spark_pol,
-            "releases": releases,
+            "sparkPerf": spark_perf,
+            "dailyReleases": daily_releases,
+            "themes": themes,
             "asOfDate": pol_date or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "source": cfg["source"]
         }
         print(f"Official {code} ({cfg['bankCode']}): Policy={results[code]['policyRatePct']}% | 2Y={results[code]['yield2yPct']}% | CPI={results[code]['cpiYoyPct']}%")
 
     return results
+
+
+def build_timeline_days(ai_events=None):
+    """Builds a 7-day horizontal macro timeline (3 past days + NOW + 3 upcoming days) like MarketContext WHAT TO WATCH."""
+    now_utc = datetime.now(timezone.utc)
+    default_events = [
+        {"dayOffset": -2, "time": "15:30", "currency": "USD", "category": "LABOUR", "title": "Non-Farm Payrolls & Unemployment Rate", "value": "Released", "status": "released"},
+        {"dayOffset": -1, "time": "14:00", "currency": "EUR", "category": "INFLATION", "title": "Eurozone HICP Inflation & ECB Wage Tracker", "value": "Released", "status": "released"},
+        {"dayOffset": 0, "time": "17:00", "currency": "USD", "category": "GROWTH", "title": "Consumer Sentiment & Cross-Asset Positioning", "value": "Today", "status": "released"},
+        {"dayOffset": 1, "time": "15:30", "currency": "USD", "category": "GROWTH", "title": "Balance of Trade & Retail Activity", "value": "High Impact", "status": "upcoming"},
+        {"dayOffset": 1, "time": "21:00", "currency": "CAD", "category": "RATES", "title": "Bank of Canada Policy Statement & Rate Decision", "value": "Tier-1", "status": "upcoming"},
+        {"dayOffset": 2, "time": "21:00", "currency": "USD", "category": "RATES", "title": "FOMC Interest Rate Decision & Statement", "value": "Tier-1", "status": "upcoming"},
+        {"dayOffset": 2, "time": "21:30", "currency": "USD", "category": "RATES", "title": "Fed Chair Press Conference", "value": "Live", "status": "upcoming"},
+        {"dayOffset": 3, "time": "15:30", "currency": "USD", "category": "INFLATION • LABOUR", "title": "CPI Inflation YoY & Initial Jobless Claims", "value": "Tier-1", "status": "upcoming"}
+    ]
+
+    merged = []
+    if isinstance(ai_events, list) and len(ai_events) >= 4:
+        for idx, ev in enumerate(ai_events[:8]):
+            offset = ev.get("dayOffset")
+            if not isinstance(offset, int):
+                offset = -1 if idx == 0 else min(3, (idx + 1) // 2)
+            merged.append({
+                "dayOffset": offset,
+                "time": ev.get("time", "15:30"),
+                "currency": ev.get("currency", "USD"),
+                "category": ev.get("category", "MACRO"),
+                "title": ev.get("title", "Tier-1 Macro Release"),
+                "value": ev.get("value", "Upcoming"),
+                "status": "released" if offset < 0 else "upcoming"
+            })
+    else:
+        merged = default_events
+
+    days_list = []
+    for offset in range(-3, 4):
+        dt = now_utc + timedelta(days=offset)
+        day_events = [e for e in merged if e["dayOffset"] == offset]
+        days_list.append({
+            "dayOffset": offset,
+            "isToday": offset == 0,
+            "dayName": dt.strftime("%A").upper(),
+            "dayNum": dt.strftime("%d"),
+            "events": day_events
+        })
+    return days_list
 
 
 def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_state=None):
@@ -428,7 +501,7 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
 
     headlines_block = "\n".join([
         f"- [{s['publishedAt'][:16]}] ({s['sources'][0]}) {s['title']} — {s['summaryEn'][:220]}"
-        for s in stories[:35]
+        for s in stories[:38]
     ])
 
     rates_context = "\n".join([
@@ -441,19 +514,22 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
         for code in ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]:
             p = prev_state["profiles"].get(code)
             if isinstance(p, dict):
-                prev_memory_lines.append(f"- {code}: prior bias={p.get('baseBias', 'BULLISH')} | prior theme={p.get('theme', '')}")
+                prev_memory_lines.append(f"- {code}: prior bias={p.get('baseBias', 'BULLISH')} | prior stance={p.get('stance', 'Hold')}")
     prev_memory_block = "\n".join(prev_memory_lines) if prev_memory_lines else "Establish initial institutional central bank dossier."
 
     prompt = (
-        "You are an Institutional Central Bank & FX Macro Desk Analyst (MarketContext / Bloomberg Economics style).\n"
-        "Using the OFFICIAL CENTRAL BANK DATA and LATEST 35 WIRE HEADLINES, build the complete Central Bank Policy Statement & Economic Views dossier for all 8 G8 currencies (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD).\n\n"
-        "STRICT ANTI-NOISE RULE: Do NOT flip baseBias ('BULLISH' or 'BEARISH') over minor intraday noise; only shift bias on genuine Tier-1 policy, inflation, labor, or geopolitical shocks.\n\n"
-        "Return ONLY valid JSON (no markdown fences) matching this exact schema for all 8 codes:\n"
-        '{"regime":"RISK-OFF or RISK-ON","profiles":{"USD":{"baseBias":"BULLISH or BEARISH","theme":"inflation & policy caution","stance":"Hold","guidance":"Data Dependent","voteSplit":"10-2","nextMeeting":"Next Scheduled Meeting","voteNote":"2-sentence summary of the dissenting votes and committee consensus.","institutionsPos":"+22.1%","retailPos":"+48.3%","briefSummary":"3-sentence institutional synthesis of current policy rate, dissenting votes, and macro outlook.","statementSummary":"3-sentence plain-English executive summary of the latest official Policy Statement.","whatChanged":"3-sentence comparison of what changed in the statement and tone since the previous meeting.","economicViews":{"inflation":{"badge":"ABOVE TARGET","text":"3-sentence central bank view on PCE/CPI inflation."}, "growth":{"badge":"RESILIENT","text":"3-sentence central bank view on GDP, spending, and activity."}, "labour":{"badge":"BALANCED","text":"3-sentence central bank view on unemployment, payrolls, and wages."}, "risk":{"badge":"ELEVATED","text":"3-sentence view on geopolitical, oil, and tariff risks."}},"communications":[{"type":"SPEECH","date":"Latest","stance":"HAWKISH","title":"Official central bank governor or board member remark from wire","speaker":"Governor / Official"}]}}}\n\n'
+        "You are an Institutional Central Bank & FX Macro Desk Analyst (MarketContext style).\n"
+        "Using the OFFICIAL CENTRAL BANK DATA and LATEST WIRE HEADLINES, generate:\n"
+        "1. Complete Policy Statement & Economic Views dossier for EVERY SINGLE G8 central bank (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD) so when the user clicks USD/EUR/GBP/etc. and opens POLICY STATEMENT, they get the exact summary of what happened in the last statement ('theRead'), what changed since the last meeting ('whatChanged'), Economic Views (Inflation, Growth, Labour, Risk with 'whenTheySpoke' vs 'sinceThen' metrics), and Governor Communications ('HAWKISH', 'NEUTRAL', or 'DOVISH').\n"
+        "2. A 'timelineEvents' list of 8 macro releases & central bank meetings across dayOffset -2 to +3 (where 0 is today) for the bottom WHAT TO WATCH bar.\n\n"
+        "STRICT ANTI-NOISE RULE: Do NOT flip baseBias ('BULLISH' or 'BEARISH') over minor intraday noise.\n\n"
+        "Return ONLY valid JSON (no markdown fences) matching this exact schema:\n"
+        '{"regime":"RISK-OFF or RISK-ON","timelineEvents":[{"dayOffset":1,"time":"15:30","currency":"USD","category":"GROWTH","title":"Balance of Trade","value":"High Impact"},{"dayOffset":2,"time":"21:00","currency":"USD","category":"RATES","title":"Fed Interest Rate Decision","value":"Tier-1"}],"profiles":{"USD":{"baseBias":"BULLISH","estNextMove":"Hold","conviction":"High conviction","guidance":"Data-Dependent","voteSplit":"10-2","nextMeeting":"Next Scheduled FOMC","onHoldSince":"1 meeting","riskLine":"Geopolitical developments affecting inflation path","stance":"hawkish","institutionsPos":"+22.2%","institutionsDelta":"net long • -2.6pp w/w","retailPos":"+44.0%","retailDelta":"net long • +1.6pp w/w","voteNote":"2-sentence summary of the committee vote split and dissenters.","executiveSummary":"3-sentence executive summary of current policy rate, dissents, and macro outlook.","theRead":"3-sentence precise summary of what happened in the latest official Policy Statement.","whatChanged":"3-sentence comparison of what changed in the statement and vote since the previous meeting.","economicViews":{"inflation":{"whenTheySpoke":"2.4%","sinceThen":"2.4%","highlight":"Inflation remains elevated","text":"above the 2% target, with sticky services components reinforcing a cautious approach to policy stability and a timely return to target."},"growth":{"whenTheySpoke":"2.8%","sinceThen":"2.8%","highlight":"strong pace","text":"Economic activity is expanding at a solid pace with resilient domestic spending despite geopolitical uncertainty."},"labour":{"whenTheySpoke":"4.2%","sinceThen":"4.2%","highlight":"kept pace with the workforce","text":"Job gains have moderated and the unemployment rate has stabilized, indicating balanced labor market conditions."},"risk":{"whenTheySpoke":"Elevated","sinceThen":"Active","highlight":"geopolitical developments","text":"Energy and trade developments remain a stated concern, keeping the committee focused on upside inflation risks."}},"communications":[{"type":"SPEECH","date":"Latest","stance":"HAWKISH","speaker":"Fed Governor","title":"Inflation Vigilance & Monetary Policy Outlook"}]}}}\n'
+        "Include all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.\n\n"
         f"OFFICIAL CROSS-ASSET:\nWTI Oil=${cross_asset['wtiOil']}/bbl | VIX={cross_asset['vix']} | S&P500={cross_asset['sp500']} ({cross_asset['sp500ChgPct']:+.2f}%)\n\n"
         f"OFFICIAL CENTRAL BANK METRICS:\n{rates_context}\n\n"
         f"PRIOR MEMORY:\n{prev_memory_block}\n\n"
-        f"LATEST 35 WIRE HEADLINES:\n{headlines_block}"
+        f"LATEST WIRE HEADLINES:\n{headlines_block}"
     )
 
     body = json.dumps({
@@ -465,7 +541,7 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=50) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
 
             text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -476,7 +552,7 @@ def generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_
 
             parsed = json.loads(text_out)
             if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
-                print(f"AI Agent successfully generated Central Bank Dossier via {model}")
+                print(f"AI Agent successfully generated full MarketContext Dossier via {model}")
                 return parsed
         except Exception as exc:
             print(f"AI Agent warning ({model}): {exc}")
@@ -492,6 +568,7 @@ if __name__ == "__main__":
     cross_asset = fetch_cross_asset_macro()
     official_rates = fetch_official_g8_terminal_data()
     ai_analysis = generate_ai_central_bank_dossier(stories, official_rates, cross_asset, prev_state=prev_state)
+    timeline_days = build_timeline_days(ai_analysis.get("timelineEvents") if ai_analysis else None)
 
     payload = {
         "updatedAt": now_utc.isoformat(),
@@ -499,6 +576,7 @@ if __name__ == "__main__":
         "regime": cross_asset["computedRegime"],
         "crossAsset": cross_asset,
         "officialRates": official_rates,
+        "timelineDays": timeline_days,
         "currencyProfiles": ai_analysis.get("profiles", {}) if ai_analysis else {},
         "storyCount": len(stories),
         "stories": stories
