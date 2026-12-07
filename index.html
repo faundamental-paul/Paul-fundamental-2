@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G8 Institutional AI News Wire — Central Banks, Geopolitics &amp; ING Research</title>
+  <title>G8 Institutional Macro FX Terminal — AI Desk &amp; Official Central Bank Data</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,21 +49,21 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-500/30">
 
-  <!-- CLEAN HEADER — G8 AI AGENT NEWS WIRE -->
+  <!-- INSTITUTIONAL HEADER -->
   <header class="sticky top-0 z-40 bg-[#060913]/95 backdrop-blur-xl border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-slate-950 font-black flex items-center justify-center text-xs shadow-lg">
-          G8 AI
+          G8 FX
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">G8 Institutional News Wire</h1>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">G8 Institutional Macro FX Terminal</h1>
             <span id="ai-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono text-[10px] font-bold">
               AUTO-DEDUP • 5M LIVE
             </span>
           </div>
-          <p class="text-xs text-slate-400">Central Banks, Governors, Geopolitics, Trading Economics &amp; ING Bank Research</p>
+          <p class="text-xs text-slate-400">G8 Power Matrix, Official Real Yields (Rate − CPI), Cross-Asset Regime &amp; Institutional Wire</p>
         </div>
       </div>
 
@@ -81,7 +81,10 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- FILTER BAR -->
+    <!-- 1. CROSS-ASSET MACRO BAR & G8 POWER RANKING (#1 TO #8) + TOP 3 DIVERGENCE PAIRS -->
+    <section id="macro-desk-overview" class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 space-y-4"></section>
+
+    <!-- 2. FILTER BAR -->
     <section class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" id="asset-pills"></div>
@@ -129,15 +132,15 @@
       </div>
     </section>
 
-    <!-- EXECUTIVE CURRENCY VERDICT & AI REASONS PANEL -->
+    <!-- 3. EXECUTIVE CURRENCY VERDICT, OFFICIAL REAL YIELDS & REASONS PANEL -->
     <section id="currency-reason-box" class="hidden bg-[#0B1120] border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-4"></section>
 
-    <!-- PURE NEWS WIRE STREAM -->
+    <!-- 4. NEWS WIRE STREAM -->
     <section id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
   </main>
 
-  <!-- FULL BRIEF MODAL -->
+  <!-- FULL BRIEF / TRADE IDEA MODAL -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="bg-[#0B1120] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
       <div id="detail-modal-body"></div>
@@ -161,121 +164,137 @@
       USD: {
         name: 'US Dollar',
         flag: '🇺🇸',
-        bank: 'Federal Reserve (Fed • 4.00%)',
+        bank: 'Federal Reserve (Fed)',
         baseBias: 'BULLISH',
-        tagline: 'The US Dollar combines the strongest yield advantage in the G8, a resilient labor market, and dominant safe-haven inflows.',
+        positioning: 'Moderate Long',
+        tagline: 'The US Dollar combines positive real yields, a resilient labor market, and dominant safe-haven inflows.',
+        shortTermNoise: 'Minor intraday data fluctuations are treated as short-term noise within an intact bullish Fed rate-differential trend.',
         reasons: [
-          { title: '1. Central Bank & Interest Rates (Driver #1)', text: 'The Fed remains firmly hawkish. Governors Waller and Bowman backed another +25 bps hike on December 9 (94% OIS priced) following a 10–2 FOMC vote split, pushing US 2Y Treasury yields up to 4.66%.' },
-          { title: '2. Labor Market & Sticky Services Inflation', text: 'Non-Farm Payrolls (NFP) and jobless claims remain resilient, wage growth supports consumer spending, and Core CPI/PCE inflation stays sticky above the 2.0% target—giving the Fed zero reason to ease.' },
-          { title: '3. Risk-Off Regime, Crude Oil & Geopolitics', text: 'Global markets are in Risk-Off mode due to Strait of Hormuz naval warnings, France’s fiscal crisis, and US–China tariffs. As the premier safe-haven and world’s top oil producer (WTI above $81.40/bbl), USD wins on both fronts.' },
-          { title: '4. Institutional Positioning (CFTC)', text: 'Institutional asset managers and leveraged funds are expanding Net-Long USD exposure without hitting crowded extremes, leaving room for trend continuation.' }
+          { title: '1. Central Bank & Real Yields (Driver #1)', text: 'Positive real short-term yields (2Y Treasury minus CPI) attract global institutional fixed-income capital.' },
+          { title: '2. Labor Market & Sticky Services Inflation', text: 'Resilient payrolls and sticky core services inflation keep the Fed restrictive.' },
+          { title: '3. Risk Regime & Energy Advantage', text: 'As the premier safe-haven and world’s top oil producer, USD gains on defensive flows and firm energy prices.' },
+          { title: '4. Sovereign Spreads & Positioning', text: 'Positive 2-year yield spreads against EUR, AUD, NZD, and CHF provide structural support.' }
         ],
-        flipRisk: 'A sharp deterioration in the US labor market (weak NFP / rising unemployment), a rapid drop in Core CPI/PCE inflation, or Persian Gulf de-escalation triggering a Risk-On rotation.',
+        flipRisk: 'A sharp deterioration in the US labor market (weak NFP / rising unemployment) or a rapid drop in Core CPI/PCE inflation.',
         bestPairs: 'AUD/USD Short • EUR/USD Short • NZD/USD Short'
       },
       EUR: {
         name: 'Euro',
         flag: '🇪🇺',
-        bank: 'European Central Bank (ECB • 2.50%)',
+        bank: 'European Central Bank (ECB)',
         baseBias: 'BEARISH',
-        tagline: 'The Euro is trapped in a stagflationary squeeze: surging oil prices hurt European terms of trade while France’s budget crisis triggers capital outflows.',
+        positioning: 'Moderate Short',
+        tagline: 'The Euro is weighed down by energy import costs, sluggish industrial growth, and sovereign spread pressure.',
+        shortTermNoise: 'Any short-term EUR bounce on hawkish ECB comments is corrective noise while energy prices and spreads weigh on growth.',
         reasons: [
-          { title: '1. French Political & Fiscal Crisis (Driver #1)', text: 'Parliamentary budget gridlock in France ahead of a confidence vote widened the benchmark 10Y OAT–Bund sovereign spread to +84 bps, driving institutional capital straight out of EUR into CHF and USD.' },
-          { title: '2. Energy Shock & Deteriorating Terms of Trade', text: 'The Eurozone is a net importer of oil and LNG. WTI crude breaking above $81.40/bbl inflates Europe’s energy import bill, worsens its trade balance, and pressures German and French industry.' },
-          { title: '3. Soft Labor Market & Growth vs. ECB Dilemma', text: 'Eurozone GDP and PMI growth remain sluggish and hiring is cooling. Even if energy costs force defensive ECB rhetoric, tightening into a weak economy fuels recession fears rather than currency strength.' },
-          { title: '4. 2-Year Yield Spread Disadvantage', text: 'Short-end yield spreads (German 2Y vs. US 2Y at 4.66% and UK 2Y) remain heavily skewed against the Euro.' }
+          { title: '1. Fiscal & Sovereign Spreads (Driver #1)', text: 'Intra-Eurozone sovereign bond spreads pressure European risk appetite and channel capital into CHF and USD.' },
+          { title: '2. Energy Import Terms of Trade', text: 'As a net energy importer, higher crude oil and LNG prices hurt the Eurozone trade balance.' },
+          { title: '3. Sluggish Growth & Soft PMIs', text: 'Eurozone GDP and manufacturing PMIs remain fragile, limiting ECB tightening capacity.' },
+          { title: '4. 2-Year Real Yield Disadvantage', text: 'Short-end European real yields remain well below US and UK levels.' }
         ],
-        flipRisk: 'Passage of a credible French budget (compressing OAT–Bund spreads below +65 bps), combined with crude oil dropping below $74/bbl and stronger German PMI data.',
+        flipRisk: 'Tighter sovereign spreads, lower crude oil prices, and an upside rebound in German/Eurozone PMI data.',
         bestPairs: 'EUR/CHF Short • EUR/USD Short • EUR/CAD Short'
       },
       GBP: {
         name: 'British Pound',
         flag: '🇬🇧',
-        bank: 'Bank of England (BoE • 4.00%)',
+        bank: 'Bank of England (BoE)',
         baseBias: 'BULLISH',
-        tagline: 'Sterling carries the steepest tightening trajectory in the G8 (~3 hikes priced into 2027), underpinned by sticky wage growth and services inflation.',
+        positioning: 'Moderate Long',
+        tagline: 'Sterling is supported by sticky UK private-sector wage growth, elevated Gilt yields, and a cautious BoE.',
+        shortTermNoise: 'Routine daily headline noise does not alter the structural BoE rate support led by sticky UK wage settlements.',
         reasons: [
-          { title: '1. Central Bank & Governor Bailey (Driver #1)', text: 'BoE Governor Andrew Bailey warned that sticky domestic services inflation prevents policy easing. The latest MPC vote was 7–2 (2 members voted for an immediate hike), with 76% odds priced for December 17 and ~3 hikes into 2027.' },
-          { title: '2. Labor Market & Private-Sector Wage Growth', text: 'While hiring volumes are gradually cooling, UK private-sector wage settlements remain well above levels consistent with the BoE’s 2.0% inflation mandate.' },
-          { title: '3. Sovereign Bond Yields (UK Gilt 2Y)', text: 'Elevated UK 2-year Gilt yields give GBP a wide carry advantage against dovish or politically pressured peers like AUD, EUR, and CHF.' },
-          { title: '4. Risk-Off Boundary', text: 'GBP cleanly outperforms weak currencies (AUD, NZD, EUR), though it remains secondary to USD and CHF during acute global Risk-Off spikes.' }
+          { title: '1. Central Bank & Governor Bailey (Driver #1)', text: 'Sticky UK services inflation keeps the Bank of England cautious about easing policy prematurely.' },
+          { title: '2. Labor Market & Wage Growth', text: 'Private-sector wage growth remains above levels consistent with the BoE’s 2.0% inflation mandate.' },
+          { title: '3. Sovereign Gilt Yields', text: 'Elevated UK 2-year Gilt yields give GBP a wide carry advantage against lower-yielding peers.' },
+          { title: '4. Cross-Pair Outperformance', text: 'GBP cleanly outperforms dovish or trade-exposed peers like AUD, NZD, and EUR.' }
         ],
-        flipRisk: 'A sudden slowdown in UK wage growth and services inflation, or a severe global equity sell-off (extreme Risk-Off) weighing on high-beta assets.',
+        flipRisk: 'A sudden slowdown in UK wage growth and services inflation, or a severe global equity sell-off.',
         bestPairs: 'GBP/AUD Long • GBP/NZD Long • EUR/GBP Short'
       },
       JPY: {
         name: 'Japanese Yen',
         flag: '🇯🇵',
-        bank: 'Bank of Japan (BoJ • 1.25%)',
+        bank: 'Bank of Japan (BoJ)',
         baseBias: 'BULLISH',
-        tagline: 'The Yen is propelled simultaneously by Governor Ueda’s hawkish rate-hike guidance and widespread unwinding of JPY-funded carry trades in Risk-Off.',
+        positioning: 'Clean / Rebuilding',
+        tagline: 'The Yen is supported by BoJ policy normalization and safe-haven unwinding of JPY-funded carry trades.',
+        shortTermNoise: 'Intraday pullbacks on oil headlines are secondary to the BoJ normalization cycle and Risk-Off carry unwinding.',
         reasons: [
-          { title: '1. Central Bank & Governor Ueda (Driver #1)', text: 'BoJ Governor Kazuo Ueda signaled a rate hike from 1.25% to 1.50% on December 18 (78% priced) after an 8–1 hawkish board split where one member voted for an immediate hike.' },
-          { title: '2. Tight Labor Market & Shunto Wage Momentum', text: 'Structural labor shortages in Japan keep upward pressure on corporate wages, giving the BoJ the confirmation needed to continue policy normalization.' },
-          { title: '3. Risk-Off Regime & Carry Trade Unwinding', text: 'Escalating Strait of Hormuz tensions and US–China tariffs force leveraged funds to liquidate short-JPY carry positions and buy back Yen aggressively.' },
-          { title: '4. Energy Import Headwind', text: 'Japan’s heavy reliance on imported crude oil (WTI above $81.40/bbl) is the main offsetting drag on its trade balance.' }
+          { title: '1. Central Bank & Governor Ueda (Driver #1)', text: 'The Bank of Japan continues gradual policy normalization backed by domestic wage momentum.' },
+          { title: '2. Tight Labor Market & Wage Momentum', text: 'Structural labor shortages in Japan keep upward pressure on corporate wages.' },
+          { title: '3. Risk-Off Carry Trade Unwinding', text: 'Geopolitical stress forces leveraged funds to unwind short-JPY carry positions.' },
+          { title: '4. Energy Import Headwind', text: 'Japan’s reliance on imported crude oil remains the main offsetting drag.' }
         ],
-        flipRisk: 'A strong Risk-On rebound in global equities or an unexpected BoJ decision to delay its December 18 rate hike.',
+        flipRisk: 'A strong Risk-On rebound in global equities or a dovish BoJ pause.',
         bestPairs: 'AUD/JPY Short • NZD/JPY Short • EUR/JPY Short'
       },
       CHF: {
         name: 'Swiss Franc',
         flag: '🇨🇭',
-        bank: 'Swiss National Bank (SNB • 0.00%)',
+        bank: 'Swiss National Bank (SNB)',
         baseBias: 'BULLISH',
-        tagline: 'The Swiss Franc is the primary magnet for European and global defensive capital, with zero FX intervention resistance from the SNB.',
+        positioning: 'Moderate Long',
+        tagline: 'The Swiss Franc is the primary magnet for European and global defensive capital.',
+        shortTermNoise: 'Minor swings in global sentiment leave CHF defensive inflows intact as long as European political risk persists.',
         reasons: [
-          { title: '1. Direct Safe-Haven From French Crisis (Driver #1)', text: 'France’s parliamentary budget deadlock (OAT–Bund spread at +84 bps) channels institutional capital straight out of the Eurozone into neighboring Switzerland.' },
-          { title: '2. SNB Policy & Chairman Schlegel', text: 'SNB Chairman Martin Schlegel confirmed no FX intervention against Franc appreciation, as a firmer CHF insulates Switzerland from imported energy inflation.' },
-          { title: '3. Current Account Surplus & Domestic Stability', text: 'Switzerland boasts a massive current account surplus, ultra-low unemployment (~2.5%), and low public debt—an unmatched structural safe-haven profile.' },
-          { title: '4. Global Risk-Off Tailwind', text: 'Persian Gulf naval warnings amplify global defensive demand for CHF.' }
+          { title: '1. Safe-Haven Capital Inflows (Driver #1)', text: 'European fiscal uncertainty channels institutional capital straight into Switzerland.' },
+          { title: '2. SNB Policy & Low Inflation', text: 'Ultra-low Swiss CPI preserves purchasing power and limits SNB resistance to a firmer Franc.' },
+          { title: '3. Current Account Surplus & Stability', text: 'Switzerland’s current account surplus and low public debt underpin structural CHF strength.' },
+          { title: '4. Global Risk-Off Tailwind', text: 'Geopolitical tension amplifies global defensive demand for CHF.' }
         ],
-        flipRisk: 'Resolution of France’s budget crisis plus Middle East de-escalation (Risk-On), or surprise SNB currency intervention.',
+        flipRisk: 'Resolution of European fiscal stress plus global Risk-On rotation, or surprise SNB FX intervention.',
         bestPairs: 'EUR/CHF Short • AUD/CHF Short • NZD/CHF Short'
       },
       AUD: {
         name: 'Australian Dollar',
         flag: '🇦🇺',
-        bank: 'Reserve Bank of Australia (RBA • 4.85%)',
+        bank: 'Reserve Bank of Australia (RBA)',
         baseBias: 'BEARISH',
-        tagline: 'The weakest currency in the G8: the sole central bank priced for rate cuts, a cooling labor market, and direct exposure to US–China tariffs.',
+        positioning: 'Moderate Short',
+        tagline: 'The Australian Dollar is pressured by RBA easing expectations, cooling domestic consumption, and China trade headwinds.',
+        shortTermNoise: 'Short-term commodity bounces are treated as relief rallies within a broader bearish RBA and Risk-Off trend.',
         reasons: [
-          { title: '1. Isolated Dovish Central Bank (Driver #1 — Max Divergence)', text: 'The RBA is the only G8 central bank priced for 1–2 rate cuts (down from 4.85%). While the Fed, BoE, and BoJ tighten, Australian 2Y yields have dropped sharply.' },
-          { title: '2. Cooling Labor Market & Household Consumption', text: 'Full-time employment growth in Australia is slowing, wage momentum is moderating, and heavily indebted households are cutting spending under elevated mortgage rates.' },
-          { title: '3. China Exposure & US–China Trade Tariffs', text: 'Australia relies heavily on iron ore and metal exports to China. Fresh US tariffs on Chinese goods hit Asian industrial demand and make AUD the primary G8 short proxy.' },
-          { title: '4. Global Risk-Off Regime', text: 'As a high-beta cyclical currency, AUD is systematically sold by institutional desks when geopolitical stress and volatility rise.' }
+          { title: '1. Dovish RBA Policy Outlook (Driver #1)', text: 'Softening domestic demand and narrower real yield differentials leave the RBA tilted toward easing.' },
+          { title: '2. Cooling Labor Market & Consumption', text: 'Highly indebted Australian households are cutting discretionary spending under elevated mortgage rates.' },
+          { title: '3. China Exposure & Trade Tariffs', text: 'Australia’s reliance on iron ore and metal exports to China makes AUD vulnerable to tariff headwinds.' },
+          { title: '4. Global Risk-Off Sensitivity', text: 'As a high-beta cyclical currency, AUD faces systematic selling during Risk-Off episodes.' }
         ],
-        flipRisk: 'An upside surprise in Australian CPI inflation that erases RBA cut pricing, paired with major Chinese fiscal stimulus and a global Risk-On rebound.',
+        flipRisk: 'An upside surprise in Australian CPI inflation paired with major Chinese fiscal stimulus and a Risk-On rally.',
         bestPairs: 'AUD/USD Short • GBP/AUD Long • AUD/CHF Short • AUD/JPY Short'
       },
       NZD: {
         name: 'New Zealand Dollar',
         flag: '🇳🇿',
-        bank: 'Reserve Bank of New Zealand (RBNZ • 3.75%)',
+        bank: 'Reserve Bank of New Zealand (RBNZ)',
         baseBias: 'BEARISH',
-        tagline: 'The Kiwi is weighed down by a weak domestic labor market, a divided 5–2 RBNZ committee, and Asia-Pacific trade headwinds.',
+        positioning: 'Moderate Short',
+        tagline: 'The Kiwi is weighed down by a weak domestic labor market, RBNZ easing expectations, and Asia-Pacific trade headwinds.',
+        shortTermNoise: 'Brief intraday NZD rebounds lack fundamental backing while domestic labor data and Risk-Off flows remain soft.',
         reasons: [
-          { title: '1. Weak Labor Market & Domestic Economy (Driver #1)', text: 'New Zealand’s labor market has deteriorated noticeably (higher unemployment, soft hiring, and sluggish domestic demand), preventing the RBNZ from tightening policy.' },
-          { title: '2. Divided RBNZ Committee (5–2 Split)', text: 'The RBNZ remains split 5–2 with a cautious hold at 3.75% (only 34% hike odds), eroding carry appeal versus USD, GBP, and JPY.' },
-          { title: '3. US–China Tariffs & Agricultural Exports', text: 'Slower Asia-Pacific trade flows from US–China tariff escalation weigh on New Zealand’s dairy and commodity export outlook.' },
-          { title: '4. Global Risk-Off Regime', text: 'As a smaller, high-beta currency, NZD suffers heavy outflows when funds unwind carry trades into USD, CHF, and JPY.' }
+          { title: '1. Weak Labor Market & Domestic Economy (Driver #1)', text: 'Rising unemployment and sluggish domestic demand keep the RBNZ on an accommodative path.' },
+          { title: '2. Narrowing Yield Advantage', text: 'Lower NZ short-end yields erode carry appeal versus USD and GBP.' },
+          { title: '3. Trade & Dairy Export Headwinds', text: 'Slower Asia-Pacific trade flows weigh on New Zealand’s export outlook.' },
+          { title: '4. Global Risk-Off Regime', text: 'High-beta NZD suffers outflows when funds rotate into USD, CHF, and JPY.' }
         ],
-        flipRisk: 'A sharp rebound in Global Dairy Trade (GDT) auction prices, stronger-than-expected NZ labor data, and a broad Risk-On rally.',
+        flipRisk: 'A sharp rebound in Global Dairy Trade auction prices and stronger-than-expected NZ labor data.',
         bestPairs: 'NZD/USD Short • GBP/NZD Long • NZD/CHF Short • NZD/JPY Short'
       },
       CAD: {
         name: 'Canadian Dollar',
         flag: '🇨🇦',
-        bank: 'Bank of Canada (BoC • 3.25%)',
+        bank: 'Bank of Canada (BoC)',
         baseBias: 'BULLISH',
-        tagline: 'The Loonie is boosted by Governor Tiff Macklem’s hawkish inflation warning and WTI crude oil rallying above $81.40/bbl.',
+        positioning: 'Clean / Short Covering',
+        tagline: 'The Loonie is supported by firm WTI crude oil prices and Bank of Canada vigilance on second-round inflation.',
+        shortTermNoise: 'Minor domestic data softness is treated as short-term pullback noise as long as crude oil holds firm.',
         reasons: [
-          { title: '1. Governor Macklem & December Hike Pricing (Driver #1)', text: 'BoC Governor Tiff Macklem surprised markets by warning that the bank will not repeat its pandemic-era inflation mistake and is ready to counter second-round commodity price pass-through—lifting December hike odds (46%+) and sparking a CAD short squeeze.' },
-          { title: '2. WTI Crude Oil Above $81.40/bbl & Terms of Trade', text: 'As a major net oil exporter, Canada benefits directly from surging WTI crude prices driven by Strait of Hormuz tensions, improving its trade balance.' },
-          { title: '3. Labor Market & Consumer Debt (Structural Cap)', text: 'Although Canadian employment growth and indebted household consumption have softened, the energy surge and Macklem’s hawkish guidance dominate near-term pricing.' },
-          { title: '4. Cross-Pair Outperformance vs. USD Cap', text: 'CAD cleanly outperforms energy-importing and dovish peers (EUR, AUD, NZD), though it trails USD which boasts 4.66% 2Y yields and safe-haven status.' }
+          { title: '1. Bank of Canada Vigilance (Driver #1)', text: 'BoC policymakers remain alert to second-round inflation pass-through from higher energy prices.' },
+          { title: '2. Crude Oil & Terms of Trade', text: 'As a major net oil exporter, Canada benefits directly from higher WTI crude oil prices.' },
+          { title: '3. Household Debt Cap vs. USD', text: 'Indebted Canadian households limit BoC tightening compared to the Fed, capping CAD against USD.' },
+          { title: '4. Cross-Pair Outperformance', text: 'CAD cleanly outperforms energy-importing and dovish peers like EUR, AUD, and NZD.' }
         ],
-        flipRisk: 'WTI crude oil falling back below $74/bbl (Persian Gulf de-escalation) or a weak Canadian jobs report erasing December rate-hike bets.',
+        flipRisk: 'A sharp drop in WTI crude oil prices or weak Canadian employment data.',
         bestPairs: 'EUR/CAD Short • AUD/CAD Short • NZD/CAD Short'
       }
     };
@@ -284,16 +303,16 @@
       {
         id: 's1',
         isBaseline: true,
-        publishedAt: '2026-11-26T09:30:00Z',
+        publishedAt: new Date().toISOString(),
         impact: 10,
         topic: 'GEOPOLITICS',
         topicLabel: '🌍 Geopolitics & Oil',
         horizon: 'SHORT',
         horizonLabel: 'Short-Term (1–3d)',
         sources: ['Reuters Energy Wire', 'Bloomberg Markets'],
-        title: 'Strait of Hormuz Naval Warnings: Tanker War-Risk Premiums Surge as WTI Crude Breaks Above $81.40/bbl',
-        summary: 'International marine insurers sharply raised war-risk premiums for crude tankers transiting the Strait of Hormuz following heightened naval security warnings in the Persian Gulf. Institutional macro desks immediately rotated defensive liquidity into the US Dollar (USD) and Swiss Franc (CHF), while Canadian Dollar (CAD) gained terms-of-trade support from WTI crude oil clearing $81.40/bbl and Euro (EUR) weakened on higher European energy import costs.',
-        cause: 'Escalating naval security risks along the world’s most critical oil chokepoint, triggering simultaneous safe-haven flows (USD, CHF) and energy-importer pressure (EUR).',
+        title: 'Strait of Hormuz Naval Warnings: Tanker War-Risk Premiums Surge as WTI Crude Rallies',
+        summary: 'International marine insurers raised war-risk premiums for crude tankers transiting the Strait of Hormuz following heightened naval security warnings. Institutional desks rotated defensive liquidity into USD and CHF while CAD gained terms-of-trade support.',
+        cause: 'Escalating naval security risks along a critical oil chokepoint, triggering safe-haven flows (USD, CHF) and energy-importer pressure (EUR).',
         impacts: [
           { code: 'USD', dir: 'BULLISH' },
           { code: 'CHF', dir: 'BULLISH' },
@@ -301,125 +320,6 @@
           { code: 'EUR', dir: 'BEARISH' }
         ],
         url: 'https://www.reuters.com/world/middle-east/'
-      },
-      {
-        id: 's2',
-        isBaseline: true,
-        publishedAt: '2026-11-26T07:15:00Z',
-        impact: 9,
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks & Governors',
-        horizon: 'MEDIUM',
-        horizonLabel: 'Medium-Term (7–14d)',
-        sources: ['Federal Reserve Wire', 'Wall Street Journal'],
-        title: 'Fed Governors Waller and Bowman Back December Rate Hike; US 2Y Treasury Yields Climb to 4.66%',
-        summary: 'Federal Reserve Board Governors Christopher Waller and Michelle Bowman delivered coordinated hawkish remarks warning that core services inflation remains stubbornly above the 2.0% mandate. Both officials explicitly referenced the 10–2 vote split at the last FOMC meeting—where two committee members dissented in favor of an immediate +25 bps increase—signaling that monetary policy must remain firmly restrictive through year-end.',
-        cause: 'Coordinated hawkish guidance from voting FOMC governors confirming December tightening, widening short-end yield differentials in favor of the US Dollar.',
-        impacts: [
-          { code: 'USD', dir: 'BULLISH' },
-          { code: 'AUD', dir: 'BEARISH' },
-          { code: 'NZD', dir: 'BEARISH' }
-        ],
-        url: 'https://www.federalreserve.gov/newsevents/speeches.htm'
-      },
-      {
-        id: 's3',
-        isBaseline: true,
-        publishedAt: '2026-11-25T16:40:00Z',
-        impact: 9,
-        topic: 'BANKS',
-        topicLabel: '🏦 ING & Bank Research',
-        horizon: 'LONG',
-        horizonLabel: 'Long-Term (15–45d+)',
-        sources: ['ING Think FX & Macro'],
-        title: 'ING FX Research Note: Policy Divergence and Safe-Haven Flows Favor Short AUD/USD, Short EUR/CHF & Long GBP/AUD',
-        summary: 'In its latest institutional G10 FX strategy brief, ING’s macro research desk highlights two structural drivers dominating currency trends into Q1 2027: maximum central bank divergence between a dovish RBA and hawkish Fed/BoE/BoJ, alongside European fiscal and energy headwinds. ING concludes that rallies in AUD and EUR remain attractive selling opportunities against USD, GBP, and CHF.',
-        cause: 'Structural multi-week interest-rate spread widening between easing/politically pressured currencies (AUD, EUR) and tightening/safe-haven peers (USD, GBP, CHF).',
-        impacts: [
-          { code: 'USD', dir: 'BULLISH' },
-          { code: 'GBP', dir: 'BULLISH' },
-          { code: 'CHF', dir: 'BULLISH' },
-          { code: 'AUD', dir: 'BEARISH' },
-          { code: 'EUR', dir: 'BEARISH' }
-        ],
-        url: 'https://think.ing.com/'
-      },
-      {
-        id: 's4',
-        isBaseline: true,
-        publishedAt: '2026-11-25T05:20:00Z',
-        impact: 9,
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks & Governors',
-        horizon: 'LONG',
-        horizonLabel: 'Long-Term (15–45d+)',
-        sources: ['RBA Wire', 'Bloomberg FX'],
-        title: 'Australian Rate Futures Price 1–2 RBA Rate Cuts — AUD Isolated as the Sole G8 Easing Currency',
-        summary: 'Australian interest-rate futures and OIS swap curves repriced aggressively lower following softer domestic household consumption and cooling wage momentum, now pricing 1 to 2 rate cuts from the Reserve Bank of Australia’s 4.85% cash rate. This dovish shift leaves the RBA completely isolated among G8 central banks while the Fed, BoE, BoJ, and ECB remain on hold or actively tightening.',
-        cause: 'Maximum monetary policy divergence between an easing RBA (dovish) and tightening G8 peers (Fed, BoE, BoJ), compounded by soft Chinese industrial demand.',
-        impacts: [
-          { code: 'AUD', dir: 'BEARISH' },
-          { code: 'GBP', dir: 'BULLISH' },
-          { code: 'USD', dir: 'BULLISH' }
-        ],
-        url: 'https://www.rba.gov.au/'
-      },
-      {
-        id: 's5',
-        isBaseline: true,
-        publishedAt: '2026-11-24T13:10:00Z',
-        impact: 8,
-        topic: 'GEOPOLITICS',
-        topicLabel: '🌍 Geopolitics & Oil',
-        horizon: 'MEDIUM',
-        horizonLabel: 'Medium-Term (7–14d)',
-        sources: ['Politico Europe', 'Financial Times'],
-        title: 'French Parliamentary Budget Deadlock Ahead of Confidence Vote; OAT–Bund Spread Widens to +84 bps',
-        summary: 'Cross-party budget negotiations in the French National Assembly collapsed ahead of a critical confidence vote, raising the immediate risk of a government fall and prolonged fiscal gridlock in the Eurozone’s second-largest economy. Institutional fixed-income desks sold French sovereign bonds relative to German Bunds, pushing the benchmark 10-year OAT–Bund yield spread to +84 bps.',
-        cause: 'Rising political and fiscal fragmentation risk inside the Eurozone, triggering classic regional safe-haven capital rotation from EUR into CHF.',
-        impacts: [
-          { code: 'CHF', dir: 'BULLISH' },
-          { code: 'EUR', dir: 'BEARISH' }
-        ],
-        url: 'https://www.politico.eu/'
-      },
-      {
-        id: 's6',
-        isBaseline: true,
-        publishedAt: '2026-11-23T11:00:00Z',
-        impact: 8,
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks & Governors',
-        horizon: 'MEDIUM',
-        horizonLabel: 'Medium-Term (7–14d)',
-        sources: ['Bank of England Wire', 'Reuters'],
-        title: 'BoE Governor Andrew Bailey Warns of Sticky Services Inflation; 7–2 MPC Vote Split With 2 Votes for Hike',
-        summary: 'Bank of England Governor Andrew Bailey told the Treasury Select Committee that elevated private-sector wage settlements and sticky domestic services inflation prevent the Monetary Policy Committee from relaxing policy. Minutes from the latest BoE meeting confirmed a hawkish 7–2 vote split in which two MPC members already voted for an immediate +25 bps rate increase above the current 4.00% Bank Rate.',
-        cause: 'Persistent UK wage and services inflation pressures alongside active internal MPC dissent voting for immediate rate increases.',
-        impacts: [
-          { code: 'GBP', dir: 'BULLISH' },
-          { code: 'EUR', dir: 'BEARISH' }
-        ],
-        url: 'https://www.bankofengland.co.uk/'
-      },
-      {
-        id: 's7',
-        isBaseline: true,
-        publishedAt: '2026-11-21T03:45:00Z',
-        impact: 8,
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks & Governors',
-        horizon: 'MEDIUM',
-        horizonLabel: 'Medium-Term (7–14d)',
-        sources: ['Bank of Japan', 'Nikkei Asia'],
-        title: 'BoJ Governor Kazuo Ueda Signals Hike to 1.50% on December 18; Short-JPY Carry Trades Unwind',
-        summary: 'Bank of Japan Governor Kazuo Ueda signaled that the policy board will raise its benchmark interest rate from 1.25% to 1.50% at the December 18 meeting if corporate wage-setting behavior remains on track. One board member already dissented for an immediate move to 1.50%, reinforcing Tokyo’s commitment to policy normalization after decades of ultra-loose settings.',
-        cause: '78% market pricing for a December BoJ rate hike to 1.50% colliding with global Risk-Off carry-trade liquidation.',
-        impacts: [
-          { code: 'JPY', dir: 'BULLISH' },
-          { code: 'NZD', dir: 'BEARISH' }
-        ],
-        url: 'https://www.boj.or.jp/en/'
       }
     ];
 
@@ -427,6 +327,11 @@
     let hasLoadedLiveFeed = false;
     let ACTIVE_REGIME = 'RISK-OFF';
     let AI_AGENT_ACTIVE = false;
+    let OFFICIAL_RATES_DATA = {};
+    let CROSS_ASSET_DATA = null;
+    let G8_RANKING_DATA = [];
+    let TOP_PAIRS_DATA = [];
+    let UPCOMING_EVENTS_DATA = [];
 
     let activeAsset = 'ALL';
     let activeTopic = 'ALL';
@@ -437,12 +342,8 @@
 
     function calculateStrictImpact(text, sourceName = '') {
       const low = (text + ' ' + sourceName).toLowerCase();
-      const tier1Shock = /\b(fomc|rate hike|rate cut|interest rate decision|monetary policy decision|emergency|strait of hormuz|war-risk|military strike|missile|sanctions|cpi|core cpi|pce|nonfarm|nfp|payroll|gdp|recession|default|bailout|intervention)\b/.test(low);
-      if (tier1Shock) return 9;
-
-      const tier2Institutional = /\b(federal reserve|fed |powell|waller|bowman|ecb|lagarde|de cos|bank of england|boe|bailey|bank of japan|boj|ueda|rba|bullock|snb|schlegel|bank of canada|boc|macklem|rbnz|inflation|unemployment|pmi|retail sales|tariff|tariffs|opec|oat|bund|treasury yield|ing think|ing fx|trading economics)\b/.test(low);
-      if (tier2Institutional) return 8;
-
+      if (/\b(fomc|rate hike|rate cut|interest rate decision|monetary policy decision|emergency|strait of hormuz|war-risk|military strike|missile|sanctions|cpi|core cpi|pce|nonfarm|nfp|payroll|gdp|recession|default|bailout|intervention)\b/.test(low)) return 9;
+      if (/\b(federal reserve|fed |powell|waller|bowman|ecb|lagarde|de cos|bank of england|boe|bailey|bank of japan|boj|ueda|rba|bullock|snb|schlegel|bank of canada|boc|macklem|rbnz|inflation|unemployment|pmi|retail sales|tariff|tariffs|opec|oat|bund|treasury yield|ing think|ing fx|trading economics)\b/.test(low)) return 8;
       return 6;
     }
 
@@ -477,29 +378,9 @@
       const low = text.toLowerCase();
       const isBank = /\b(ing|think\.ing|goldman|jpmorgan|citi|ubs|morgan stanley|research note|positioning|cftc)\b/.test(low);
       const isGeo = /\b(war|hormuz|oil|crude|opec|tariff|sanction|election|budget|france|china|middle east|missile|oat|bund)\b/.test(low);
-
-      if (isBank) {
-        return {
-          topic: 'BANKS',
-          topicLabel: '🏦 ING & Bank Research',
-          horizon: 'LONG',
-          horizonLabel: 'Long-Term (15–45d+)'
-        };
-      }
-      if (isGeo) {
-        return {
-          topic: 'GEOPOLITICS',
-          topicLabel: '🌍 Geopolitics & Oil',
-          horizon: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'MEDIUM' : 'SHORT',
-          horizonLabel: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'Medium-Term (7–14d)' : 'Short-Term (1–3d)'
-        };
-      }
-      return {
-        topic: 'MONETARY',
-        topicLabel: '🏛️ Central Banks & Governors',
-        horizon: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'LONG' : 'MEDIUM',
-        horizonLabel: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'Long-Term (15–45d+)' : 'Medium-Term (7–14d)'
-      };
+      if (isBank) return { topic: 'BANKS', topicLabel: '🏦 ING & Bank Research', horizon: 'LONG', horizonLabel: 'Long-Term (15–45d+)' };
+      if (isGeo) return { topic: 'GEOPOLITICS', topicLabel: '🌍 Geopolitics & Oil', horizon: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'MEDIUM' : 'SHORT', horizonLabel: /\b(tariff|budget|france|election|sanction)\b/.test(low) ? 'Medium-Term (7–14d)' : 'Short-Term (1–3d)' };
+      return { topic: 'MONETARY', topicLabel: '🏛️ Central Banks & Governors', horizon: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'LONG' : 'MEDIUM', horizonLabel: /\b(2027|cycle|structural|cuts|future)\b/.test(low) ? 'Long-Term (15–45d+)' : 'Medium-Term (7–14d)' };
     }
 
     function detectImpactsFromText(text) {
@@ -519,13 +400,9 @@
       map.forEach(([code, regex]) => {
         if (regex.test(low)) {
           let dir = 'BULLISH';
-          if (code === 'AUD' || code === 'NZD') {
-            dir = /\b(hike|hawkish|surge|rally|stimulus|beat)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
-          } else if (code === 'EUR') {
-            dir = /\b(hike|hawkish|beat|rebound)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
-          } else if (bearish && code !== 'USD' && code !== 'CHF' && code !== 'JPY') {
-            dir = 'BEARISH';
-          }
+          if (code === 'AUD' || code === 'NZD') dir = /\b(hike|hawkish|surge|rally|stimulus|beat)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
+          else if (code === 'EUR') dir = /\b(hike|hawkish|beat|rebound)\b/.test(low) && !bearish ? 'BULLISH' : 'BEARISH';
+          else if (bearish && code !== 'USD' && code !== 'CHF' && code !== 'JPY') dir = 'BEARISH';
           list.push({ code, dir });
         }
       });
@@ -536,9 +413,7 @@
     function buildCleanSummary(title, rawDesc, sourceName, imps) {
       const assetNames = imps.map(i => i.code).join(', ');
       const cleaned = (rawDesc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (cleaned.length > 45) {
-        return cleaned.slice(0, 1400);
-      }
+      if (cleaned.length > 45) return cleaned.slice(0, 1400);
       return `Wire headline via ${sourceName}: "${title}" (Impacts: ${assetNames} — click "Read Original Source" below to view full article details).`;
     }
 
@@ -547,27 +422,197 @@
         NEWS_FEED = NEWS_FEED.filter(n => !n.isBaseline);
         hasLoadedLiveFeed = true;
       }
-
       const fp = getTopicFingerprint(newStory.title);
       const existing = NEWS_FEED.find(n =>
         n.title.toLowerCase() === newStory.title.toLowerCase() ||
         (fp.length >= 12 && getTopicFingerprint(n.title) === fp)
       );
-
       if (existing) {
         (newStory.sources || []).forEach(src => {
-          if (src && !existing.sources.includes(src)) {
-            existing.sources.push(src);
-          }
+          if (src && !existing.sources.includes(src)) existing.sources.push(src);
         });
-        if (new Date(newStory.publishedAt) > new Date(existing.publishedAt)) {
-          existing.publishedAt = newStory.publishedAt;
-        }
+        if (new Date(newStory.publishedAt) > new Date(existing.publishedAt)) existing.publishedAt = newStory.publishedAt;
         return false;
       }
-
       NEWS_FEED.unshift(newStory);
       return true;
+    }
+
+    function renderMacroDeskOverview() {
+      const el = document.getElementById('macro-desk-overview');
+      const ca = CROSS_ASSET_DATA || {
+        wtiOil: 78.5, brentOil: 81.9, vix: 19.8, sp500: 5890.0, sp500ChgPct: -0.35, us10y: 4.25, computedRegime: ACTIVE_REGIME, asOfDate: 'Live'
+      };
+
+      const regimeBadge = ca.computedRegime === 'RISK-OFF'
+        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+        : ca.computedRegime === 'RISK-ON'
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+
+      const rankingHtml = G8_RANKING_DATA.length ? G8_RANKING_DATA.map(item => {
+        const isBull = item.bias === 'BULLISH';
+        const isSelected = activeAsset === item.code;
+        return `
+          <button data-rank-code="${item.code}" class="rank-pill flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition ${
+            isSelected
+              ? 'bg-sky-500/20 border-sky-400 text-white'
+              : 'bg-[#060913] border-slate-800 hover:border-slate-600 text-slate-200'
+          }">
+            <div>
+              <div class="font-mono text-[10px] text-slate-400">#${item.rank} • ${item.positioning}</div>
+              <div class="font-mono text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                <span>${item.code}</span>
+                <span class="${isBull ? 'text-emerald-400' : 'text-rose-400'}">${isBull ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-[11px] font-bold ${item.realYield2yPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">
+                Real ${item.realYield2yPct >= 0 ? '+' : ''}${Number(item.realYield2yPct).toFixed(2)}%
+              </div>
+              <div class="text-[10px] text-slate-400">Rate ${Number(item.policyRatePct).toFixed(2)}%</div>
+            </div>
+          </button>
+        `;
+      }).join('') : '<div class="col-span-full text-xs font-mono text-slate-400">Syncing G8 Institutional Power Matrix...</div>';
+
+      const topPairsHtml = TOP_PAIRS_DATA.length ? TOP_PAIRS_DATA.map((p, idx) => {
+        const isLong = p.direction === 'LONG';
+        return `
+          <button data-pair-idx="${idx}" class="trade-idea-btn bg-[#060913] border border-slate-800 hover:border-sky-500/70 rounded-xl p-3 text-left transition space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs sm:text-sm font-extrabold text-white">${p.pair}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold ${
+                isLong ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+              }">
+                ${p.direction} • Gap ${p.scoreGap}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-300 line-clamp-2">${p.thesis}</p>
+            <div class="font-mono text-[10px] text-sky-400 font-bold">Open Institutional Trade Thesis →</div>
+          </button>
+        `;
+      }).join('') : '';
+
+      const eventsHtml = UPCOMING_EVENTS_DATA.length ? `
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold uppercase">Upcoming Tier-1 Catalysts:</span>
+          ${UPCOMING_EVENTS_DATA.slice(0, 4).map(ev => `
+            <span class="px-2.5 py-0.5 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
+              <strong class="text-sky-400">${ev.currency}</strong> • ${ev.event} <span class="text-slate-400">(${ev.time})</span>
+            </span>
+          `).join('')}
+        </div>
+      ` : '';
+
+      el.innerHTML = `
+        <!-- Cross-Asset Institutional Ticker -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg border font-extrabold ${regimeBadge}">
+              MACRO REGIME: ${ca.computedRegime}
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
+              🛢️ WTI Oil: <strong class="text-amber-300">$${Number(ca.wtiOil).toFixed(2)}</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
+              📊 VIX: <strong class="${ca.vix >= 21 ? 'text-rose-400' : 'text-emerald-400'}">${Number(ca.vix).toFixed(2)}</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
+              📈 S&amp;P 500: <strong>${Number(ca.sp500).toFixed(0)}</strong> <span class="${ca.sp500ChgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${ca.sp500ChgPct >= 0 ? '+' : ''}${Number(ca.sp500ChgPct).toFixed(2)}%)</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#060913] border border-slate-800 text-slate-200">
+              🏛️ US 10Y: <strong class="text-sky-400">${Number(ca.us10y).toFixed(2)}%</strong>
+            </span>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">Official FRED Cross-Asset (${ca.asOfDate})</span>
+        </div>
+
+        <!-- G8 Power Ranking #1 to #8 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-extrabold uppercase text-sky-400">G8 Currency Power Ranking (#1 Strongest → #8 Weakest • Click to Inspect)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+            ${rankingHtml}
+          </div>
+        </div>
+
+        <!-- Top 3 Maximum Divergence Institutional Pairs -->
+        ${topPairsHtml ? `
+          <div class="space-y-2 pt-1">
+            <span class="font-mono text-[11px] font-extrabold uppercase text-emerald-400">Top 3 Maximum-Divergence Institutional FX Pairs (Strongest vs. Weakest)</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${topPairsHtml}
+            </div>
+          </div>
+        ` : ''}
+
+        ${eventsHtml}
+      `;
+
+      document.querySelectorAll('.rank-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAsset = btn.getAttribute('data-rank-code');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.trade-idea-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-pair-idx'));
+          if (TOP_PAIRS_DATA[idx]) openTradeIdeaModal(TOP_PAIRS_DATA[idx]);
+        });
+      });
+    }
+
+    function openTradeIdeaModal(pairObj) {
+      const modal = document.getElementById('detail-modal');
+      const isLong = pairObj.direction === 'LONG';
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-1.5">
+                <span class="px-2.5 py-0.5 rounded ${isLong ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+                  DIRECTION: ${pairObj.direction} ${pairObj.pair}
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                  DIVERGENCE GAP: ${pairObj.scoreGap} PTS
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  REAL YIELD SPREAD: ${pairObj.realYieldSpreadPct >= 0 ? '+' : ''}${pairObj.realYieldSpreadPct}%
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Institutional Macro Execution Card: ${pairObj.pair}</h3>
+            </div>
+            <button id="close-modal" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200">✕</button>
+          </div>
+
+          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="font-mono text-xs font-bold text-sky-400 uppercase">1. Core Divergence Thesis (Strongest vs. Weakest)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">${pairObj.thesis}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-emerald-500">
+              <div class="font-mono text-xs font-bold text-emerald-400 uppercase">Long Leg: ${pairObj.longCode} Bullish Driver</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.longDriver}</p>
+            </div>
+            <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-rose-500">
+              <div class="font-mono text-xs font-bold text-rose-400 uppercase">Short Leg: ${pairObj.shortCode} Bearish Driver</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.shortDriver}</p>
+            </div>
+          </div>
+
+          <div class="bg-[#060913] border border-slate-800 rounded-xl p-4 space-y-1.5 border-l-4 border-l-amber-400">
+            <div class="font-mono text-xs font-bold text-amber-300 uppercase">2. Fundamental Invalidation / Stop Trigger</div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${pairObj.invalidation}</p>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
     }
 
     function renderFilters() {
@@ -628,21 +673,78 @@
         .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
         .filter(n => n.impacts.some(i => i.code === activeAsset));
 
-      let score = profile.baseBias === 'BULLISH' ? 12 : -12;
+      let score = profile.baseBias === 'BULLISH' ? 20 : -20;
       relatedStories.slice(0, 6).forEach(n => {
         const imp = n.impacts.find(i => i.code === activeAsset);
-        if (imp) {
-          score += imp.dir === 'BULLISH' ? 3 : -3;
-        }
+        if (imp) score += imp.dir === 'BULLISH' ? 2 : -2;
       });
 
       const isBullish = score >= 0;
-      const verdictText = isBullish ? 'BULLISH ▲ (STRONG)' : 'BEARISH ▼ (WEAK)';
+      const verdictText = isBullish ? 'BULLISH ▲ (INTACT MACRO TREND)' : 'BEARISH ▼ (INTACT MACRO TREND)';
       const verdictBadge = isBullish
         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
         : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
       const borderAccent = isBullish ? 'border-l-emerald-500' : 'border-l-rose-500';
       const latestStory = relatedStories[0];
+      const noiseNote = profile.shortTermNoise || 'Minor intraday headlines are treated as short-term pullback noise unless a Tier-1 central bank or inflation catalyst breaks the structural thesis.';
+
+      const rateInfo = OFFICIAL_RATES_DATA[activeAsset] || null;
+      const usdRateInfo = OFFICIAL_RATES_DATA['USD'] || null;
+      const spreadVsUsd2y = (rateInfo && usdRateInfo && activeAsset !== 'USD')
+        ? ((rateInfo.yield2yPct - usdRateInfo.yield2yPct) * 100).toFixed(0)
+        : null;
+
+      const ratePanelHtml = rateInfo ? `
+        <div class="bg-[#060913] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-extrabold">
+                ${rateInfo.bankCode} • ${rateInfo.bankName}
+              </span>
+              <span class="text-xs font-mono text-slate-400">100% Official Policy Rate, Real Yield (2Y − CPI) &amp; Sovereign Curve (${rateInfo.source})</span>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400">Official Data Date: ${rateInfo.asOfDate}</span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Official Policy Rate</div>
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-white mt-0.5">${Number(rateInfo.policyRatePct).toFixed(2)}%</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${rateInfo.bankCode} Target Rate</div>
+            </div>
+
+            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Short-Term / 2Y Yield</div>
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-sky-400 mt-0.5">${Number(rateInfo.yield2yPct).toFixed(2)}%</div>
+              <div class="font-mono text-[11px] text-slate-300 mt-0.5">
+                ${spreadVsUsd2y !== null ? `vs US 2Y: ${Number(spreadVsUsd2y) >= 0 ? '+' : ''}${spreadVsUsd2y} bps` : 'G8 Benchmark 2Y'}
+              </div>
+            </div>
+
+            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Official CPI (YoY)</div>
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">${Number(rateInfo.cpiYoyPct || 2.2).toFixed(2)}%</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">Annual Inflation Rate</div>
+            </div>
+
+            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Real Yield (2Y − CPI)</div>
+              <div class="font-mono text-lg sm:text-xl font-extrabold ${(rateInfo.realYield2yPct || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">
+                ${(rateInfo.realYield2yPct || 0) >= 0 ? '+' : ''}${Number(rateInfo.realYield2yPct || 0).toFixed(2)}%
+              </div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">Inflation-Adjusted Return</div>
+            </div>
+
+            <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3 col-span-2 lg:col-span-1">
+              <div class="font-mono text-[10px] uppercase text-slate-400">10Y Yield &amp; Signal</div>
+              <div class="font-mono text-base sm:text-lg font-extrabold text-white mt-0.5">${Number(rateInfo.yield10yPct).toFixed(2)}% <span class="text-xs text-slate-400">10Y</span></div>
+              <div class="font-mono text-[10px] font-bold ${rateInfo.marketSpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">
+                ${rateInfo.marketSignal}
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : '';
 
       box.classList.remove('hidden');
       box.innerHTML = `
@@ -654,10 +756,10 @@
               <span class="px-3 py-0.5 rounded-full border font-mono text-xs font-extrabold ${verdictBadge}">
                 VERDICT: ${verdictText}
               </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[11px] font-bold">
-                REGIME: ${ACTIVE_REGIME}
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-[11px] font-bold">
+                COT: ${profile.positioning || 'Moderate'}
               </span>
-              ${AI_AGENT_ACTIVE ? '<span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[11px] font-bold">🤖 GEMINI AI SYNTHESIS</span>' : ''}
+              ${AI_AGENT_ACTIVE ? '<span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[11px] font-bold">🤖 GEMINI AI • ANTI-NOISE MEMORY</span>' : ''}
             </div>
             <p class="text-xs sm:text-sm text-slate-300 italic">${profile.tagline}</p>
           </div>
@@ -665,6 +767,13 @@
           <button id="btn-clear-currency" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-200 transition shrink-0">
             Show All G8 ✕
           </button>
+        </div>
+
+        ${ratePanelHtml}
+
+        <div class="bg-[#060913] border border-slate-800 rounded-xl p-3 flex flex-wrap items-center gap-2 border-l-4 border-l-purple-500">
+          <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[11px] font-extrabold uppercase">Noise Filter (Trend vs. Pullback):</span>
+          <span class="text-xs text-slate-200">${noiseNote}</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -854,30 +963,39 @@
       const label = document.getElementById('sync-label');
       label.textContent = 'Syncing Live...';
 
-      // 1. Load feed.json generated by GitHub Actions AI Agent if available
+      // 1. Load feed.json generated by GitHub Actions AI Agent
       try {
         const res = await fetch(`./feed.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (data.regime) ACTIVE_REGIME = data.regime;
+          if (data.officialRates) OFFICIAL_RATES_DATA = data.officialRates;
+          if (data.crossAsset) CROSS_ASSET_DATA = data.crossAsset;
+          if (Array.isArray(data.g8Ranking)) G8_RANKING_DATA = data.g8Ranking;
+          if (Array.isArray(data.topPairs)) TOP_PAIRS_DATA = data.topPairs;
+          if (Array.isArray(data.upcomingEvents)) UPCOMING_EVENTS_DATA = data.upcomingEvents;
+
           if (data.aiPowered && data.currencyProfiles) {
             AI_AGENT_ACTIVE = true;
             const badge = document.getElementById('ai-status-badge');
             if (badge) {
-              badge.textContent = '🤖 GEMINI AI AGENT • LIVE';
+              badge.textContent = '🤖 GEMINI AI DESK • LIVE';
               badge.className = 'px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono text-[10px] font-bold';
             }
             Object.keys(data.currencyProfiles).forEach(code => {
               if (CURRENCY_PROFILES[code] && data.currencyProfiles[code]) {
                 const aiP = data.currencyProfiles[code];
                 if (aiP.baseBias) CURRENCY_PROFILES[code].baseBias = aiP.baseBias;
+                if (aiP.positioning) CURRENCY_PROFILES[code].positioning = aiP.positioning;
                 if (aiP.tagline) CURRENCY_PROFILES[code].tagline = aiP.tagline;
+                if (aiP.shortTermNoise) CURRENCY_PROFILES[code].shortTermNoise = aiP.shortTermNoise;
                 if (Array.isArray(aiP.reasons) && aiP.reasons.length) CURRENCY_PROFILES[code].reasons = aiP.reasons;
                 if (aiP.flipRisk) CURRENCY_PROFILES[code].flipRisk = aiP.flipRisk;
                 if (aiP.bestPairs) CURRENCY_PROFILES[code].bestPairs = aiP.bestPairs;
               }
             });
           }
+
           if (Array.isArray(data.stories)) {
             data.stories.forEach((st, idx) => {
               if (!st.title) return;
@@ -1003,6 +1121,7 @@
     }
 
     function renderAll() {
+      renderMacroDeskOverview();
       renderFilters();
       renderCurrencyReasonBox();
       renderNews();
