@@ -1636,7 +1636,9 @@
       `;
 
       document.querySelectorAll('.open-pair-case-btn').forEach(btn => {
-        btn.addEventListener('click', () => openPairCaseModal(btn.dataset.caseB, btn.dataset.caseQ));
+        btn.addEventListener('click', () => {
+          openPairCaseModal(btn.dataset.caseB, btn.dataset.caseQ);
+        });
       });
     }
 
@@ -1648,49 +1650,111 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & REACTION FUNCTION</div>
-              <h2 class="text-lg font-bold text-white mono">${p.bank} (${code}) — OFFICIAL STATEMENT ANALYSIS</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK POLICY STATEMENT & MONETARY POLICY REPORT</div>
+              <h2 class="text-lg font-bold text-white mono">${p.bank} (${code}) • ${p.stance.toUpperCase()}</h2>
             </div>
             <div class="flex items-center gap-2 text-xs mono">
-              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-white font-bold">Rate: ${p.policy.toFixed(2)}%</span>
-              <span class="px-2.5 py-1 rounded border font-bold ${biasBadge(p.bias)}">${p.stance} • Vote ${p.voteSplit}</span>
+              <span class="px-2.5 py-1 rounded border ${biasBadge(p.bias)} font-bold">${p.bias}</span>
+              <span class="px-2.5 py-1 rounded bg-blue-500/15 border border-blue-500/40 text-blue-300 font-bold">${p.conviction}</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
-              <div class="text-xs font-bold text-blue-400 mono">THE READ — LATEST POLICY STATEMENT</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.theRead}</p>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
-              <div class="text-xs font-bold text-amber-400 mono">WHAT CHANGED SINCE LAST MEETING</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.whatChanged}</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${[
-              { key: 'inflation', title: 'INFLATION OUTLOOK', color: 'text-rose-400' },
-              { key: 'growth', title: 'GROWTH & DEMAND', color: 'text-emerald-400' },
-              { key: 'labour', title: 'LABOUR MARKET', color: 'text-blue-400' },
-              { key: 'risk', title: 'BALANCE OF RISKS', color: 'text-amber-400' }
-            ].map(sec => `
-              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
-                <div class="text-[11px] font-bold ${sec.color} mono">${sec.title}</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${p.views?.[sec.key] || ''}</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-4 space-y-3">
+              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2 text-xs mono">
+                <div class="flex justify-between"><span class="text-slate-400">Official Policy Rate</span><span class="text-white font-bold">${p.policy.toFixed(2)}%</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Policy Stance</span><span class="text-blue-300 font-bold">${p.stance}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Vote Split</span><span class="text-slate-200">${p.voteSplit}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Next Decision</span><span class="text-emerald-400">${p.nextMeeting}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">2Y Real Yield</span><span class="${(p.y2 - p.cpi) >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">${(p.y2 - p.cpi) >= 0 ? '+' : ''}${(p.y2 - p.cpi).toFixed(2)}%</span></div>
               </div>
-            `).join('')}
+
+              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+                <div class="text-[10px] font-bold text-emerald-400 mono">EXECUTIVE DESK SUMMARY</div>
+                <p class="text-xs text-slate-300 leading-relaxed">${p.thesisHeadline}</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-3">
+              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+                <div class="text-[11px] font-bold text-blue-400 mono">THE READ • LATEST STATEMENT INTERPRETATION</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.theRead}</p>
+              </div>
+
+              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-400 mono">WHAT CHANGED SINCE LAST MEETING</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.whatChanged}</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${['inflation', 'growth', 'labour', 'risk'].map(pillar => `
+                  <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1">
+                    <div class="text-[10px] font-bold uppercase text-blue-400 mono">${pillar} OUTLOOK</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${p.views?.[pillar] || ''}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
       `;
+    }
+
+    function buildDynamicFutureMeetings(code, p) {
+      const schedules = {
+        USD: ['FOMC', [[2026,12,16],[2027,1,27],[2027,3,17],[2027,4,28],[2027,6,9],[2027,7,28],[2027,9,22],[2027,11,3],[2027,12,15]]],
+        EUR: ['ECB', [[2026,12,17],[2027,2,4],[2027,3,18],[2027,4,29],[2027,6,10],[2027,7,22],[2027,9,9],[2027,10,28],[2027,12,16]]],
+        GBP: ['BOE', [[2026,12,17],[2027,2,4],[2027,3,18],[2027,5,6],[2027,6,17],[2027,8,5],[2027,9,16],[2027,11,4],[2027,12,16]]],
+        JPY: ['BOJ', [[2026,12,18],[2027,1,22],[2027,3,19],[2027,4,30],[2027,6,18],[2027,7,30],[2027,9,17],[2027,10,29],[2027,12,17]]],
+        CHF: ['SNB', [[2026,12,10],[2027,3,25],[2027,6,17],[2027,9,23],[2027,12,16]]],
+        AUD: ['RBA', [[2027,2,16],[2027,4,6],[2027,5,18],[2027,7,6],[2027,8,17],[2027,9,28],[2027,11,2],[2027,12,7]]],
+        NZD: ['RBNZ', [[2027,2,24],[2027,4,14],[2027,5,26],[2027,7,14],[2027,8,25],[2027,10,6],[2027,11,24]]],
+        CAD: ['BOC', [[2026,12,9],[2027,1,27],[2027,3,10],[2027,4,21],[2027,6,2],[2027,7,21],[2027,9,8],[2027,10,27],[2027,12,8]]]
+      };
+      const [bankTag, list] = schedules[code] || schedules.USD;
+      const now = new Date();
+      const future = list
+        .map(([y, m, d]) => new Date(y, m - 1, d, 23, 59))
+        .filter(dt => dt >= now)
+        .slice(0, 8);
+
+      const spread1yBps = Math.max(-125, Math.min(100, Math.round((p.y2 - p.policy) * 145)));
+      return future.map((dt, idx) => {
+        const ratio = (idx + 1) / Math.max(1, future.length);
+        const cumBps = Math.round(spread1yBps * ratio);
+        const implied = +(p.policy + cumBps / 100).toFixed(2);
+        const fmtMove = (b) => {
+          if (Math.abs(b) <= 6) return `${Math.max(58, 86 - Math.abs(b) * 3)}% Hold (0 bps)`;
+          const step = b < 0 ? -25 : 25;
+          const mult = Math.max(1, Math.round(Math.abs(b) / 25));
+          const pct = Math.min(94, Math.max(52, Math.round(((Math.abs(b) % 25 || 22) / 25) * 100)));
+          return `${pct}% ${b < 0 ? 'Cut' : 'Hike'} (${mult * step > 0 ? '+' : ''}${mult * step} bps)`;
+        };
+        const dLabel = dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const sLabel = dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+        return {
+          label: `${dLabel} • ${bankTag}`,
+          short: sLabel,
+          implied,
+          now: fmtMove(cumBps),
+          yest: fmtMove(Math.round(cumBps * 0.94)),
+          w1: fmtMove(Math.round(cumBps * 0.85)),
+          w3: fmtMove(Math.round(cumBps * 0.72) - (code === 'USD' ? 12 : 0))
+        };
+      });
     }
 
     function render1YRatePricingView() {
       const code = state.rates1yCcy || state.selected[0] || 'USD';
       const p = getProfile(code);
       const live1y = state.liveData?.officialRates?.[code]?.ratePricing1Y;
-      const meetings = (live1y?.meetings && live1y.meetings.length)
-        ? live1y.meetings.map(m => ({
+      const nowTs = Date.now();
+      const validLiveMeetings = (live1y?.meetings || []).filter(m => {
+        const parsed = Date.parse(m.meetingLabel?.split('•')[0]?.trim() || '');
+        return !Number.isNaN(parsed) && parsed >= nowTs - 86400000;
+      });
+      const meetings = validLiveMeetings.length
+        ? validLiveMeetings.map(m => ({
             label: m.meetingLabel,
             short: m.shortDate,
             implied: m.impliedRate,
@@ -1699,7 +1763,7 @@
             w1: m.week1?.label || 'Hold',
             w3: m.week3?.label || 'Hold'
           }))
-        : p.meetings;
+        : buildDynamicFutureMeetings(code, p);
 
       const selIdx = Math.min(state.selectedMeetingIdx || 0, Math.max(0, meetings.length - 1));
       const activeM = meetings[selIdx] || meetings[0];
