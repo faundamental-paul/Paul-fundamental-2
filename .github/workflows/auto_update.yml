@@ -1,40 +1,39 @@
 name: Auto-Update G8 AI Agent Wire
 
 on:
-schedule:
-- cron: '*/30 * * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-update-feed:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-  - name: Run autonomous macro & AI engine
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-    run: python updater.py
+      - name: Run autonomous macro & AI engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python updater.py
 
-  - name: Commit and push updated feed.json
-    run: |
-      git config user.name "AetherG8-Bot"
-      git config user.email "github-actions[bot]@users.noreply.github.com"
-      git add feed.json
-      if ! git diff --staged --quiet; then
-        git commit -m "AI Desk: update live G8 macro data, scores, theses & calendar"
-        git fetch origin main
-        git rebase -X ours origin/main || true
-        git push origin main
-      fi
+      - name: Commit and push updated feed.json
+        run: |
+          git config user.name "AetherG8-Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          if ! git diff --staged --quiet; then
+            git commit -m "AI Desk: update live G8 macro data, scores, theses & calendar"
+            git pull --rebase --autostash origin main || true
+            git push origin main
+          fi
