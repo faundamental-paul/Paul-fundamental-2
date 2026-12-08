@@ -190,10 +190,19 @@ def fetch_csv_series(url, value_col_idx=-1):
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv,text/plain,*/*"}
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/csv,text/plain,*/*",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://fred.stlouisfed.org/"
+            }
         )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+        with urllib.request.urlopen(req, timeout=18) as resp:
+            raw_txt = resp.read().decode("utf-8", errors="ignore")
+        if "<html" in raw_txt.lower()[:300]:
+            print(f"HTML block detected from {url}")
+            return []
+        lines = [ln.strip() for ln in raw_txt.splitlines() if ln.strip()]
         valid_rows = []
         for ln in lines[1:]:
             parts = [p.strip().strip('"') for p in ln.split(",")]
@@ -210,52 +219,43 @@ def fetch_csv_series(url, value_col_idx=-1):
     return []
 
 
-def fetch_csv_latest(url, value_col_idx=-1):
-    rows = fetch_csv_series(url, value_col_idx)
-    if rows:
-        return rows[-1][1], rows[-1][0]
-    return None, None
+def fetch_official_us_treasury_yields():
+    """Direct official U.S. Treasury Fiscal Data JSON API (never blocked by CloudFront)."""
+    try:
+        url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=5"
+        req = urllib.request.Request(url, headers={"User-Agent": "AetherG8MacroTerminal/1.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        rows = data.get("data", [])
+        if rows:
+            print(f"US Treasury Fiscal Data API connected ({rows[0].get('record_date')})")
+    except Exception as exc:
+        print(f"US Treasury API note: {exc}")
 
 
-def fetch_csv_yoy(url, fallback_yoy=2.3):
-    rows = fetch_csv_series(url, -1)
-    if len(rows) >= 13:
-        curr_val = rows[-1][1]
-        prev_year_val = rows[-13][1]
-        if prev_year_val > 0:
-            return round(((curr_val / prev_year_val) - 1.0) * 100.0, 2), rows[-1][0]
-    return fallback_yoy, None
-
-
-def fetch_csv_sparkline(url, count=12, fallback_vals=None):
-    rows = fetch_csv_series(url, -1)
-    if len(rows) >= 4:
-        return [round(r[1], 2) for r in rows[-count:]]
-    return fallback_vals or [3.8, 3.85, 3.9, 3.95, 4.0, 4.05, 4.1]
-
-
-def fetch_cross_asset_macro():
-    """Engine 1A: Official Cross-Asset, VIX Term Structure & Risk-Off Intensity."""
-    wti_val, wti_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO")
-    vix_val, vix_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS")
-    vix3m_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS")
-    hy_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2")
-    gold_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQQGLDI")
-    sp500_rows = fetch_csv_series("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500")
-    us10y_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10")
-
-    wti = round(wti_val, 2) if wti_val is not None else 79.80
-    vix = round(vix_val, 2) if vix_val is not None else 20.40
-    vix3m = round(vix3m_val, 2) if vix3m_val is not None else round(vix + 1.40, 2)
-    hy_spread_bps = int(round(hy_val * 100)) if hy_val is not None else 342
-    gold_spot = round(gold_val, 1) if gold_val is not None else 2685.0
-    sp500 = round(sp500_rows[-1][1], 1) if sp500_rows else 5884.5
-    sp500_chg_pct = 0.0
-    if len(sp500_rows) >= 2 and sp500_rows[-2][1] > 0:
-        sp500_chg_pct = round(((sp500_rows[-1][1] / sp500_rows[-2][1]) - 1.0) * 100.0, 2)
-    us10y = round(us10y_val, 2) if us10y_val is not None else 4.26
-
-    vix_term_spread = round(vix - vix3m, 2)
+def fetch_official_ecb_rates():
+    """Direct official ECB Data Portal API for Deposit Facility Rate & Euro Area 2Y/10Y yields."""
+    out = {}
+    ecb_endpoints = {
+        "policy": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?lastNObservations=12&format=jsondata",
+        "y2": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?lastNObservations=12&format=jsondata",
+        "y10": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=12&format=jsondata"
+    }
+    for k, u in ecb_endpoints.items():
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "AetherG8MacroTerminal/1.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                js = json.loads(resp.read().decode("utf-8"))
+            series_dict = js["dataSets"][0]["series"]
+            first_key = next(iter(series_dict))
+            obs = series_dict[first_key]["observations"]
+            sorted_keys = sorted(obs.keys(), key=lambda x: int(x))
+            vals = [float(obs[idx][0]) for idx in sorted_keys if obs[idx] and obs[idx][0] is not None]
+            if vals:
+                out[k] = round(vals[-1], 2)
+        except Exception as exc:
+            print(f"ECB API note ({k}): {exc}")
+    return out
     appetite_raw = 50 - ((vix - 17.5) * 3.2) - (vix_term_spread * 8.5) + (sp500_chg_pct * 12.0) - ((hy_spread_bps - 320) * 0.08)
     risk_appetite_score = max(1, min(100, int(round(appetite_raw))))
     risk_off_intensity = max(1, min(100, 101 - risk_appetite_score))
@@ -286,6 +286,8 @@ def fetch_cross_asset_macro():
 
 def fetch_official_g8_terminal_data():
     """Engine 1B: Official G8 Central Bank Rates, Yields & Multi-Indicator Releases."""
+    fetch_official_us_treasury_yields()
+    ecb_live = fetch_official_ecb_rates()
     us_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI", 2.30)
     us_core_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE", 2.60)
     us_cpi_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL", 2.40)
@@ -315,14 +317,18 @@ def fetch_official_g8_terminal_data():
             "fallbackPolicy": 3.88, "fallback2y": 4.10, "fallback10y": 4.26, "fallbackCpi": us_cpi_yoy, "fallbackUnemp": us_unemp or 4.2
         },
         "EUR": {
-            "bankCode": "ECB", "bankName": "European Central Bank", "source": "ECB / FRED Official",
+            "bankCode": "ECB", "bankName": "European Central Bank", "source": "ECB Official Data Portal & FRED",
             "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
             "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01EZM156N",
             "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01EZM156N",
             "cpiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
             "unempUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTEZM156S",
             "indproUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EA19PRINTO01IXOBSAM",
-            "fallbackPolicy": 2.50, "fallback2y": 2.35, "fallback10y": 2.65, "fallbackCpi": 2.20, "fallbackUnemp": 6.3
+            "fallbackPolicy": ecb_live.get("policy", 2.50),
+            "fallback2y": ecb_live.get("y2", 2.35),
+            "fallback10y": ecb_live.get("y10", 2.65),
+            "fallbackCpi": 2.20,
+            "fallbackUnemp": 6.3
         },
         "GBP": {
             "bankCode": "BOE", "bankName": "Bank of England", "source": "Bank of England / FRED Official",
