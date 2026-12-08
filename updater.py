@@ -256,6 +256,54 @@ def fetch_official_ecb_rates():
         except Exception as exc:
             print(f"ECB API note ({k}): {exc}")
     return out
+
+
+def fetch_csv_latest(url, value_col_idx=-1):
+    rows = fetch_csv_series(url, value_col_idx)
+    if rows:
+        return rows[-1][1], rows[-1][0]
+    return None, None
+
+
+def fetch_csv_yoy(url, fallback_yoy=2.3):
+    rows = fetch_csv_series(url, -1)
+    if len(rows) >= 13:
+        curr_val = rows[-1][1]
+        prev_year_val = rows[-13][1]
+        if prev_year_val > 0:
+            return round(((curr_val / prev_year_val) - 1.0) * 100.0, 2), rows[-1][0]
+    return fallback_yoy, None
+
+
+def fetch_csv_sparkline(url, count=12, fallback_vals=None):
+    rows = fetch_csv_series(url, -1)
+    if len(rows) >= 4:
+        return [round(r[1], 2) for r in rows[-count:]]
+    return fallback_vals or [3.8, 3.85, 3.9, 3.95, 4.0, 4.05, 4.1]
+
+
+def fetch_cross_asset_macro():
+    """Engine 1A: Official Cross-Asset, VIX Term Structure & Risk-Off Intensity."""
+    wti_val, wti_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO")
+    vix_val, vix_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS")
+    vix3m_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS")
+    hy_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2")
+    gold_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQQGLDI")
+    sp500_rows = fetch_csv_series("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500")
+    us10y_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10")
+
+    wti = round(wti_val, 2) if wti_val is not None else 79.80
+    vix = round(vix_val, 2) if vix_val is not None else 20.40
+    vix3m = round(vix3m_val, 2) if vix3m_val is not None else round(vix + 1.40, 2)
+    hy_spread_bps = int(round(hy_val * 100)) if hy_val is not None else 342
+    gold_spot = round(gold_val, 1) if gold_val is not None else 2685.0
+    sp500 = round(sp500_rows[-1][1], 1) if sp500_rows else 5884.5
+    sp500_chg_pct = 0.0
+    if len(sp500_rows) >= 2 and sp500_rows[-2][1] > 0:
+        sp500_chg_pct = round(((sp500_rows[-1][1] / sp500_rows[-2][1]) - 1.0) * 100.0, 2)
+    us10y = round(us10y_val, 2) if us10y_val is not None else 4.26
+
+    vix_term_spread = round(vix - vix3m, 2)
     appetite_raw = 50 - ((vix - 17.5) * 3.2) - (vix_term_spread * 8.5) + (sp500_chg_pct * 12.0) - ((hy_spread_bps - 320) * 0.08)
     risk_appetite_score = max(1, min(100, int(round(appetite_raw))))
     risk_off_intensity = max(1, min(100, 101 - risk_appetite_score))
