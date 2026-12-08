@@ -449,24 +449,22 @@ def fetch_official_g8_terminal_data():
             return {"action": action, "targetBps": m_bps, "pct": p_val, "label": f"{p_val}% {verb} ({m_bps:+d} bps)"}
 
         bank_schedules = {
-            "USD": ("FOMC", [1, 3, 5, 6, 7, 9, 11, 12], 18),
-            "EUR": ("ECB", [1, 2, 4, 5, 7, 9, 10, 12], 12),
-            "GBP": ("BOE", [2, 3, 5, 6, 8, 9, 11, 12], 6),
-            "JPY": ("BOJ", [1, 3, 4, 6, 7, 9, 10, 12], 19),
-            "CHF": ("SNB", [3, 6, 9, 12], 20),
-            "AUD": ("RBA", [2, 4, 5, 7, 8, 10, 11, 12], 4),
-            "NZD": ("RBNZ", [2, 4, 5, 7, 8, 10, 11], 19),
-            "CAD": ("BOC", [1, 3, 4, 6, 7, 9, 10, 12], 22),
+            "USD": ("FOMC", [(2026, 12, 16), (2027, 1, 27), (2027, 3, 17), (2027, 4, 28), (2027, 6, 9), (2027, 7, 28), (2027, 9, 22), (2027, 11, 3), (2027, 12, 15)]),
+            "EUR": ("ECB", [(2026, 12, 17), (2027, 2, 4), (2027, 3, 18), (2027, 4, 29), (2027, 6, 10), (2027, 7, 22), (2027, 9, 9), (2027, 10, 28), (2027, 12, 16)]),
+            "GBP": ("BOE", [(2026, 12, 17), (2027, 2, 4), (2027, 3, 18), (2027, 5, 6), (2027, 6, 17), (2027, 8, 5), (2027, 9, 16), (2027, 11, 4), (2027, 12, 16)]),
+            "JPY": ("BOJ", [(2026, 12, 18), (2027, 1, 22), (2027, 3, 19), (2027, 4, 30), (2027, 6, 18), (2027, 7, 30), (2027, 9, 17), (2027, 10, 29), (2027, 12, 17)]),
+            "CHF": ("SNB", [(2026, 12, 10), (2027, 3, 25), (2027, 6, 17), (2027, 9, 23), (2027, 12, 16)]),
+            "AUD": ("RBA", [(2026, 12, 8), (2027, 2, 16), (2027, 4, 6), (2027, 5, 18), (2027, 7, 6), (2027, 8, 17), (2027, 9, 28), (2027, 11, 2), (2027, 12, 7)]),
+            "NZD": ("RBNZ", [(2027, 2, 24), (2027, 4, 14), (2027, 5, 26), (2027, 7, 14), (2027, 8, 25), (2027, 10, 6), (2027, 11, 24)]),
+            "CAD": ("BOC", [(2026, 12, 9), (2027, 1, 27), (2027, 3, 10), (2027, 4, 21), (2027, 6, 2), (2027, 7, 21), (2027, 9, 8), (2027, 10, 27), (2027, 12, 8)]),
         }
-        b_code, b_months, b_day = bank_schedules[code]
+        b_code, b_dates = bank_schedules[code]
         now_dt = datetime.now(timezone.utc)
-        horizon_dt = datetime(now_dt.year + 1, 12, 31, tzinfo=timezone.utc)
         upcoming_dt = []
-        for yr in [now_dt.year, now_dt.year + 1]:
-            for mo in b_months:
-                cand = datetime(yr, mo, b_day, tzinfo=timezone.utc)
-                if now_dt < cand <= horizon_dt:
-                    upcoming_dt.append(cand)
+        for yr, mo, dy in b_dates:
+            cand = datetime(yr, mo, dy, 23, 59, tzinfo=timezone.utc)
+            if cand >= now_dt:
+                upcoming_dt.append(cand)
         upcoming_dt = upcoming_dt[:8]
         total_m = max(1, len(upcoming_dt))
         rolling_meetings = []
