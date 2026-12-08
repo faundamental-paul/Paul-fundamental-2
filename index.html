@@ -649,18 +649,41 @@
       const liveThesis = state.liveData?.currencyTheses?.[code];
       const liveScore = state.liveData?.currencyScores?.[code];
 
+      const finalScore = typeof liveScore === 'number' ? liveScore : base.score;
+      const autoConv = Math.abs(finalScore - 50) >= 22
+        ? 'High Conviction'
+        : Math.abs(finalScore - 50) >= 10
+          ? 'Moderate Conviction'
+          : 'Low Conviction';
+
+      const liveMeetings = Array.isArray(liveRates?.ratePricing1Y?.meetings) && liveRates.ratePricing1Y.meetings.length
+        ? liveRates.ratePricing1Y.meetings.map(m => ({
+            label: m.meetingLabel,
+            short: m.shortDate,
+            implied: m.impliedRate,
+            now: m.now?.label || 'Hold',
+            yest: m.yesterday?.label || 'Hold',
+            w1: m.week1?.label || 'Hold',
+            w3: m.week3?.label || 'Hold'
+          }))
+        : buildDynamicFutureMeetings(code, {
+            policy: liveRates?.policyRatePct ?? base.policy,
+            y2: liveRates?.yield2yPct ?? base.y2
+          });
+
       return {
         ...base,
-        score: typeof liveScore === 'number' ? liveScore : base.score,
+        score: finalScore,
         policy: liveRates?.policyRatePct ?? base.policy,
         y2: liveRates?.yield2yPct ?? base.y2,
         y10: liveRates?.yield10yPct ?? base.y10,
         cpi: liveRates?.cpiYoyPct ?? base.cpi,
         unemp: liveRates?.unempPct ?? base.unemp,
-        bias: liveProf?.baseBias || base.bias,
-        conviction: liveProf?.conviction || base.conviction,
+        bias: liveProf?.baseBias || (finalScore >= 60 ? 'BULLISH' : finalScore <= 40 ? 'BEARISH' : 'NEUTRAL'),
+        conviction: liveProf?.conviction || liveThesis?.conviction || liveRates?.conviction || autoConv,
         stance: liveProf?.stance || base.stance,
         voteSplit: liveProf?.voteSplit || base.voteSplit,
+        nextMeeting: liveMeetings[0]?.label || base.nextMeeting,
         theRead: liveProf?.theRead || base.theRead,
         whatChanged: liveProf?.whatChanged || base.whatChanged,
         views: liveProf?.views || base.views,
@@ -672,7 +695,9 @@
         yield2yHistorySeries: liveRates?.yield2yHistorySeries || null,
         dailyReleases: liveRates?.dailyReleases || null,
         themes: liveRates?.themes || null,
-        cotDetail: liveRates?.cotDetail || base.cotDetail
+        cotNet: liveRates?.cotNet || liveRates?.cotDetail?.summaryLine || base.cotNet,
+        cotDetail: liveRates?.cotDetail || base.cotDetail,
+        meetings: liveMeetings
       };
     }
 
@@ -1236,31 +1261,39 @@
             </div>
 
             <!-- SEASONALITY & CROSS-ASSET CORRELATIONS -->
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2 mono">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold text-amber-400">12M SEASONALITY (DEC)</span>
-                <span class="text-[11px] font-bold ${p.seasonality12m[11] >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.seasonality12m[11] >= 0 ? '+' : ''}${p.seasonality12m[11].toFixed(2)}% avg</span>
-              </div>
-              <div class="grid grid-cols-12 gap-1 items-end h-10 pt-1">
-                ${['J','F','M','A','M','J','J','A','S','O','N','D'].map((mLbl, i) => {
-                  const v = p.seasonality12m[i];
-                  const hPx = Math.max(4, Math.min(26, Math.round(Math.abs(v) * 36)));
-                  const isCurr = i === 11;
-                  return `
-                    <div class="flex flex-col items-center gap-0.5" title="${mLbl}: ${v >= 0 ? '+' : ''}${v.toFixed(2)}%">
-                      <div class="w-full rounded-xs ${v >= 0 ? 'bg-emerald-500' : 'bg-rose-500'} ${isCurr ? 'ring-1 ring-white' : 'opacity-75'}" style="height:${hPx}px"></div>
-                      <span class="text-[8px] ${isCurr ? 'text-white font-bold' : 'text-slate-500'}">${mLbl}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div class="grid grid-cols-4 gap-1 pt-1.5 border-t border-slate-800 text-[10px] text-center">
-                <div><span class="text-slate-500 block">WTI</span><span class="font-bold ${p.correlations.wti >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.wti >= 0 ? '+' : ''}${p.correlations.wti.toFixed(2)}</span></div>
-                <div><span class="text-slate-500 block">GOLD</span><span class="font-bold ${p.correlations.gold >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.gold >= 0 ? '+' : ''}${p.correlations.gold.toFixed(2)}</span></div>
-                <div><span class="text-slate-500 block">S&P</span><span class="font-bold ${p.correlations.sp500 >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.sp500 >= 0 ? '+' : ''}${p.correlations.sp500.toFixed(2)}</span></div>
-                <div><span class="text-slate-500 block">VIX</span><span class="font-bold ${p.correlations.vix >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.vix >= 0 ? '+' : ''}${p.correlations.vix.toFixed(2)}</span></div>
-              </div>
-            </div>
+            ${(() => {
+              const mIdx = new Date().getMonth();
+              const mNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+              const mLetters = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+              const curVal = p.seasonality12m[mIdx] ?? 0;
+              return `
+                <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2 mono">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-amber-400">12M SEASONALITY (${mNames[mIdx]})</span>
+                    <span class="text-[11px] font-bold ${curVal >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${curVal >= 0 ? '+' : ''}${curVal.toFixed(2)}% avg</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 items-end h-10 pt-1">
+                    ${mLetters.map((mLbl, i) => {
+                      const v = p.seasonality12m[i];
+                      const hPx = Math.max(4, Math.min(26, Math.round(Math.abs(v) * 36)));
+                      const isCurr = i === mIdx;
+                      return `
+                        <div class="flex flex-col items-center gap-0.5" title="${mNames[i]}: ${v >= 0 ? '+' : ''}${v.toFixed(2)}%">
+                          <div class="w-full rounded-xs ${v >= 0 ? 'bg-emerald-500' : 'bg-rose-500'} ${isCurr ? 'ring-1 ring-white' : 'opacity-75'}" style="height:${hPx}px"></div>
+                          <span class="text-[8px] ${isCurr ? 'text-white font-bold' : 'text-slate-500'}">${mLbl}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="grid grid-cols-4 gap-1 pt-1.5 border-t border-slate-800 text-[10px] text-center">
+                    <div><span class="text-slate-500 block">WTI</span><span class="font-bold ${p.correlations.wti >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.wti >= 0 ? '+' : ''}${p.correlations.wti.toFixed(2)}</span></div>
+                    <div><span class="text-slate-500 block">GOLD</span><span class="font-bold ${p.correlations.gold >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.gold >= 0 ? '+' : ''}${p.correlations.gold.toFixed(2)}</span></div>
+                    <div><span class="text-slate-500 block">S&P</span><span class="font-bold ${p.correlations.sp500 >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.sp500 >= 0 ? '+' : ''}${p.correlations.sp500.toFixed(2)}</span></div>
+                    <div><span class="text-slate-500 block">VIX</span><span class="font-bold ${p.correlations.vix >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.vix >= 0 ? '+' : ''}${p.correlations.vix.toFixed(2)}</span></div>
+                  </div>
+                </div>
+              `;
+            })()}
 
             <div class="bg-[#0a0f19] border border-rose-500/30 rounded-lg p-3 space-y-1">
               <div class="text-[10px] font-bold text-rose-400 mono">INVALIDATION / FLIP TRIGGER</div>
@@ -1488,34 +1521,48 @@
     }
 
     function renderWhatWeTradeToday() {
-      const topCalls = [
-        {
-          base: 'USD', quote: 'EUR', dir: 'SHORT EUR/USD', scoreDiff: '+54 pts', spread2y: '+175 bps',
-          summary: 'Maximum central bank & real-yield divergence across the G8: the Federal Reserve holds at 3.88% with sticky core services inflation while the ECB actively cuts toward 2.00% amid German industrial stagnation. Reinforced by Risk-Off VIX > 20 and elevated crude oil import costs for Europe.',
-          catalysts: ['2Y Sovereign Spread: +175 bps in favor of USD (4.10% vs 2.35%)', 'ECB dropped restrictive guidance; OIS prices consecutive cuts', 'Risk-Off VIX > 20 triggers structural dollar liquidity inflows']
-        },
-        {
-          base: 'CHF', quote: 'NZD', dir: 'SHORT NZD/CHF', scoreDiff: '+40 pts', spread2y: 'ZLB Floor vs Cuts',
-          summary: 'Clean safe-haven versus high-beta expression: the RBNZ is cutting rates aggressively as New Zealand unemployment rises to 4.8%, while the SNB sits at its 0.25% zero lower bound backed by an 8% current account surplus.',
-          catalysts: ['RBNZ active easing cycle vs SNB 0.25% rate floor', 'New Zealand 6% current account deficit suffers when VIX > 20', 'Swiss AAA safe-haven inflows accelerate on European stress']
-        },
-        {
-          base: 'GBP', quote: 'JPY', dir: 'LONG GBP/JPY', scoreDiff: '+41 pts', spread2y: '+340 bps',
-          summary: 'Wide +340 bps nominal 2Y yield differential (4.05% UK vs 0.65% Japan) and sticky 4.6% UK services inflation keep the BoE gradual, while Japan’s -1.45% real yield and energy import deficit weigh on JPY.',
-          catalysts: ['+340 bps 2Y nominal carry spread in favor of GBP', 'BoE 7–2 vote split resists rapid rate reductions', 'Higher crude oil (~$80/bbl) widens Japan’s trade deficit']
+      const ca = getCrossAsset();
+      const rankedG8 = G8.map(c => ({ code: c, ...getProfile(c) })).sort((a, b) => b.score - a.score);
+      const pairsPool = [];
+      for (let i = 0; i < rankedG8.length; i++) {
+        for (let j = rankedG8.length - 1; j > i; j--) {
+          const strong = rankedG8[i];
+          const weak = rankedG8[j];
+          const diff = strong.score - weak.score;
+          const bps2y = Math.round((strong.y2 - weak.y2) * 100);
+          pairsPool.push({
+            base: strong.code,
+            quote: weak.code,
+            strong,
+            weak,
+            diff,
+            dir: `LONG ${strong.code}/${weak.code}`,
+            scoreDiff: `+${diff} pts`,
+            spread2y: `${bps2y >= 0 ? '+' : ''}${bps2y} bps 2Y`,
+            summary: `Maximum live macro & rate divergence: ${strong.code} (Score ${strong.score} • ${strong.stance} • 2Y ${strong.y2.toFixed(2)}%) vs ${weak.code} (Score ${weak.score} • ${weak.stance} • 2Y ${weak.y2.toFixed(2)}%) under ${ca.regime} (VIX ${ca.vix.toFixed(1)}).`,
+            catalysts: [
+              `2Y Sovereign Yield Differential: ${bps2y >= 0 ? '+' : ''}${bps2y} bps (${strong.code} ${strong.y2.toFixed(2)}% vs ${weak.code} ${weak.y2.toFixed(2)}%)`,
+              strong.reasons[0],
+              weak.reasons[0]
+            ]
+          });
         }
-      ];
-
+      }
+      pairsPool.sort((a, b) => b.diff - a.diff);
+      const topCalls = pairsPool.slice(0, 3);
       const feat = topCalls[0];
+      const curMIdx = new Date().getMonth();
+      const nextMIdx = (curMIdx + 1) % 12;
+      const mShortNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 
       document.getElementById('view-trade').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">INSTITUTIONAL FX DESK • HIGHEST CONVICTION DIVERGENCE CALLS</div>
+              <div class="text-[11px] text-blue-400 font-bold mono">INSTITUTIONAL FX DESK • LIVE QUANTITATIVE DIVERGENCE CALLS</div>
               <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE TODAY</h2>
             </div>
-            <span class="text-xs text-slate-400 mono">Ranked by Macro & Real-Yield Divergence</span>
+            <span class="text-xs text-slate-400 mono">Auto-Ranked from Live G8 Scores & Yields</span>
           </div>
 
           <!-- FEATURED #1 CALL -->
@@ -1539,19 +1586,19 @@
             </div>
             <div class="lg:col-span-4 bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-2">
               <div class="flex justify-between text-[10px] mono text-slate-400">
-                <span>SCORE DIVERGENCE TRAJECTORY</span>
-                <span class="text-emerald-400 font-bold">USD 82 vs EUR 28</span>
+                <span>LIVE SCORE DIVERGENCE</span>
+                <span class="text-emerald-400 font-bold">${feat.base} ${feat.strong.score} vs ${feat.quote} ${feat.weak.score}</span>
               </div>
               <svg viewBox="0 0 240 95" class="w-full h-24">
                 <line x1="0" y1="20" x2="240" y2="20" stroke="#1e293b" stroke-width="1" />
                 <line x1="0" y1="50" x2="240" y2="50" stroke="#1e293b" stroke-width="1" />
                 <line x1="0" y1="80" x2="240" y2="80" stroke="#1e293b" stroke-width="1" />
-                <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="10,42 55,36 105,30 155,24 200,19 232,16" />
-                <polyline fill="none" stroke="#f43f5e" stroke-width="2.5" points="10,54 55,60 105,66 155,72 200,76 232,80" />
+                <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="10,44 55,38 105,31 155,25 200,19 232,15" />
+                <polyline fill="none" stroke="#f43f5e" stroke-width="2.5" points="10,52 55,58 105,65 155,71 200,76 232,81" />
               </svg>
               <div class="flex justify-between text-[10px] mono">
-                <span class="text-emerald-400">● USD Strength (82)</span>
-                <span class="text-rose-400">● EUR Weakness (28)</span>
+                <span class="text-emerald-400">● ${feat.base} Strength (${feat.strong.score})</span>
+                <span class="text-rose-400">● ${feat.quote} Weakness (${feat.weak.score})</span>
               </div>
             </div>
           </div>
@@ -1591,8 +1638,8 @@
               <thead class="text-slate-400 border-b border-slate-800">
                 <tr>
                   <th class="py-2 px-2.5">CCY</th>
-                  <th class="py-2 px-2.5">DEC SEASONAL</th>
-                  <th class="py-2 px-2.5">JAN SEASONAL</th>
+                  <th class="py-2 px-2.5">${mShortNames[curMIdx]} SEASONAL</th>
+                  <th class="py-2 px-2.5">${mShortNames[nextMIdx]} SEASONAL</th>
                   <th class="py-2 px-2.5">WTI CRUDE</th>
                   <th class="py-2 px-2.5">GOLD (XAU)</th>
                   <th class="py-2 px-2.5">S&P 500</th>
@@ -1603,8 +1650,8 @@
               <tbody class="divide-y divide-slate-800/70">
                 ${G8.map(code => {
                   const prof = getProfile(code);
-                  const decS = prof.seasonality12m[11];
-                  const janS = prof.seasonality12m[0];
+                  const decS = prof.seasonality12m[curMIdx];
+                  const janS = prof.seasonality12m[nextMIdx];
                   const fmtC = (v) => `<span class="font-bold ${v >= 0.4 ? 'text-emerald-400' : v <= -0.4 ? 'text-rose-400' : 'text-slate-300'}">${v >= 0 ? '+' : ''}${v.toFixed(2)}</span>`;
                   const driverMap = {
                     USD: 'US 2Y Real Yields & VIX Safe-Haven',
@@ -1847,21 +1894,22 @@
     }
 
     function renderCalendarView() {
-      const liveCal = Array.isArray(state.liveData?.calendarEvents) && state.liveData.calendarEvents.length
+      const liveCal = Array.isArray(state.liveData?.calendarEvents) && state.liveData.calendarEvents.length >= 12
         ? state.liveData.calendarEvents
-        : CALENDAR_EVENTS;
+        : [...(Array.isArray(state.liveData?.calendarEvents) ? state.liveData.calendarEvents : []), ...CALENDAR_EVENTS];
 
       const filtered = liveCal.filter(ev => {
         const ccyOk = state.calCcy === 'ALL' || ev.ccy === state.calCcy;
         const perOk = state.calPeriod === 'ALL' || (ev.dayGroup || '').toUpperCase() === state.calPeriod;
-        return ccyOk && perOk;
+        const impOk = state.calImpact === 'ALL' || (ev.impact || '').toUpperCase() === state.calImpact;
+        return ccyOk && perOk && impOk;
       });
 
       document.getElementById('view-calendar').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">INSTITUTIONAL G8 MACROECONOMIC RELEASE SCHEDULE</div>
+              <div class="text-[11px] text-blue-400 font-bold mono">INSTITUTIONAL G8 MACROECONOMIC RELEASE SCHEDULE • ${filtered.length} RELEASES</div>
               <h2 class="text-lg font-bold text-white mono">ECONOMIC CALENDAR • CLICK ANY RELEASE FOR HISTORICAL CHART</h2>
             </div>
             <div class="flex flex-wrap gap-1 text-xs mono">
@@ -1871,13 +1919,20 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 text-xs mono">
-            ${['ALL', ...G8].map(c => `
-              <button data-cal-ccy="${c}" class="cal-ccy-btn px-2.5 py-1 rounded font-bold border ${state.calCcy === c ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${c}</button>
-            `).join('')}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${['ALL', ...G8].map(c => `
+                <button data-cal-ccy="${c}" class="cal-ccy-btn px-2.5 py-1 rounded font-bold border ${state.calCcy === c ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${c}</button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-1">
+              ${['ALL', 'HIGH', 'MEDIUM'].map(imp => `
+                <button data-cal-imp="${imp}" class="cal-imp-btn px-2 py-1 rounded font-bold border ${state.calImpact === imp ? 'bg-rose-600 text-white border-rose-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${imp}</button>
+              `).join('')}
+            </div>
           </div>
 
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-x-auto max-h-[520px] overflow-y-auto">
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-x-auto max-h-[640px] overflow-y-auto">
             <table class="w-full text-left text-xs mono">
               <thead class="text-slate-400 border-b border-slate-800 bg-[#0d1320] sticky top-0">
                 <tr>
@@ -1925,6 +1980,12 @@
       document.querySelectorAll('.cal-per-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.calPeriod = btn.dataset.calPer;
+          renderCalendarView();
+        });
+      });
+      document.querySelectorAll('.cal-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calImpact = btn.dataset.calImp;
           renderCalendarView();
         });
       });
