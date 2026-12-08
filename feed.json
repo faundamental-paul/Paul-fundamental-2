@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T19:25:10.768256+00:00",
+  "updatedAt": "2026-12-08T21:04:11.164758+00:00",
   "aiPowered": false,
   "regime": "CAUTIOUS",
   "crossAsset": {
@@ -28,26 +28,6 @@
       "cpiYoyPct": 2.4,
       "realYield2yPct": 1.7,
       "unempPct": 4.2,
-      "impliedPath": [
-        {
-          "meeting": "Jan FOMC",
-          "pricing": "Hold (78%)",
-          "impliedRate": "3.96%",
-          "bps": 0
-        },
-        {
-          "meeting": "Mar FOMC",
-          "pricing": "Hold (78%)",
-          "impliedRate": "4.04%",
-          "bps": 0
-        },
-        {
-          "meeting": "May FOMC",
-          "pricing": "Hold (78%)",
-          "impliedRate": "4.12%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 3.88,
         "implied1YRate": 4.2,
@@ -373,7 +353,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks based on 2Y yield (4.10%) vs policy rate (3.88%)."
+        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -418,132 +398,66 @@
           {
             "label": "PPI YOY",
             "value": "1.8%",
-            "positive": true,
-            "actual": "1.8%",
-            "prev": "2.0%",
-            "cons": "1.9%",
-            "impact": "Upstream producer inflation pace."
+            "positive": true
           },
           {
             "label": "CPI MOM",
             "value": "+0.2%",
-            "positive": true,
-            "actual": "+0.2%",
-            "prev": "+0.3%",
-            "cons": "+0.2%",
-            "impact": "Controlled monthly inflation."
+            "positive": true
           },
           {
             "label": "IMPORT PRICES YOY",
             "value": "+0.6%",
-            "positive": true,
-            "actual": "+0.6%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Mild external price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "ISM MANUFACTURING PMI",
             "value": "50.4",
-            "positive": true,
-            "actual": "50.4",
-            "prev": "49.8",
-            "cons": "50.0",
-            "impact": "Factory activity back in expansion."
+            "positive": true
           },
           {
             "label": "ISM SERVICES PMI",
             "value": "52.8",
-            "positive": true,
-            "actual": "52.8",
-            "prev": "52.1",
-            "cons": "52.5",
-            "impact": "Services continue to anchor US GDP."
+            "positive": true
           },
           {
             "label": "CONSUMER SENTIMENT",
             "value": "64.5",
-            "positive": true,
-            "actual": "64.5",
-            "prev": "63.0",
-            "cons": "64.0",
-            "impact": "Resilient household confidence."
+            "positive": true
           },
           {
             "label": "HOUSING STARTS",
             "value": "1.360M",
-            "positive": true,
-            "actual": "1.360M",
-            "prev": "1.325M",
-            "cons": "1.345M",
-            "impact": "Steady housing activity."
+            "positive": true
           },
           {
             "label": "RETAIL SALES MOM",
             "value": "+0.4%",
-            "positive": true,
-            "actual": "+0.4%",
-            "prev": "+0.3%",
-            "cons": "+0.3%",
-            "impact": "Durable US consumer demand."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "NFP PAYROLLS",
             "value": "+165K",
-            "positive": true,
-            "actual": "+165K",
-            "prev": "+148K",
-            "cons": "+155K",
-            "impact": "Solid job creation keeps Fed patient."
-          },
-          {
-            "label": "ADP EMPLOYMENT CHG",
-            "value": "+152K",
-            "positive": true,
-            "actual": "+152K",
-            "prev": "+141K",
-            "cons": "+145K",
-            "impact": "Healthy private payrolls."
+            "positive": true
           },
           {
             "label": "INITIAL JOBLESS CLAIMS",
             "value": "218K",
-            "positive": true,
-            "actual": "218K",
-            "prev": "222K",
-            "cons": "220K",
-            "impact": "Low layoffs confirm tight labor."
-          },
-          {
-            "label": "CONTINUING CLAIMS",
-            "value": "1.87M",
-            "positive": true,
-            "actual": "1.87M",
-            "prev": "1.89M",
-            "cons": "1.88M",
-            "impact": "Steady re-employment."
+            "positive": true
           },
           {
             "label": "JOLTS OPENINGS",
             "value": "7.740M",
-            "positive": true,
-            "actual": "7.740M",
-            "prev": "7.680M",
-            "cons": "7.700M",
-            "impact": "Balanced labor demand."
+            "positive": true
           },
           {
             "label": "HOURLY EARNINGS YOY",
             "value": "3.8%",
-            "positive": true,
-            "actual": "3.8%",
-            "prev": "3.9%",
-            "cons": "3.8%",
-            "impact": "Firm nominal wage growth."
+            "positive": true
           }
         ]
       },
@@ -552,87 +466,51 @@
           {
             "label": "PCE PRICE INDEX YOY",
             "value": "2.3%",
-            "positive": true,
-            "actual": "2.3%",
-            "prev": "2.4%",
-            "cons": "2.3%",
-            "impact": "Fed preferred inflation gauge."
+            "positive": true
           },
           {
             "label": "CORE PCE",
             "value": "2.6%",
-            "positive": true,
-            "actual": "2.6%",
-            "prev": "2.7%",
-            "cons": "2.6%",
-            "impact": "Sticky core services inflation."
+            "positive": true
           },
           {
             "label": "CPI",
             "value": "2.4%",
-            "positive": true,
-            "actual": "2.4%",
-            "prev": "2.5%",
-            "cons": "2.4%",
-            "impact": "Headline CPI trend."
+            "positive": true
           },
           {
             "label": "CORE CPI",
             "value": "2.9%",
-            "positive": true,
-            "actual": "2.9%",
-            "prev": "3.0%",
-            "cons": "2.9%",
-            "impact": "Above 2% objective."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "GDP GROWTH RATE QOQ",
             "value": "2.8%",
-            "positive": true,
-            "actual": "2.8%",
-            "prev": "2.6%",
-            "cons": "2.7%",
-            "impact": "Above-trend US growth."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PRODUCTION",
             "value": "+0.4%",
-            "positive": true,
-            "actual": "+0.4%",
-            "prev": "+0.1%",
-            "cons": "+0.2%",
-            "impact": "Factory output stabilizing."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+2.8%",
-            "positive": true,
-            "actual": "+2.8%",
-            "prev": "+2.5%",
-            "cons": "+2.6%",
-            "impact": "Solid annual consumption."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "4.2%",
-            "positive": true,
-            "actual": "4.2%",
-            "prev": "4.2%",
-            "cons": "4.2%",
-            "impact": "Low labor slack."
+            "positive": true
           },
           {
             "label": "PARTICIPATION RATE",
             "value": "62.6%",
-            "positive": true,
-            "actual": "62.6%",
-            "prev": "62.5%",
-            "cons": "62.6%",
-            "impact": "Steady workforce supply."
+            "positive": true
           }
         ]
       },
@@ -693,26 +571,6 @@
       "cpiYoyPct": 2.2,
       "realYield2yPct": 0.8,
       "unempPct": 6.3,
-      "impliedPath": [
-        {
-          "meeting": "Jan ECB",
-          "pricing": "+25 bps (61%)",
-          "impliedRate": "2.68%",
-          "bps": 25
-        },
-        {
-          "meeting": "Mar ECB",
-          "pricing": "+25 bps (61%)",
-          "impliedRate": "2.86%",
-          "bps": 25
-        },
-        {
-          "meeting": "Apr ECB",
-          "pricing": "+25 bps (61%)",
-          "impliedRate": "3.04%",
-          "bps": 25
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 2.5,
         "implied1YRate": 3.22,
@@ -1038,7 +896,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks based on 2Y yield (3.00%) vs policy rate (2.50%)."
+        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -1083,87 +941,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.2%",
-            "positive": true,
-            "actual": "2.2%",
-            "prev": "2.3%",
-            "cons": "2.2%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "2.4%",
-            "positive": true,
-            "actual": "2.4%",
-            "prev": "2.5%",
-            "cons": "2.4%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+1.7%",
-            "positive": true,
-            "actual": "+1.7%",
-            "prev": "+1.5%",
-            "cons": "+1.7%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "51.2",
-            "positive": true,
-            "actual": "51.2",
-            "prev": "50.8",
-            "cons": "51.0",
-            "impact": "Private sector business activity."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+0.8%",
-            "positive": true,
-            "actual": "+0.8%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "6.3%",
-            "positive": false,
-            "actual": "6.3%",
-            "prev": "6.3%",
-            "cons": "6.3%",
-            "impact": "Official jobless rate."
+            "positive": false
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.3%",
-            "positive": true,
-            "actual": "3.3%",
-            "prev": "3.5%",
-            "cons": "3.3%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "-4.2K",
-            "positive": false,
-            "actual": "-4.2K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": false
           }
         ]
       },
@@ -1172,51 +994,31 @@
           {
             "label": "CPI YOY",
             "value": "2.2%",
-            "positive": true,
-            "actual": "2.2%",
-            "prev": "2.3%",
-            "cons": "2.2%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "+0.30%",
-            "positive": true,
-            "actual": "+0.30%",
-            "prev": "+0.20%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "3.26%",
-            "positive": true,
-            "actual": "3.26%",
-            "prev": "3.23%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "6.3%",
-            "positive": false,
-            "actual": "6.3%",
-            "prev": "6.3%",
-            "cons": "6.3%",
-            "impact": "Labor slack indicator."
+            "positive": false
           }
         ]
       },
@@ -1277,26 +1079,6 @@
       "cpiYoyPct": 2.5,
       "realYield2yPct": 1.55,
       "unempPct": 4.4,
-      "impliedPath": [
-        {
-          "meeting": "Feb BOE",
-          "pricing": "Hold (85%)",
-          "impliedRate": "4.02%",
-          "bps": 0
-        },
-        {
-          "meeting": "Mar BOE",
-          "pricing": "Hold (85%)",
-          "impliedRate": "4.04%",
-          "bps": 0
-        },
-        {
-          "meeting": "May BOE",
-          "pricing": "Hold (85%)",
-          "impliedRate": "4.05%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 4.0,
         "implied1YRate": 4.07,
@@ -1622,7 +1404,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks based on 2Y yield (4.05%) vs policy rate (4.00%)."
+        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -1667,87 +1449,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.5%",
-            "positive": true,
-            "actual": "2.5%",
-            "prev": "2.6%",
-            "cons": "2.5%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "2.7%",
-            "positive": true,
-            "actual": "2.7%",
-            "prev": "2.8%",
-            "cons": "2.7%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+2.0%",
-            "positive": true,
-            "actual": "+2.0%",
-            "prev": "+1.8%",
-            "cons": "+2.0%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "51.2",
-            "positive": true,
-            "actual": "51.2",
-            "prev": "50.8",
-            "cons": "51.0",
-            "impact": "Private sector business activity."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+0.8%",
-            "positive": true,
-            "actual": "+0.8%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "4.4%",
-            "positive": true,
-            "actual": "4.4%",
-            "prev": "4.4%",
-            "cons": "4.4%",
-            "impact": "Official jobless rate."
+            "positive": true
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.6%",
-            "positive": true,
-            "actual": "3.6%",
-            "prev": "3.8%",
-            "cons": "3.6%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "+21.0K",
-            "positive": true,
-            "actual": "+21.0K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": true
           }
         ]
       },
@@ -1756,51 +1502,31 @@
           {
             "label": "CPI YOY",
             "value": "2.5%",
-            "positive": true,
-            "actual": "2.5%",
-            "prev": "2.6%",
-            "cons": "2.5%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "+1.50%",
-            "positive": true,
-            "actual": "+1.50%",
-            "prev": "+1.40%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "4.35%",
-            "positive": true,
-            "actual": "4.35%",
-            "prev": "4.32%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "4.4%",
-            "positive": true,
-            "actual": "4.4%",
-            "prev": "4.4%",
-            "cons": "4.4%",
-            "impact": "Labor slack indicator."
+            "positive": true
           }
         ]
       },
@@ -1861,26 +1587,6 @@
       "cpiYoyPct": 2.1,
       "realYield2yPct": -1.45,
       "unempPct": 2.5,
-      "impliedPath": [
-        {
-          "meeting": "Jan BOJ",
-          "pricing": "Hold (81%)",
-          "impliedRate": "0.56%",
-          "bps": 0
-        },
-        {
-          "meeting": "Mar BOJ",
-          "pricing": "Hold (81%)",
-          "impliedRate": "0.61%",
-          "bps": 0
-        },
-        {
-          "meeting": "May BOJ",
-          "pricing": "Hold (81%)",
-          "impliedRate": "0.66%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 0.5,
         "implied1YRate": 0.72,
@@ -2206,7 +1912,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks based on 2Y yield (0.65%) vs policy rate (0.50%)."
+        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -2251,87 +1957,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.1%",
-            "positive": true,
-            "actual": "2.1%",
-            "prev": "2.2%",
-            "cons": "2.1%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "2.3%",
-            "positive": true,
-            "actual": "2.3%",
-            "prev": "2.4%",
-            "cons": "2.3%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+1.6%",
-            "positive": true,
-            "actual": "+1.6%",
-            "prev": "+1.4%",
-            "cons": "+1.6%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "49.5",
-            "positive": false,
-            "actual": "49.5",
-            "prev": "49.2",
-            "cons": "49.6",
-            "impact": "Private sector business activity."
+            "positive": false
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "-0.2%",
-            "positive": false,
-            "actual": "-0.2%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": false
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "2.5%",
-            "positive": true,
-            "actual": "2.5%",
-            "prev": "2.5%",
-            "cons": "2.5%",
-            "impact": "Official jobless rate."
+            "positive": true
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.2%",
-            "positive": true,
-            "actual": "3.2%",
-            "prev": "3.4%",
-            "cons": "3.2%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "+21.0K",
-            "positive": true,
-            "actual": "+21.0K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": true
           }
         ]
       },
@@ -2340,51 +2010,31 @@
           {
             "label": "CPI YOY",
             "value": "2.1%",
-            "positive": true,
-            "actual": "2.1%",
-            "prev": "2.2%",
-            "cons": "2.1%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "-1.60%",
-            "positive": false,
-            "actual": "-1.60%",
-            "prev": "-1.70%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": false
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "1.15%",
-            "positive": true,
-            "actual": "1.15%",
-            "prev": "1.12%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "2.5%",
-            "positive": true,
-            "actual": "2.5%",
-            "prev": "2.5%",
-            "cons": "2.5%",
-            "impact": "Labor slack indicator."
+            "positive": true
           }
         ]
       },
@@ -2445,26 +2095,6 @@
       "cpiYoyPct": 0.8,
       "realYield2yPct": -0.6,
       "unempPct": 2.6,
-      "impliedPath": [
-        {
-          "meeting": "Mar SNB",
-          "pricing": "Hold (85%)",
-          "impliedRate": "0.23%",
-          "bps": 0
-        },
-        {
-          "meeting": "Jun SNB",
-          "pricing": "Hold (85%)",
-          "impliedRate": "0.21%",
-          "bps": 0
-        },
-        {
-          "meeting": "Sep SNB",
-          "pricing": "Hold (85%)",
-          "impliedRate": "0.20%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 0.25,
         "implied1YRate": 0.18,
@@ -2673,7 +2303,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks based on 2Y yield (0.20%) vs policy rate (0.25%)."
+        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -2718,87 +2348,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "0.8%",
-            "positive": true,
-            "actual": "0.8%",
-            "prev": "0.9%",
-            "cons": "0.8%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "1.0%",
-            "positive": true,
-            "actual": "1.0%",
-            "prev": "1.1%",
-            "cons": "1.0%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+0.3%",
-            "positive": true,
-            "actual": "+0.3%",
-            "prev": "+0.1%",
-            "cons": "+0.3%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "49.5",
-            "positive": false,
-            "actual": "49.5",
-            "prev": "49.2",
-            "cons": "49.6",
-            "impact": "Private sector business activity."
+            "positive": false
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "-0.2%",
-            "positive": false,
-            "actual": "-0.2%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": false
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "2.6%",
-            "positive": true,
-            "actual": "2.6%",
-            "prev": "2.6%",
-            "cons": "2.6%",
-            "impact": "Official jobless rate."
+            "positive": true
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "1.9%",
-            "positive": true,
-            "actual": "1.9%",
-            "prev": "2.1%",
-            "cons": "1.9%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "+21.0K",
-            "positive": true,
-            "actual": "+21.0K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": true
           }
         ]
       },
@@ -2807,51 +2401,31 @@
           {
             "label": "CPI YOY",
             "value": "0.8%",
-            "positive": true,
-            "actual": "0.8%",
-            "prev": "0.9%",
-            "cons": "0.8%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "-0.55%",
-            "positive": false,
-            "actual": "-0.55%",
-            "prev": "-0.65%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": false
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "0.45%",
-            "positive": true,
-            "actual": "0.45%",
-            "prev": "0.42%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "2.6%",
-            "positive": true,
-            "actual": "2.6%",
-            "prev": "2.6%",
-            "cons": "2.6%",
-            "impact": "Labor slack indicator."
+            "positive": true
           }
         ]
       },
@@ -2912,26 +2486,6 @@
       "cpiYoyPct": 2.8,
       "realYield2yPct": 1.05,
       "unempPct": 4.1,
-      "impliedPath": [
-        {
-          "meeting": "Feb RBA",
-          "pricing": "Hold (77%)",
-          "impliedRate": "4.01%",
-          "bps": 0
-        },
-        {
-          "meeting": "Apr RBA",
-          "pricing": "Hold (77%)",
-          "impliedRate": "3.92%",
-          "bps": 0
-        },
-        {
-          "meeting": "May RBA",
-          "pricing": "Hold (77%)",
-          "impliedRate": "3.83%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 4.1,
         "implied1YRate": 3.74,
@@ -3257,7 +2811,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks based on 2Y yield (3.85%) vs policy rate (4.10%)."
+        "shiftNote": "1Y OIS curve shifted +18 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -3302,87 +2856,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.8%",
-            "positive": false,
-            "actual": "2.8%",
-            "prev": "2.9%",
-            "cons": "2.8%",
-            "impact": "Official annual inflation reading."
+            "positive": false
           },
           {
             "label": "CORE CPI YOY",
             "value": "3.0%",
-            "positive": false,
-            "actual": "3.0%",
-            "prev": "3.1%",
-            "cons": "3.0%",
-            "impact": "Underlying core price trend."
+            "positive": false
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+2.3%",
-            "positive": true,
-            "actual": "+2.3%",
-            "prev": "+2.1%",
-            "cons": "+2.3%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "51.2",
-            "positive": true,
-            "actual": "51.2",
-            "prev": "50.8",
-            "cons": "51.0",
-            "impact": "Private sector business activity."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+0.8%",
-            "positive": true,
-            "actual": "+0.8%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "4.1%",
-            "positive": true,
-            "actual": "4.1%",
-            "prev": "4.1%",
-            "cons": "4.1%",
-            "impact": "Official jobless rate."
+            "positive": true
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.9%",
-            "positive": true,
-            "actual": "3.9%",
-            "prev": "4.1%",
-            "cons": "3.9%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "+21.0K",
-            "positive": true,
-            "actual": "+21.0K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": true
           }
         ]
       },
@@ -3391,51 +2909,31 @@
           {
             "label": "CPI YOY",
             "value": "2.8%",
-            "positive": false,
-            "actual": "2.8%",
-            "prev": "2.9%",
-            "cons": "2.8%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": false
           },
           {
             "label": "REAL POLICY RATE",
             "value": "+1.30%",
-            "positive": true,
-            "actual": "+1.30%",
-            "prev": "+1.20%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "4.30%",
-            "positive": true,
-            "actual": "4.30%",
-            "prev": "4.27%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "4.1%",
-            "positive": true,
-            "actual": "4.1%",
-            "prev": "4.1%",
-            "cons": "4.1%",
-            "impact": "Labor slack indicator."
+            "positive": true
           }
         ]
       },
@@ -3496,26 +2994,6 @@
       "cpiYoyPct": 2.4,
       "realYield2yPct": 1.15,
       "unempPct": 4.8,
-      "impliedPath": [
-        {
-          "meeting": "Feb RBNZ",
-          "pricing": "Hold (79%)",
-          "impliedRate": "3.68%",
-          "bps": 0
-        },
-        {
-          "meeting": "Apr RBNZ",
-          "pricing": "Hold (79%)",
-          "impliedRate": "3.61%",
-          "bps": 0
-        },
-        {
-          "meeting": "May RBNZ",
-          "pricing": "Hold (79%)",
-          "impliedRate": "3.53%",
-          "bps": 0
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 3.75,
         "implied1YRate": 3.46,
@@ -3802,7 +3280,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks based on 2Y yield (3.55%) vs policy rate (3.75%)."
+        "shiftNote": "1Y OIS curve shifted +17 bps over the past 3 weeks."
       },
       "policyHistorySeries": [],
       "yield2yHistorySeries": [],
@@ -3847,87 +3325,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.4%",
-            "positive": true,
-            "actual": "2.4%",
-            "prev": "2.5%",
-            "cons": "2.4%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "2.6%",
-            "positive": true,
-            "actual": "2.6%",
-            "prev": "2.7%",
-            "cons": "2.6%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+1.9%",
-            "positive": true,
-            "actual": "+1.9%",
-            "prev": "+1.7%",
-            "cons": "+1.9%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "51.2",
-            "positive": true,
-            "actual": "51.2",
-            "prev": "50.8",
-            "cons": "51.0",
-            "impact": "Private sector business activity."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+0.8%",
-            "positive": true,
-            "actual": "+0.8%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "4.8%",
-            "positive": true,
-            "actual": "4.8%",
-            "prev": "4.8%",
-            "cons": "4.8%",
-            "impact": "Official jobless rate."
+            "positive": true
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.5%",
-            "positive": true,
-            "actual": "3.5%",
-            "prev": "3.7%",
-            "cons": "3.5%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "+21.0K",
-            "positive": true,
-            "actual": "+21.0K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": true
           }
         ]
       },
@@ -3936,51 +3378,31 @@
           {
             "label": "CPI YOY",
             "value": "2.4%",
-            "positive": true,
-            "actual": "2.4%",
-            "prev": "2.5%",
-            "cons": "2.4%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "+1.35%",
-            "positive": true,
-            "actual": "+1.35%",
-            "prev": "+1.25%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "4.40%",
-            "positive": true,
-            "actual": "4.40%",
-            "prev": "4.37%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "4.8%",
-            "positive": true,
-            "actual": "4.8%",
-            "prev": "4.8%",
-            "cons": "4.8%",
-            "impact": "Labor slack indicator."
+            "positive": true
           }
         ]
       },
@@ -4041,26 +3463,6 @@
       "cpiYoyPct": 2.0,
       "realYield2yPct": 1.36,
       "unempPct": 6.5,
-      "impliedPath": [
-        {
-          "meeting": "Jan BOC",
-          "pricing": "+25 bps (85%)",
-          "impliedRate": "2.75%",
-          "bps": 25
-        },
-        {
-          "meeting": "Mar BOC",
-          "pricing": "+25 bps (85%)",
-          "impliedRate": "3.00%",
-          "bps": 25
-        },
-        {
-          "meeting": "Apr BOC",
-          "pricing": "+25 bps (85%)",
-          "impliedRate": "3.25%",
-          "bps": 25
-        }
-      ],
       "ratePricing1Y": {
         "currentRate": 2.5,
         "implied1YRate": 3.5,
@@ -4386,7 +3788,7 @@
             }
           }
         ],
-        "shiftNote": "1Y OIS curve shifted -7 bps over the past 3 weeks based on 2Y yield (3.36%) vs policy rate (2.50%)."
+        "shiftNote": "1Y OIS curve shifted -7 bps over the past 3 weeks."
       },
       "policyHistorySeries": [
         {
@@ -4529,87 +3931,51 @@
           {
             "label": "HEADLINE CPI YOY",
             "value": "2.0%",
-            "positive": true,
-            "actual": "2.0%",
-            "prev": "2.1%",
-            "cons": "2.0%",
-            "impact": "Official annual inflation reading."
+            "positive": true
           },
           {
             "label": "CORE CPI YOY",
             "value": "2.2%",
-            "positive": true,
-            "actual": "2.2%",
-            "prev": "2.3%",
-            "cons": "2.2%",
-            "impact": "Underlying core price trend."
+            "positive": true
           },
           {
             "label": "PPI INPUT YOY",
             "value": "+1.5%",
-            "positive": true,
-            "actual": "+1.5%",
-            "prev": "+1.3%",
-            "cons": "+1.5%",
-            "impact": "Factory gate price pressure."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "COMPOSITE PMI",
             "value": "51.2",
-            "positive": true,
-            "actual": "51.2",
-            "prev": "50.8",
-            "cons": "51.0",
-            "impact": "Private sector business activity."
+            "positive": true
           },
           {
             "label": "INDUSTRIAL PROD YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Official industrial output trend."
+            "positive": true
           },
           {
             "label": "RETAIL SALES YOY",
             "value": "+0.8%",
-            "positive": true,
-            "actual": "+0.8%",
-            "prev": "+0.4%",
-            "cons": "+0.5%",
-            "impact": "Household consumption momentum."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT RATE",
             "value": "6.5%",
-            "positive": false,
-            "actual": "6.5%",
-            "prev": "6.5%",
-            "cons": "6.5%",
-            "impact": "Official jobless rate."
+            "positive": false
           },
           {
             "label": "WAGE GROWTH YOY",
             "value": "3.1%",
-            "positive": true,
-            "actual": "3.1%",
-            "prev": "3.3%",
-            "cons": "3.1%",
-            "impact": "Nominal wage pressure."
+            "positive": true
           },
           {
             "label": "EMPLOYMENT CHANGE",
             "value": "-4.2K",
-            "positive": false,
-            "actual": "-4.2K",
-            "prev": "+16.5K",
-            "cons": "+18.0K",
-            "impact": "Net monthly job creation."
+            "positive": false
           }
         ]
       },
@@ -4618,51 +3984,31 @@
           {
             "label": "CPI YOY",
             "value": "2.0%",
-            "positive": true,
-            "actual": "2.0%",
-            "prev": "2.1%",
-            "cons": "2.0%",
-            "impact": "Headline CPI vs central bank goal."
+            "positive": true
           },
           {
             "label": "REAL POLICY RATE",
             "value": "+0.50%",
-            "positive": true,
-            "actual": "+0.50%",
-            "prev": "+0.40%",
-            "cons": "N/A",
-            "impact": "Inflation-adjusted policy rate."
+            "positive": true
           }
         ],
         "growth": [
           {
             "label": "IND. PRODUCTION YOY",
             "value": "+0.5%",
-            "positive": true,
-            "actual": "+0.5%",
-            "prev": "+0.3%",
-            "cons": "+0.5%",
-            "impact": "Industrial trend."
+            "positive": true
           },
           {
             "label": "10Y SOVEREIGN YIELD",
             "value": "3.75%",
-            "positive": true,
-            "actual": "3.75%",
-            "prev": "3.72%",
-            "cons": "N/A",
-            "impact": "Long-end sovereign benchmark."
+            "positive": true
           }
         ],
         "labor": [
           {
             "label": "UNEMPLOYMENT",
             "value": "6.5%",
-            "positive": false,
-            "actual": "6.5%",
-            "prev": "6.5%",
-            "cons": "6.5%",
-            "impact": "Labor slack indicator."
+            "positive": false
           }
         ]
       },
@@ -4728,7 +4074,6 @@
   },
   "scoreHistory30d": {
     "USD": [
-      74,
       75,
       76,
       77,
@@ -4757,10 +4102,10 @@
       75,
       76,
       77,
+      78,
       78
     ],
     "EUR": [
-      43,
       44,
       45,
       46,
@@ -4789,10 +4134,10 @@
       44,
       45,
       46,
+      47,
       47
     ],
     "GBP": [
-      66,
       67,
       68,
       69,
@@ -4821,10 +4166,10 @@
       67,
       68,
       69,
+      70,
       70
     ],
     "JPY": [
-      29,
       30,
       31,
       32,
@@ -4853,10 +4198,10 @@
       30,
       31,
       32,
+      33,
       33
     ],
     "CHF": [
-      46,
       47,
       48,
       49,
@@ -4885,10 +4230,10 @@
       47,
       48,
       49,
+      50,
       50
     ],
     "AUD": [
-      55,
       56,
       57,
       58,
@@ -4917,10 +4262,10 @@
       56,
       57,
       58,
+      59,
       59
     ],
     "NZD": [
-      53,
       54,
       55,
       56,
@@ -4949,10 +4294,10 @@
       54,
       55,
       56,
+      57,
       57
     ],
     "CAD": [
-      57,
       58,
       59,
       60,
@@ -4981,6 +4326,7 @@
       58,
       59,
       60,
+      61,
       61
     ]
   },
@@ -5568,6 +4914,15 @@
   ],
   "runHistory": [
     {
+      "timestamp": "2026-12-08T21:04:11.164758+00:00",
+      "regime": "CAUTIOUS",
+      "riskOffIntensity": 50,
+      "vix": 20.4,
+      "wtiOil": 79.8,
+      "sp500": 5884.5,
+      "storyCount": 50
+    },
+    {
       "timestamp": "2026-12-08T19:25:10.768256+00:00",
       "regime": "CAUTIOUS",
       "riskOffIntensity": 50,
@@ -5580,14 +4935,80 @@
   "storyCount": 50,
   "stories": [
     {
-      "title": "Federal Reserve Approves First Bancorp Acquisition of First Carolina Bancshares - FF News",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSExTaXhMT2hYMzdBajloZWRZczg3MFRXaGRBUXFVdG5DWVBNMHJmbDJpNUR6UXZybHdrdHJJZWtJdmw4NVJMT2oxVkhONFVwenBYU0xiS3phZFZBNXhGalU1Z3hDdmhwMlpGX0d2eEF1MUZPd0puR1Z4RGEwQ1BaX20tMlg5REJUWllzdzcwU1FVa0J5aHlTc0I3NXpDbWJOTmRoSUVWS0c?oc=5",
+      "title": "RBNZ preview: 25bp hike with a cautious guidance",
+      "url": "https://think.ing.com/articles/rbnz-preview-25bp-hike-with-a-cautious-guidance/",
       "sources": [
-        "Google News Central Banks & Statements"
+        "ING Think FX & Macro"
       ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T19:16:32+00:00",
-      "timeAgo": "8m ago",
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109679+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "ASIA/PACIFIC: The Reserve Bank of New Zealand is likely to hike rates to 3.0% on 9 December and should leave the door open for more tightening. However, we see some downside risks for NZD as new rate projections should fall short of matching market pricing. We still forecast one last hike in 1Q27, and a recovery in NZD/USD throughout next year",
+      "takeaway": "ASIA/PACIFIC: The Reserve Bank of New Zealand is likely to hike rates to 3.0% on 9 December and should leave the door open for more tightening. However, we see some downside risks for NZD as new rate projections should fall short of matching market pricing. We still forecast one last hike in 1Q27, and a recovery in NZD",
+      "keyTakeaways": [
+        "Headline Breakdown: ASIA/PACIFIC: The Reserve Bank of New Zealand is likely to hike rates to 3.0% on 9 December and should leave the door open for more tightening. However, we see some downside risks for NZD as new rate projections should fall short of matchin",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, NZD via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Rates Spark: France shines as broader sentiment remains jittery",
+      "url": "https://think.ing.com/articles/rates-spark-france-shines-as-broader-sentiment-remains-jittery/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109633+00:00",
+      "timeAgo": "1m ago",
+      "category": "POLICY",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        },
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jitters over AI and reverberations from a weak US jobs report keep rates suppressed. The 10-year OAT–Bund spread narrows to 125bp as David Lisnard gains in the polls. Hopes for a 2027 budget deal and a pause in French bond issuance offer near-term support",
+      "takeaway": "Jitters over AI and reverberations from a weak US jobs report keep rates suppressed. The 10-year OAT–Bund spread narrows to 125bp as David Lisnard gains in the polls. Hopes for a 2027 budget deal and a pause in French bond issuance offer near-term support",
+      "keyTakeaways": [
+        "Headline Breakdown: Jitters over AI and reverberations from a weak US jobs report keep rates suppressed. The 10-year OAT–Bund spread narrows to 125bp as David Lisnard gains in the polls. Hopes for a 2027 budget deal and a pause in French bond issuance offer ne",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, EUR, CHF via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Our 2026 pharma report card: more hits than misses",
+      "url": "https://think.ing.com/articles/our-2026-pharma-report-card-more-hits-than-misses-hold-for-visual-anna/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109590+00:00",
+      "timeAgo": "1m ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5597,11 +5018,409 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Federal Reserve Approves First Bancorp Acquisition of First Carolina Bancshares&nbsp;&nbsp;FF News",
-      "takeaway": "Federal Reserve Approves First Bancorp Acquisition of First Carolina Bancshares&nbsp;&nbsp;FF News",
+      "summaryEn": "At the start of 2026, we published our pharmaceutical outlook, taking inspiration from The Beatles' White Album. Now, as the year draws to a close, it's time to revisit our predictions: which topped the charts, which missed a beat and which are still waiting for their moment in the spotlight?",
+      "takeaway": "At the start of 2026, we published our pharmaceutical outlook, taking inspiration from The Beatles' White Album. Now, as the year draws to a close, it's time to revisit our predictions: which topped the charts, which missed a beat and which are still waiting for their moment in the spotlight?",
       "keyTakeaways": [
-        "Headline Breakdown: Federal Reserve Approves First Bancorp Acquisition of First Carolina Bancshares&nbsp;&nbsp;FF News",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Central Banks & Statements.",
+        "Headline Breakdown: At the start of 2026, we published our pharmaceutical outlook, taking inspiration from The Beatles' White Album. Now, as the year draws to a close, it's time to revisit our predictions: which topped the charts, which missed a beat and which",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "German resilience story takes a hard hit in October",
+      "url": "https://think.ing.com/snaps/german-industrial-production-oct26/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109540+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "EUROPE: The sharp drop in industrial production in October weakens the narrative of German economic resilience. The rebound seen in the last few months is losing steam again",
+      "takeaway": "EUROPE: The sharp drop in industrial production in October weakens the narrative of German economic resilience. The rebound seen in the last few months is losing steam again",
+      "keyTakeaways": [
+        "Headline Breakdown: EUROPE: The sharp drop in industrial production in October weakens the narrative of German economic resilience. The rebound seen in the last few months is losing steam again",
+        "Direct Currency Impact: EUR (BEARISH) — affects EUR via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "FX Daily: Antipodean activity before the Fed",
+      "url": "https://think.ing.com/articles/fx-daily-antipodean-activity-before-the-fed/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109487+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        },
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "USD still has some room for a small recovery before tomorrow’s FOMC, in our view. Meanwhile, focus is on antipodean central banks. In Australia, the RBA kept rates on hold and AUD dropped on dovish hints. Overnight, we should see a hike in New Zealand, but new rate projections may fail to meet hawkish pricing and weigh on NZD",
+      "takeaway": "USD still has some room for a small recovery before tomorrow’s FOMC, in our view. Meanwhile, focus is on antipodean central banks. In Australia, the RBA kept rates on hold and AUD dropped on dovish hints. Overnight, we should see a hike in New Zealand, but new rate projections may fail to meet hawkish pricing and weigh",
+      "keyTakeaways": [
+        "Headline Breakdown: USD still has some room for a small recovery before tomorrow’s FOMC, in our view. Meanwhile, focus is on antipodean central banks. In Australia, the RBA kept rates on hold and AUD dropped on dovish hints. Overnight, we should see a hike in ",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, AUD, NZD via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Czech retail sales begin to lose steam",
+      "url": "https://think.ing.com/snaps/czech-retails-sales-ease-off-the-gas/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109439+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "CENTRAL AND EASTERN EUROPE: Retail sales came in below expectations in October, as annual growth eased below its longer-term average. Robust real wage gains will still support spending for some time, yet we see a slowdown next year as wage gains become less pronounced. The 4% base rate should be sufficient while waiting for price pressures to ease",
+      "takeaway": "CENTRAL AND EASTERN EUROPE: Retail sales came in below expectations in October, as annual growth eased below its longer-term average. Robust real wage gains will still support spending for some time, yet we see a slowdown next year as wage gains become less pronounced. The 4% base rate should be sufficient while waitin",
+      "keyTakeaways": [
+        "Headline Breakdown: CENTRAL AND EASTERN EUROPE: Retail sales came in below expectations in October, as annual growth eased below its longer-term average. Robust real wage gains will still support spending for some time, yet we see a slowdown next year as wage ",
+        "Direct Currency Impact: EUR (BEARISH) — affects EUR via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "The curious case of Hungary’s missing second-round inflation effects",
+      "url": "https://think.ing.com/snaps/the-curious-case-of-hungarys-missing-second-round-inflation-effects/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109380+00:00",
+      "timeAgo": "1m ago",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "CENTRAL AND EASTERN EUROPE: November inflation came as no surprise, driven by policy measures and seasonality. Fuel prices fell more than expected, but caution is still warranted. The cat of second-round inflation effects is still in Schrödinger's box. The early-2027 repricing cycle may finally reveal whether it's alive or dead",
+      "takeaway": "CENTRAL AND EASTERN EUROPE: November inflation came as no surprise, driven by policy measures and seasonality. Fuel prices fell more than expected, but caution is still warranted. The cat of second-round inflation effects is still in Schrödinger's box. The early-2027 repricing cycle may finally reveal whether it's aliv",
+      "keyTakeaways": [
+        "Headline Breakdown: CENTRAL AND EASTERN EUROPE: November inflation came as no surprise, driven by policy measures and seasonality. Fuel prices fell more than expected, but caution is still warranted. The cat of second-round inflation effects is still in Schröd",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, EUR via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Historic day in German politics as the AfD wins premiership in Saxony-Anhalt",
+      "url": "https://think.ing.com/articles/historic-day-in-german-politics-as-the-afd-wins-premiership-in-saxony-anhalt/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109333+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "EUROPE: Germany's first AfD state premier will pile further pressure on the federal government, potentially hastening a make-or-break moment",
+      "takeaway": "EUROPE: Germany's first AfD state premier will pile further pressure on the federal government, potentially hastening a make-or-break moment",
+      "keyTakeaways": [
+        "Headline Breakdown: EUROPE: Germany's first AfD state premier will pile further pressure on the federal government, potentially hastening a make-or-break moment",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, EUR via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Bank of Canada to hike again despite muted inflation",
+      "url": "https://think.ing.com/articles/bank-of-canada-to-hike-again-despite-muted-inflation/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109286+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NORTH AMERICA: We expect another rate hike in Canada on 9 December, in line with consensus and market pricing. While inflation hasn't picked up, we think the BoC is keen to go ahead with some insurance tightening as growth holds up. We expect some stabilisation in USD/CAD, although a decisive move lower may need to wait until 2Q27",
+      "takeaway": "NORTH AMERICA: We expect another rate hike in Canada on 9 December, in line with consensus and market pricing. While inflation hasn't picked up, we think the BoC is keen to go ahead with some insurance tightening as growth holds up. We expect some stabilisation in USD/CAD, although a decisive move lower may need to wai",
+      "keyTakeaways": [
+        "Headline Breakdown: NORTH AMERICA: We expect another rate hike in Canada on 9 December, in line with consensus and market pricing. While inflation hasn't picked up, we think the BoC is keen to go ahead with some insurance tightening as growth holds up. We expe",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, CAD via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Rates Spark: Dot dot dot",
+      "url": "https://think.ing.com/articles/rates-spark-fed-is-next/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "source": "ING Think FX & Macro",
+      "publishedAt": "2026-12-08T21:04:14.109208+00:00",
+      "timeAgo": "1m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Fed to hike by 25bp, and add a 'hike dot' to the profile for 2027. Adding two hike dots would be big, causing a bond-bearish market reaction. It could also infer a poor CPI report to come on Thursday. And if there is no hike dot added for 2027, then expect a bullish reaction as a good CPI report can then be anticipated. It's all about the dots (perhaps the last)!",
+      "takeaway": "The Fed to hike by 25bp, and add a 'hike dot' to the profile for 2027. Adding two hike dots would be big, causing a bond-bearish market reaction. It could also infer a poor CPI report to come on Thursday. And if there is no hike dot added for 2027, then expect a bullish reaction as a good CPI report can then be anticip",
+      "keyTakeaways": [
+        "Headline Breakdown: The Fed to hike by 25bp, and add a 'hike dot' to the profile for 2027. Adding two hike dots would be big, causing a bond-bearish market reaction. It could also infer a poor CPI report to come on Thursday. And if there is no hike dot added f",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via ING Think FX & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision - PBS",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObWVXc3J1eTZPWFp3NlNBbFRVS1dRZkJOUy1RUkw1dlpMU3paWDNwcW53WGNwX29TN29QR2lFaF9adDUtU3A3bEp3MGl6bTc2LU1YWXR4MmY4U0VJT3RnRlBBOWp3MFNaOWdpU1luTlBHR1lLQ0owcmNIMGFVM0M0THNwbmxUMURfYlpYNDI1SC02Vm1PSVhsRmI4OHNEanFFakNWXy1kNm9nY0MzdGlYTGlIR25mWld4R0h0dEFCOTDSAcYBQVVfeXFMTTREZThJS0JBd3hRVElpOGVoVEctTGc5VFoteGxxdmYzaHVVTzF0WHFxVFEtdGh1eTVYeHZuQkxfaU1wLUJnc1N2Rzk4czJpWlcyemJKTi1qSzY2cnljcjgxdHdwUFJNeTZKNlBpMDBJMFdMV1N2VzYxZmkxNzhJNDBqQUhfZ21rRERjRWtIYVdrcDQ4cEVRdnJ5dTM5aGNHdGtOeXYyQ3ZlZnlDLWZKb3poNnQ3OTNQQUoxZTlTVDVRVFNmNXNn?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Geopolitics & Oil",
+      "publishedAt": "2026-12-08T20:47:32+00:00",
+      "timeAgo": "16m ago",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision&nbsp;&nbsp;PBS",
+      "takeaway": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision&nbsp;&nbsp;PBS",
+      "keyTakeaways": [
+        "Headline Breakdown: WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision&nbsp;&nbsp;PBS",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Gold's CPI-day rallies rarely lasted this year - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeEEtQUNFRGZMZ0JWV2pLWHpuaEZHRmRtR2VHNlRlWmlYeTVlMzdoODRGMno0TE9maExXM2VCUDNQa29rZkF4TFNEMXJWMzBqcUZqcHlWNV9uOFY0UzItaHNqbGtHako0Y3REb3dJeHJqemNhS1F5amlyclFsQUNMejVTOWRwRlpZMjNBRFJrR0NYN1VLV2lZ?oc=5",
+      "sources": [
+        "Google News Trading Economics & Macro"
+      ],
+      "source": "Google News Trading Economics & Macro",
+      "publishedAt": "2026-12-08T20:39:56+00:00",
+      "timeAgo": "24m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold's CPI-day rallies rarely lasted this year&nbsp;&nbsp;FXStreet",
+      "takeaway": "Gold's CPI-day rallies rarely lasted this year&nbsp;&nbsp;FXStreet",
+      "keyTakeaways": [
+        "Headline Breakdown: Gold's CPI-day rallies rarely lasted this year&nbsp;&nbsp;FXStreet",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Trading Economics & Macro.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Nearly 2 years after Trump's tariffs, what happened to car prices? - Fort Worth Star-Telegram",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBXR0c5cFkwbWgxWC1KTWRWY3RXN2lkSnpjZmV4R2FsNmE2YmZpOFplUmJGUnVwNld4TWdqbVFFWEFjQm1HWkFUMUZ2NTdzcGFwYm9yMnQ5TVRJMkxGUU1ZcmpGOWpQRlhsei1mU0k3Y0xyUk0?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Geopolitics & Oil",
+      "publishedAt": "2026-12-08T20:29:00+00:00",
+      "timeAgo": "35m ago",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Nearly 2 years after Trump's tariffs, what happened to car prices?&nbsp;&nbsp;Fort Worth Star-Telegram",
+      "takeaway": "Nearly 2 years after Trump's tariffs, what happened to car prices?&nbsp;&nbsp;Fort Worth Star-Telegram",
+      "keyTakeaways": [
+        "Headline Breakdown: Nearly 2 years after Trump's tariffs, what happened to car prices?&nbsp;&nbsp;Fort Worth Star-Telegram",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "ECB Vice President Vujčic urges sound policies as fringe parties gain - Euronews.com",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNc2lqSk9JOTgzMjkxUzloT2dvQ3YxSnRSaTN0RDZLMno5a29zMDk1QUhMQ1FkZDdLTWxmQWpCZGdxcFYwZEJCX2RRd1dkM0FPZ1NnaVl1TWJsVDEwQ0JwcGczTnNnSEhNNnRScUZhV2ZwZWpKdFNSeDdKbWlrUzRtT2JQajItdDE0Zk0xYkg3UTJkOEpQZVV5UmU4SVQwcDAta0ZjQXNvZEZGUTFjZGhnX25SMVhPeGVfaGxUbVJ2NHdVbEts?oc=5",
+      "sources": [
+        "Google News Central Banks & Statements"
+      ],
+      "source": "Google News Central Banks & Statements",
+      "publishedAt": "2026-12-08T20:10:59+00:00",
+      "timeAgo": "53m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "ECB Vice President Vujčic urges sound policies as fringe parties gain&nbsp;&nbsp;Euronews.com",
+      "takeaway": "ECB Vice President Vujčic urges sound policies as fringe parties gain&nbsp;&nbsp;Euronews.com",
+      "keyTakeaways": [
+        "Headline Breakdown: ECB Vice President Vujčic urges sound policies as fringe parties gain&nbsp;&nbsp;Euronews.com",
+        "Direct Currency Impact: EUR (BEARISH) — affects EUR via Google News Central Banks & Statements.",
+        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "ECB’s Measured Rate Increases Appropriate, Vujcic Tells Euronews - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQ1JfNFBmc0duaFROWXIyR2tXNzBJNjhmbW8yUmowcTN0QUh6MXVXeTNBeFptMFQwYjRrdG1KY3E0WGx3NHpPWTZab255YUl3QWJtQ19Ucy1kUmhLSEZpWVpkOVAzazREMEhVbWdwci0xSDJhenVmRjN4ZDNNZ2V4eUhsY19sUC1lUVpMaUhhWnlFT0l2aDZ4aWZFbXJUZmIzQWlPTlU5bWdpUWRuRVpnYWxFaFI?oc=5",
+      "sources": [
+        "Google News Central Banks & Statements"
+      ],
+      "source": "Google News Central Banks & Statements",
+      "publishedAt": "2026-12-08T20:10:00+00:00",
+      "timeAgo": "54m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "ECB’s Measured Rate Increases Appropriate, Vujcic Tells Euronews&nbsp;&nbsp;Bloomberg.com",
+      "takeaway": "ECB’s Measured Rate Increases Appropriate, Vujcic Tells Euronews&nbsp;&nbsp;Bloomberg.com",
+      "keyTakeaways": [
+        "Headline Breakdown: ECB’s Measured Rate Increases Appropriate, Vujcic Tells Euronews&nbsp;&nbsp;Bloomberg.com",
+        "Direct Currency Impact: EUR (BEARISH) — affects EUR via Google News Central Banks & Statements.",
+        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Falling Gas Prices Seen Driving November CPI Down, but Core Inflation Remains Elevated - Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZlhhTHJLR21NQmI0UHhxV1c5cTJkcGRFWnBLQ0VGNC1HWnpCcGpwOWc1RWNEaUJBTlpFVmdjNDVFeWZ2d2ViOG1KWkh5WDVQcnBJbTY0amR5bEozWTRYRDcwbThXenlMWGpjd3pQc294anR1TUtrYTdiNEg1Nlkzbk5mMnNzT3RlbVhTN1k5WEhfUDBwTFY1UzNQVk5iVWxEMzlZNE9xZ01fUEVIRWpEbWR0TTB1NE0z?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Geopolitics & Oil",
+      "publishedAt": "2026-12-08T20:05:15+00:00",
+      "timeAgo": "58m ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Falling Gas Prices Seen Driving November CPI Down, but Core Inflation Remains Elevated&nbsp;&nbsp;Morningstar",
+      "takeaway": "Falling Gas Prices Seen Driving November CPI Down, but Core Inflation Remains Elevated&nbsp;&nbsp;Morningstar",
+      "keyTakeaways": [
+        "Headline Breakdown: Falling Gas Prices Seen Driving November CPI Down, but Core Inflation Remains Elevated&nbsp;&nbsp;Morningstar",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Opinion: 4 reasons inflation may have peaked - MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSUNKOWVGLU5XZXNNbWxXZnVSTi1yMDlHMjIzT3NXMWI1XzM3dUdvVUpLbUhpNmlGU2dGT2Z3bEFEV1FUaDhkVlp1dWVHbmlUR0tVRnNvd1dmcFhOYjV6TEE2b1dJd2tTT0JHOF9ZR3piSkpxYkFiZFYtVTN6ZTJ0STRPZVg4azlqbXc?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Geopolitics & Oil",
+      "publishedAt": "2026-12-08T19:05:00+00:00",
+      "timeAgo": "1h ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Opinion: 4 reasons inflation may have peaked&nbsp;&nbsp;MarketWatch",
+      "takeaway": "Opinion: 4 reasons inflation may have peaked&nbsp;&nbsp;MarketWatch",
+      "keyTakeaways": [
+        "Headline Breakdown: Opinion: 4 reasons inflation may have peaked&nbsp;&nbsp;MarketWatch",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
         "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
         "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
       ]
@@ -5614,7 +5433,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T18:24:27+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "2h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5641,7 +5460,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T18:23:13+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "2h ago",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5669,7 +5488,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T18:19:00+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "2h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5696,7 +5515,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T18:11:00+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "2h ago",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5720,6 +5539,64 @@
       ]
     },
     {
+      "title": "UK cannot intervene in Venezuela's efforts to recover gold at Bank of England - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVW0taDZuR2RMUlBjdm5Cci00NlVzbEZ1bEItNU4waFJRcHlIQ085eDlRTzdILTlqRjNYTTVfU2lFTDBnYnQ2TTcyTTRENXFrTjRVM0JhY0lkejFxT1BUR290V2lhVHlkcDVIVFdzWlBNQkZzWndkMEZoOHlZQ3JoVE16dTRGUEE2bjRPYkp2Ynl6andQNFZ5ODBlMDRfckRUSnRpMTZuRFdqTmk3MEZsYm9YSDRTUQ?oc=5",
+      "sources": [
+        "Google News Central Banks & Statements"
+      ],
+      "source": "Google News Central Banks & Statements",
+      "publishedAt": "2026-12-08T18:02:51+00:00",
+      "timeAgo": "3h ago",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "UK cannot intervene in Venezuela's efforts to recover gold at Bank of England&nbsp;&nbsp;Reuters",
+      "takeaway": "UK cannot intervene in Venezuela's efforts to recover gold at Bank of England&nbsp;&nbsp;Reuters",
+      "keyTakeaways": [
+        "Headline Breakdown: UK cannot intervene in Venezuela's efforts to recover gold at Bank of England&nbsp;&nbsp;Reuters",
+        "Direct Currency Impact: GBP (BULLISH) — affects GBP via Google News Central Banks & Statements.",
+        "Rates & OIS Sensitivity: Watch GBP 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
+      "title": "Bank of England will stop raising rates after December: UBS - Mortgage Professional America",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPR3Bzc3VpSW5XbkFGRXloblFsS1QxbmlrS05uMlhUeDBnMUsxMno5ZU1VR2U0bWw0aHpoTHY2ZjM2X3VZWm5fbVU0bTQwbUFUS2xpMW85czhJb29ycWtRU3JtUjRpVHMwMTJPQ2RicFlnUFZSRGNzMXE1bm9GcFlpa0tTU2hnLUJOcFY5dE1vbHl3LUxFazBKeXlKYkh4eWlaS0pSVlYwbw?oc=5",
+      "sources": [
+        "Google News Central Banks & Statements"
+      ],
+      "source": "Google News Central Banks & Statements",
+      "publishedAt": "2026-12-08T17:48:36+00:00",
+      "timeAgo": "3h ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
+      "takeaway": "Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
+      "keyTakeaways": [
+        "Headline Breakdown: Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, GBP via Google News Central Banks & Statements.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
       "title": "The Criticality of Tracking Tariff Authorities, Not Just Tariffs - ismworld",
       "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNaE1EQmVnaXdZeGlkOWZrTG9Ibk5VVHdXdjQySUJDaXM2dU5OODNDaW8yWkZNRGxMV0xZanlrcXFMQk5XQ0xPZ2FkVGVXaGlLVFRTbFpvNjVyRWpzd09icXNXdmFMRENmaHM0UXh4bnpxZnl6NWdPUnUxdVI5QTE5ZVBOaDZfRk5reW56NjJNbGNodnFxTE5YZ2NtY0hEdDlvZ0R1bTY4LVJTT3Rybk5fY0Y3ZWVxR3k3ZVhfbk9xWGJNaXlMVDB0MlFDUkE0ZDRvOUxTQmVRby1lZno3bVZ3bndnaXRtRWs1ME14enNodVRRX0E2ZnFZTVBXaXhHRE5VSU9xbEQ3QmFUeWlKNEdpc0hxMEdJTk9Ba2NfdGFYaw?oc=5",
       "sources": [
@@ -5727,7 +5604,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T17:46:58+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "3h ago",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5754,7 +5631,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T17:46:09+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "3h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5777,11 +5654,11 @@
       "title": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent - AP News",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRXR2YUp5QlBSUElXcVZGb3hTM3lHUlFuSXdfUFhOMlg5LTNpVkFQTEhCMHJ2MFBvYTM0Q2VLUmxfNVlMY2hUQ0hFclpiSXNHejFqTU04YmU5cXBEMXFDY2tHV0RqX3hXc0NHQ19rMThUUXFmUUZiUmlGMVZfN2xGaUdId0ZXZ3JZeEVhYmhyR05UZ0xfMGc?oc=5",
       "sources": [
-        "Google News Geopolitics & Oil"
+        "Google News Central Banks & Statements"
       ],
-      "source": "Google News Geopolitics & Oil",
+      "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T17:44:00+00:00",
-      "timeAgo": "1h ago",
+      "timeAgo": "3h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5795,38 +5672,7 @@
       "takeaway": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent&nbsp;&nbsp;AP News",
       "keyTakeaways": [
         "Headline Breakdown: Fed interest rate hike anticipated with inflation remaining stubbornly persistent&nbsp;&nbsp;AP News",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Bank of England will stop raising rates after December: UBS - Mortgage Professional America",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPR3Bzc3VpSW5XbkFGRXloblFsS1QxbmlrS05uMlhUeDBnMUsxMno5ZU1VR2U0bWw0aHpoTHY2ZjM2X3VZWm5fbVU0bTQwbUFUS2xpMW85czhJb29ycWtRU3JtUjRpVHMwMTJPQ2RicFlnUFZSRGNzMXE1bm9GcFlpa0tTU2hnLUJOcFY5dE1vbHl3LUxFazBKeXlKYkh4eWlaS0pSVlYwbw?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T17:42:18+00:00",
-      "timeAgo": "1h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
-      "takeaway": "Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
-      "keyTakeaways": [
-        "Headline Breakdown: Bank of England will stop raising rates after December: UBS&nbsp;&nbsp;Mortgage Professional America",
-        "Direct Currency Impact: USD (BULLISH) — affects USD, GBP via Google News Central Banks & Statements.",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Central Banks & Statements.",
         "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
         "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
       ]
@@ -5839,7 +5685,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T16:59:28+00:00",
-      "timeAgo": "2h ago",
+      "timeAgo": "4h ago",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5866,7 +5712,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T16:59:22+00:00",
-      "timeAgo": "2h ago",
+      "timeAgo": "4h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5893,7 +5739,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T16:30:00+00:00",
-      "timeAgo": "2h ago",
+      "timeAgo": "4h ago",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BEARISH",
@@ -5916,12 +5762,11 @@
       "title": "Will the Bank of England Keep Raising Interest Rates Next Year? - Morningstar",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNclE4d1dhbFdLVFo2bkFqUmMzamdmaXdrUDQwNVRDUkpaRXR6Wmtuc1dZTkk5MW1aNUdsNENkWUEzOHdMekZGQlYyMXBqeWE2U1hBSjEtWUdTdWQ2UXVjckdDM3NVSFZJUVlobkl4Q1ZMeTZLS1VOX2hmaU0xSE1RbFZteGlVY3NWb1NtaU9iZzBPYjdZREczcERyRU1rQTU4?oc=5",
       "sources": [
-        "Google News Central Banks & Statements",
-        "Google News Geopolitics & Oil"
+        "Google News Central Banks & Statements"
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T16:24:52+00:00",
-      "timeAgo": "3h ago",
+      "timeAgo": "4h ago",
       "category": "CENTRAL BANKS",
       "currency": "GBP",
       "dir": "BULLISH",
@@ -5948,7 +5793,7 @@
       ],
       "source": "CNBC Economy & Central Banks",
       "publishedAt": "2026-12-08T16:05:05+00:00",
-      "timeAgo": "3h ago",
+      "timeAgo": "4h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5975,7 +5820,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T15:39:37+00:00",
-      "timeAgo": "3h ago",
+      "timeAgo": "5h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5995,6 +5840,33 @@
       ]
     },
     {
+      "title": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs - The Toy Association",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNS0xrRURPSUM2RkFySVhqZjdBcTRUamZHNDlYc3VETi0ta2UzcHhOaDhSRnAxbklKb1BuVl9zWXhUc0RNcURQeGtkRmRrdlJ0dnh5WnhxUWhGVWRqTG5NRzN4WEJSS3JNNmpLLV9Mc21GQklkUl9JeUpOVmZFaTM1c2E3dkxQYWE3eWRwaVlhRVhwb2xxZ2pfdXlzaElBdnoyTllXcUlnb29qZDBrZmJaeC0zSlZHUVc2a2Izbk00ZnFmdVY4bktJNEJVMEE0VThrNXpFclF5OA?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Geopolitics & Oil",
+      "publishedAt": "2026-12-08T15:19:37+00:00",
+      "timeAgo": "5h ago",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
+      "takeaway": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
+      "keyTakeaways": [
+        "Headline Breakdown: USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
+        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
       "title": "EUR/CHF forecast: SNB-ECB divergence tilts the odds towards the euro | Technical Tuesday - FOREX.com",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQQXpMV1BBOTNzM3dUaURGdHFfT3psMzFVQXI3QjhVbFVnOUZ0eEpZU0NSY2RTSlR3V1NjQWZYTHBySUtLOGo1TUpTUmI0VF9KanoyVEJ1OWZPaTVZbU8xZXNHVHNQQjhrbE5qZHBDSXBQTGFoMVVGeXFjeE9XUERmR2ZwNzJPSmNOYV9SQXNYYjNVTTVWeHlESXh1aGlBOERXZnloSUFVYUxRRXFUVm9TOGFNVllZZHozVlJGYm5ydloxaFRqc2NubUhYUGpudzlMOEdmVVlGVV8?oc=5",
       "sources": [
@@ -6002,7 +5874,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T14:15:33+00:00",
-      "timeAgo": "5h ago",
+      "timeAgo": "6h ago",
       "category": "GEOPOLITICS",
       "currency": "EUR",
       "dir": "BEARISH",
@@ -6037,7 +5909,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T14:06:58+00:00",
-      "timeAgo": "5h ago",
+      "timeAgo": "6h ago",
       "category": "GEOPOLITICS",
       "currency": "CAD",
       "dir": "BEARISH",
@@ -6057,33 +5929,6 @@
       ]
     },
     {
-      "title": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs - The Toy Association",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNS0xrRURPSUM2RkFySVhqZjdBcTRUamZHNDlYc3VETi0ta2UzcHhOaDhSRnAxbklKb1BuVl9zWXhUc0RNcURQeGtkRmRrdlJ0dnh5WnhxUWhGVWRqTG5NRzN4WEJSS3JNNmpLLV9Mc21GQklkUl9JeUpOVmZFaTM1c2E3dkxQYWE3eWRwaVlhRVhwb2xxZ2pfdXlzaElBdnoyTllXcUlnb29qZDBrZmJaeC0zSlZHUVc2a2Izbk00ZnFmdVY4bktJNEJVMEE0VThrNXpFclF5OA?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Geopolitics & Oil",
-      "publishedAt": "2026-12-08T13:52:03+00:00",
-      "timeAgo": "5h ago",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
-      "takeaway": "USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
-      "keyTakeaways": [
-        "Headline Breakdown: USTR Proposes Additional Section 301 Tariffs; Toys & Playing Cards Not Subject to Additional Tariffs&nbsp;&nbsp;The Toy Association",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "What holiday hiring is telling us about inflation - ADP Research",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemNLT1VuNDk0cTFnd2xpTTFSWHpMeV9qQnFzWWlQZDdESXd4c19LMmdRRGU0LTJWb2J6RmowcFBNd25UeGtKTVBuMVRUMTZ4ZEFDRVo0eF8wTlM3NnZsdGg5cXlKZEYyZ3pCTjByYTV2N2RIRFdXQU1vWDNpeWplOV9RZlctdFY3UG5nalE2bzRqdDlNQm9pTlhTSQ?oc=5",
       "sources": [
@@ -6091,7 +5936,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T13:15:24+00:00",
-      "timeAgo": "6h ago",
+      "timeAgo": "7h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -6111,33 +5956,6 @@
       ]
     },
     {
-      "title": "Bank of Canada to Hike as Inflation Fears Linger. Here’s Your Decision Guide - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU0xJblJRV1ZwTGJGN2V6eDZIWEhNODRWRS1YVU05VW9rWVFuc1FJVUcxem1tR2dPdUpmalVVOGkzdzVfM21mdy05LTIydFBCWWY4RWJjb0QtSENFRzhKRFBYNzhIY0JYNzFSNkcxM0VydHYxNWRxNUlXckdHaEl3ekI1UEtFZWcybi1MLUlidWxlUzh5VXFENHAwUjQ4bGNQNDVVaTZZbDBSc2E4bkFmZ1pkNWFmWDF5VmtyMXpibTBFZw?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T13:00:59+00:00",
-      "timeAgo": "6h ago",
-      "category": "POLICY",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of Canada to Hike as Inflation Fears Linger. Here’s Your Decision Guide&nbsp;&nbsp;Bloomberg.com",
-      "takeaway": "Bank of Canada to Hike as Inflation Fears Linger. Here’s Your Decision Guide&nbsp;&nbsp;Bloomberg.com",
-      "keyTakeaways": [
-        "Headline Breakdown: Bank of Canada to Hike as Inflation Fears Linger. Here’s Your Decision Guide&nbsp;&nbsp;Bloomberg.com",
-        "Direct Currency Impact: CAD (BULLISH) — affects CAD via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch CAD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "COMMENTARY: China's crude oil imports roar in November, but may whimper by January - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaGdkRmVmMUlmdnNCUkNqVUdiQzVsTGRDVjNHak1PNzVIUW9sUFhIUTZGWmszTlVuYnpnWkZNblNZVmxoamdpY1hEZFY1eEJsUVE2TXZQb0FjdUgxc3drbXRmdFFsMGJaUFUxNFlIc3B3S3dtMzhndTl6X2pqXy1FZURwbHpZWXVKS0I5bVlYcFY5V3hjbnBhcGVDb1YtZmNzcFlLaWs4ZXZfbUJIYVlBd0NSOEttbGRaTFRlX0x1UkZCSzFBMmU5S2FB?oc=5",
       "sources": [
@@ -6145,7 +5963,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T13:00:44+00:00",
-      "timeAgo": "6h ago",
+      "timeAgo": "8h ago",
       "category": "GEOPOLITICS",
       "currency": "AUD",
       "dir": "BEARISH",
@@ -6169,60 +5987,6 @@
       ]
     },
     {
-      "title": "Opinion | Can Becerra and the Legislature really deliver affordability and curb inflation? - CalMatters",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQzlNWDcxek93X3libERRLUhzOEZ0cTZXSEZhc3VBSkcwSUk4Q3VxR3hFU01mRkMzWmJJdFQ4eDJEaXNSbUc2c1luelNDbG1WNDYydU5uazF1WDh2dzB4TmVDT0IzMEZTZ01IMzhremdWVWVGWm5rT2pqVjJjNXlYa3ZJM0t0am56a0NKN1Y3Z2diMXJ6cG5hN0VR?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Geopolitics & Oil",
-      "publishedAt": "2026-12-08T13:00:00+00:00",
-      "timeAgo": "6h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Opinion | Can Becerra and the Legislature really deliver affordability and curb inflation?&nbsp;&nbsp;CalMatters",
-      "takeaway": "Opinion | Can Becerra and the Legislature really deliver affordability and curb inflation?&nbsp;&nbsp;CalMatters",
-      "keyTakeaways": [
-        "Headline Breakdown: Opinion | Can Becerra and the Legislature really deliver affordability and curb inflation?&nbsp;&nbsp;CalMatters",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "The Federal Reserve could be the stock market's next big problem - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRU1nUUVpV0FYa0ZSYVYtZWtzdmViR1RncjZGNERzbE9sYkhzVi10cnJmcGNiSFhBNVpIQlpleG5semhnc2pZV3I1SEtfbU9GbTE0TXVzVFZid25JVGN1M3RGLU91N3dWMVVXNTNWLXZOeEhUV3lTNHRXSmwzSTZjZi1VQ05LWEV5NHhJdnh4Q1owRkhFNDN2N0lDSGFNVTN4TGdqckp2a293NFQzZHFxbXlCRG5pOGRERDJ5Sg?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T12:56:42+00:00",
-      "timeAgo": "6h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Federal Reserve could be the stock market's next big problem&nbsp;&nbsp;Yahoo Finance",
-      "takeaway": "The Federal Reserve could be the stock market's next big problem&nbsp;&nbsp;Yahoo Finance",
-      "keyTakeaways": [
-        "Headline Breakdown: The Federal Reserve could be the stock market's next big problem&nbsp;&nbsp;Yahoo Finance",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONjdNV25jVGVlRlBVeWwxVnNwN2dsdGU0WENZRHBYTmpPMl9ueUtKUC1Ob0xKaTNDemlzYW9RRnJ6cEI0YlFJMUp4TGZWS3ZBTHoxMVktaEVmcDhKWXE4TzFrY3lZZExqenJac09mYmtsUjcxeDhWeF96Umtaekppdl9adnl3S0dXT1M4eHJzNHJiay1iT3E5VjJhUk1obV9Ja2NVajZGNDc?oc=5",
       "sources": [
@@ -6230,7 +5994,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T12:44:47+00:00",
-      "timeAgo": "6h ago",
+      "timeAgo": "8h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -6250,6 +6014,38 @@
       ]
     },
     {
+      "title": "Can the ECB and Federal Reserve tame inflation without hurting economic growth? - DW.com",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeWRUN2FMeUJUenNWMl92NkFJaGZwLWZIdU94U2VjSlV6MGRFcGllQlkwdnBhTVFkVFBtekZzdUo0V1VFdC1JdlJ5dDhPZS1XSEpJZ3AzRzhGY1ZhOVIwckJWUmVuTXJfY2Q2WkdVSF96Yk1fZWdDYUtBM2pWTVZLWmNfM0ZtWEdGdEk3WGRZNkFYazFYRzN5VWxTUdIBmwFBVV95cUxPS0ppMHQ0cEtfODBNRGdMbVpVbkRlTWdKVEhxZHNyeG5fcDlhSWRoZndteFNOTV9hVUZPeGlJYzdnSGdlZEFZLVB4YUllb09GWWg3OWloX3I2X0piUG1aeUR2WU5fTTRLS1NlaU81QWFoNkdEcGpCYTQ5QkE4RTY0bVhmX0V6cms2cTFwaHNhYzBJWkJOMk1wRDV6NA?oc=5",
+      "sources": [
+        "Google News Central Banks & Statements",
+        "Google News Geopolitics & Oil"
+      ],
+      "source": "Google News Central Banks & Statements",
+      "publishedAt": "2026-12-08T12:09:08+00:00",
+      "timeAgo": "8h ago",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Can the ECB and Federal Reserve tame inflation without hurting economic growth?&nbsp;&nbsp;DW.com",
+      "takeaway": "Can the ECB and Federal Reserve tame inflation without hurting economic growth?&nbsp;&nbsp;DW.com",
+      "keyTakeaways": [
+        "Headline Breakdown: Can the ECB and Federal Reserve tame inflation without hurting economic growth?&nbsp;&nbsp;DW.com",
+        "Direct Currency Impact: USD (BULLISH) — affects USD, EUR via Google News Central Banks & Statements.",
+        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
+        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
+      ]
+    },
+    {
       "title": "Fed survey: After a December hike, inflation worries point to another one by spring - CNBC",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE52TGtOMTQ0OTliSUVaRFF6Q1NLVTYxRmd2T2xSX2Rvck1qbE00S2FaeWtBUjRnUkFRd1FmRzhicGdreXlWT21BcjJCSlJYU0wtYkRWUS1jX1pqTlVjT1VXNVM4VG5tRlUyMmx0WFd5d3hCdjJXZExn0gF8QVVfeXFMTnY3X2hCemxGdjdmQno1X2dub0lwRjhRRVVlYzV2M0VvcEVPdlNJdE9ZMk1XTTFVZEY4c2FpREhJZ0dHVnVUUndtWDRlMnU0aldqcEdHUTR5dWZmWTR4eFFfRzVvaEN3aXBzM3NGNjFyZXV0cmNyTFpEakNHMA?oc=5",
       "sources": [
@@ -6258,7 +6054,7 @@
       ],
       "source": "Google News Geopolitics & Oil",
       "publishedAt": "2026-12-08T12:00:01+00:00",
-      "timeAgo": "7h ago",
+      "timeAgo": "9h ago",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -6278,177 +6074,6 @@
       ]
     },
     {
-      "title": "Australian PM hits Trump over tariffs and Iran war oil spike — but not Putin invite - Politico",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNc3gwOUtpbWhhMTBFX1JfQ3pLZFkzWkQyZTNaSXVycnJUX0xPQllrSWVZNUtpRTB4amtHWmdCN0ppZUVGNFBtV2VUV2c2a2ZwdFdQNEt6OU9wakRUYS1xOGNfQklQdnMtNDlBeXZWUFlMYnotTWNfM2NrV2dpMkdOaExGVjJjeWdEZTgyY2cyYU1qUDdDVmFicVV3RUlkMGlXV2c?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Geopolitics & Oil",
-      "publishedAt": "2026-12-08T12:00:00+00:00",
-      "timeAgo": "7h ago",
-      "category": "GEOPOLITICS",
-      "currency": "AUD",
-      "dir": "BEARISH",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Australian PM hits Trump over tariffs and Iran war oil spike — but not Putin invite&nbsp;&nbsp;Politico",
-      "takeaway": "Australian PM hits Trump over tariffs and Iran war oil spike — but not Putin invite&nbsp;&nbsp;Politico",
-      "keyTakeaways": [
-        "Headline Breakdown: Australian PM hits Trump over tariffs and Iran war oil spike — but not Putin invite&nbsp;&nbsp;Politico",
-        "Direct Currency Impact: AUD (BEARISH) — affects AUD, CAD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch AUD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Interested in interest rates: UCLA students win Federal Reserve economics contest - Daily Bruin",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVU01UVFYNG5TT0FIYmRFQWtxVVo5MWJXTFRScTZ2NlB1TmZzdkREdERaQ2R6ZWVNR0p0U1QweW0tQTFxSEJMV3EzS21Ib2x2aVBiMXUxLVFCSTNnRm9EMEs2cGNIWE15bWxKaEFON0FFdTJwRjlSWGM1OXMxYzNNVVNSRHd1a1pYRE9GY3ZySTFKV08zeDBjZ1hBUTNUZ2cxWjh4TW01UXQ1R0x3emZJemZlbm8zZw?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T11:01:00+00:00",
-      "timeAgo": "8h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Interested in interest rates: UCLA students win Federal Reserve economics contest&nbsp;&nbsp;Daily Bruin",
-      "takeaway": "Interested in interest rates: UCLA students win Federal Reserve economics contest&nbsp;&nbsp;Daily Bruin",
-      "keyTakeaways": [
-        "Headline Breakdown: Interested in interest rates: UCLA students win Federal Reserve economics contest&nbsp;&nbsp;Daily Bruin",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Soaring prices: Can central banks bring inflation under control? - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS0ppMHQ0cEtfODBNRGdMbVpVbkRlTWdKVEhxZHNyeG5fcDlhSWRoZndteFNOTV9hVUZPeGlJYzdnSGdlZEFZLVB4YUllb09GWWg3OWloX3I2X0piUG1aeUR2WU5fTTRLS1NlaU81QWFoNkdEcGpCYTQ5QkE4RTY0bVhmX0V6cms2cTFwaHNhYzBJWkJOMk1wRDV6NNIBmwFBVV95cUxPS0ppMHQ0cEtfODBNRGdMbVpVbkRlTWdKVEhxZHNyeG5fcDlhSWRoZndteFNOTV9hVUZPeGlJYzdnSGdlZEFZLVB4YUllb09GWWg3OWloX3I2X0piUG1aeUR2WU5fTTRLS1NlaU81QWFoNkdEcGpCYTQ5QkE4RTY0bVhmX0V6cms2cTFwaHNhYzBJWkJOMk1wRDV6NA?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements",
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T10:59:09+00:00",
-      "timeAgo": "8h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Soaring prices: Can central banks bring inflation under control?&nbsp;&nbsp;DW.com",
-      "takeaway": "Soaring prices: Can central banks bring inflation under control?&nbsp;&nbsp;DW.com",
-      "keyTakeaways": [
-        "Headline Breakdown: Soaring prices: Can central banks bring inflation under control?&nbsp;&nbsp;DW.com",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs - CBS News",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16M3FNUXVsVkQ3WlVYWmpKZzVKUU5aQ0t1V2xyNWNldlFHWXhNY1J3MHBfMjVrN1M0aTE0ckU2MXM3di1vdkNJV2o1akg1NmVHblFvOGJNcjFseXluSlhmaDRZdldGZVFHSDZNVkR0eWxXSVUyNnBJ?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Geopolitics & Oil",
-      "publishedAt": "2026-12-08T10:41:19+00:00",
-      "timeAgo": "8h ago",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs&nbsp;&nbsp;CBS News",
-      "takeaway": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs&nbsp;&nbsp;CBS News",
-      "keyTakeaways": [
-        "Headline Breakdown: Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs&nbsp;&nbsp;CBS News",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Opinion | Congress Can Make a Deal on Tariffs - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4teFBwdjFzQUxCeGRaS1ZBZE1CTWtVNXpleFl5dF9zLWo5cTZzQWZJVG5HNER6NDM3ZjNhTW1jMjhReXRlN3NDelpuX0tvSGRiWHFtYzRiQjQ2UHhydm9OWDJzZ0l2MnUzdDh4OVJrTmxZak1NRU90UHhtMHg?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil"
-      ],
-      "source": "Google News Geopolitics & Oil",
-      "publishedAt": "2026-12-08T09:21:00+00:00",
-      "timeAgo": "10h ago",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Opinion | Congress Can Make a Deal on Tariffs&nbsp;&nbsp;WSJ",
-      "takeaway": "Opinion | Congress Can Make a Deal on Tariffs&nbsp;&nbsp;WSJ",
-      "keyTakeaways": [
-        "Headline Breakdown: Opinion | Congress Can Make a Deal on Tariffs&nbsp;&nbsp;WSJ",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Geopolitics & Oil.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "ECB would only help France if market panics, Lane says - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb0FybktsYllzdFgydzhXMG1nZjl5dUZHUEd4QUZydGVXY0dGOW5TMVpNc3VZTDlaNkZzdjhXUUJJc3pjcFFMTWhZLUJZNHNOQ0tJeGljdDhSZ1lzNFI2RmMwbGtnUDk5RXIxZGtMMnBfZzV6dzJuVjlvaU1HLUJRU1RHYnY2b1dIdjZ1YS1rYktsY1daeGZZZC1rNnU1cEI0MHN1RmZ0QWpnUQ?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T08:10:01+00:00",
-      "timeAgo": "11h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ECB would only help France if market panics, Lane says&nbsp;&nbsp;Reuters",
-      "takeaway": "ECB would only help France if market panics, Lane says&nbsp;&nbsp;Reuters",
-      "keyTakeaways": [
-        "Headline Breakdown: ECB would only help France if market panics, Lane says&nbsp;&nbsp;Reuters",
-        "Direct Currency Impact: EUR (BEARISH) — affects EUR, CHF via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "USD/JPY: Yen strengthens despite weak GDP data - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPakRfNXo1dWduMWJNaXJaUEpTcVZwbHpjZmFtNWNXNnZ0dkxiNEE4TWpDNTAyNy10Qm1JNGN6c1VqVXJ6akxsQ2JjMmhjUktmN2JuemZoc0pXWUZ2RW0yd0RoZXNpZi1LR3l0aktBQUE2ZnZEem1YWG1FeTlfVmx6cTNpcnNsd3hlNzlHTGx1Qnd2alVMeFBv?oc=5",
       "sources": [
@@ -6456,7 +6081,7 @@
       ],
       "source": "Google News Trading Economics & Macro",
       "publishedAt": "2026-12-08T07:52:06+00:00",
-      "timeAgo": "11h ago",
+      "timeAgo": "13h ago",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -6483,7 +6108,7 @@
       ],
       "source": "ECB Press & Speeches",
       "publishedAt": "2026-12-08T07:30:00+00:00",
-      "timeAgo": "11h ago",
+      "timeAgo": "13h ago",
       "category": "INTERVIEWS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -6510,7 +6135,7 @@
       ],
       "source": "Google News Central Banks & Statements",
       "publishedAt": "2026-12-08T07:00:40+00:00",
-      "timeAgo": "12h ago",
+      "timeAgo": "14h ago",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BEARISH",
@@ -6530,33 +6155,6 @@
       ]
     },
     {
-      "title": "RBA Holds Key Rate to Gauge Impact of Earlier Tightening - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOal8teXhzal9WWldmcDlnelVpQ01xMVNsOGtwN0lFWG9fNjlnTDQyTVVYWVRPY21CLUw4QVlXUHJoYXhySmJOQjZsdDlKQjFDZ2tFdGRndlFlanZsSWlTM0NRd29MVGZnWlJkQWJOZW42SGxnaUxDeUxiQzFJbi1WY1NmZjUtMmFjOFdIaGxmbWFtd3NYWXlGc1NCUkJNaElxS1p3MGNsSXdYbXVQU0Y4OWRKUQ?oc=5",
-      "sources": [
-        "Google News Central Banks & Statements"
-      ],
-      "source": "Google News Central Banks & Statements",
-      "publishedAt": "2026-12-08T06:24:00+00:00",
-      "timeAgo": "13h ago",
-      "category": "CENTRAL BANKS",
-      "currency": "AUD",
-      "dir": "BEARISH",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "RBA Holds Key Rate to Gauge Impact of Earlier Tightening&nbsp;&nbsp;Bloomberg.com",
-      "takeaway": "RBA Holds Key Rate to Gauge Impact of Earlier Tightening&nbsp;&nbsp;Bloomberg.com",
-      "keyTakeaways": [
-        "Headline Breakdown: RBA Holds Key Rate to Gauge Impact of Earlier Tightening&nbsp;&nbsp;Bloomberg.com",
-        "Direct Currency Impact: AUD (BEARISH) — affects AUD via Google News Central Banks & Statements.",
-        "Rates & OIS Sensitivity: Watch AUD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "Japan 10-Year Yield Falls Amid Weak GDP Data - Trading Economics",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1OQWl6UWwxNzF0TDU0NUh6U3NmUzBUeS1RTGQzNHUxWmZBWDlsNFFyV3lvcWhYUGN2cUNuenVMZlBlcHlqTk1oby04d3VxaEo2bXg0QTNyeVFVX2hIcGhCRWxEaFZWWTNRTzhMUmFNOHBZZ0R4Q2FJ?oc=5",
       "sources": [
@@ -6564,7 +6162,7 @@
       ],
       "source": "Google News Trading Economics & Macro",
       "publishedAt": "2026-12-08T03:28:14+00:00",
-      "timeAgo": "15h ago",
+      "timeAgo": "17h ago",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -6591,7 +6189,7 @@
       ],
       "source": "Google News Trading Economics & Macro",
       "publishedAt": "2026-12-08T00:49:15+00:00",
-      "timeAgo": "18h ago",
+      "timeAgo": "20h ago",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -6618,7 +6216,7 @@
       ],
       "source": "Google News Trading Economics & Macro",
       "publishedAt": "2026-12-08T00:15:59+00:00",
-      "timeAgo": "19h ago",
+      "timeAgo": "20h ago",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -6645,7 +6243,7 @@
       ],
       "source": "Google News Economic Calendar & Releases",
       "publishedAt": "2026-12-07T19:27:00+00:00",
-      "timeAgo": "23h ago",
+      "timeAgo": "1d ago",
       "category": "POLICY",
       "currency": "USD",
       "dir": "BULLISH",
@@ -6719,33 +6317,6 @@
       ]
     },
     {
-      "title": "Week Ahead (December 7 to 11): Fed Decision, November CPI and Broadcom Earnings as 23-Hour Trading Begins - kalkine.com",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNVGJLcFFTWHlEQVdnWlpZYXVWZ3NBcVRld2FVNUVUN2ZVTUg2UlJ4RDdPa0hsRnhkd3kyV2ZQRVFKRmJfLUtFQ3o5RGYwMDdLUHFXZ3lFN1dTTkd2QW1XUXQ2XzVfbzFIWmFpcDk0VzdkaS1MY1Jsb2hCUEZQWGVQcnJub0RiV3RQYTFhMVhhVFV2Y05hQmFHMWdrR3pINmg3TnpPMWRZcXlZQ3VENG9aN0Q4d1lCX0tvT21ubjFqeDNob2o5cllCYjZCcTVRMU0?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T12:18:00+00:00",
-      "timeAgo": "1d ago",
-      "category": "POLICY",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Week Ahead (December 7 to 11): Fed Decision, November CPI and Broadcom Earnings as 23-Hour Trading Begins&nbsp;&nbsp;kalkine.com",
-      "takeaway": "Week Ahead (December 7 to 11): Fed Decision, November CPI and Broadcom Earnings as 23-Hour Trading Begins&nbsp;&nbsp;kalkine.com",
-      "keyTakeaways": [
-        "Headline Breakdown: Week Ahead (December 7 to 11): Fed Decision, November CPI and Broadcom Earnings as 23-Hour Trading Begins&nbsp;&nbsp;kalkine.com",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
       "title": "Euro edges higher after Eurozone GDP, investor confidence data - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeFlIejQ4d0MtYmZrTTZHNGtVbDh4VndCc3FvOTBqWVY4aFhBeXU3YVRGMk1TbWp2dlhKTFR1UUZERHNpLUxEd1hGVlQzZktwZ2k0c29sZUhDTnAxNWdmdEJoRFVTMG1NejhvdFpBZkh3SHJnazJEdkEteW91RkNaVVRqcUlpX1lvOEVpN1c4a0FiTmtVbTdWWHRvWEtLcHloOGhONkpSOERreTA?oc=5",
       "sources": [
@@ -6769,199 +6340,6 @@
         "Headline Breakdown: Euro edges higher after Eurozone GDP, investor confidence data&nbsp;&nbsp;FXStreet",
         "Direct Currency Impact: EUR (BEARISH) — affects EUR via Google News Trading Economics & Macro.",
         "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Economic Week Ahead: Fed Decision, CPI and Central Bank Meetings in Focus - Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ1JJeW9RMEo0ZERIUTBrQVNhajhZaUUwYlFMZ3U5VHMxNGRJb0pXZXJTbnBrU2VxS1ktUnBtZktoLXE2c29WYXo3SDNMRUJJNGRnaEw2VlRpc2ZBSjZONGo4c0NMaEtXbTctMnprNC1HWnhMZVpvTFN4aEQyZVAzTTBKbmV3TjF4blYtODRSbFNRUUVEOTk1QXRxVWhNN05HUHhIaF8yQkhoeVg1OWNpV193WElsYm5uQ3c?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T10:15:06+00:00",
-      "timeAgo": "1d ago",
-      "category": "POLICY",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Economic Week Ahead: Fed Decision, CPI and Central Bank Meetings in Focus&nbsp;&nbsp;Investing.com",
-      "takeaway": "Economic Week Ahead: Fed Decision, CPI and Central Bank Meetings in Focus&nbsp;&nbsp;Investing.com",
-      "keyTakeaways": [
-        "Headline Breakdown: Economic Week Ahead: Fed Decision, CPI and Central Bank Meetings in Focus&nbsp;&nbsp;Investing.com",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Asia Week Ahead: GDP Growth; Inflation prints, Trade Data - marketscreener.com",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTG4zRzh4S0ExdGZEQUg2eDRzUFFUOTNBNnh2MkZYRkprV1FtczVfYm5TNUJyU0JLZDhDN3RXb3pmM2Y4QkpIRWNkbi1GanhIUnJMZ1RWTGdIeXE1WjVwaGowN1B5TDJRWHFjeFg0RVdZdTVnQ3NoVmxRaE1nVW9QUGcyQ1VrR1NqZzUwZXpBanFXZllaRGxYU0Z3Q3ZldFJnX1gyTEtnTk1xUXc?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T09:22:40+00:00",
-      "timeAgo": "1d ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Asia Week Ahead: GDP Growth; Inflation prints, Trade Data&nbsp;&nbsp;marketscreener.com",
-      "takeaway": "Asia Week Ahead: GDP Growth; Inflation prints, Trade Data&nbsp;&nbsp;marketscreener.com",
-      "keyTakeaways": [
-        "Headline Breakdown: Asia Week Ahead: GDP Growth; Inflation prints, Trade Data&nbsp;&nbsp;marketscreener.com",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Week ahead: Fed rate decision, US inflation and global central banks - Equiti Global",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOUdWR3VXM2RqcXJ6U1lKd0JwbDZyeHduTEl5QkJ6MlFWWGhydzNwWlJHeUlNOGlZaE4wNGZGOVFzbWNEdlIza0JJYVY4LUctQjRpQmotaG1YN3paRktydTd1QTVoNW1DOU8xV3BPVVB2RW10NlFsYkRQOXZfazQ1SE84eWdQNkJjLTdBQmZmMnYxT0UyMmFxRDMzZHRJWThrSUQya25KQQ?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T07:26:31+00:00",
-      "timeAgo": "1d ago",
-      "category": "POLICY",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Week ahead: Fed rate decision, US inflation and global central banks&nbsp;&nbsp;Equiti Global",
-      "takeaway": "Week ahead: Fed rate decision, US inflation and global central banks&nbsp;&nbsp;Equiti Global",
-      "keyTakeaways": [
-        "Headline Breakdown: Week ahead: Fed rate decision, US inflation and global central banks&nbsp;&nbsp;Equiti Global",
-        "Direct Currency Impact: USD (BULLISH) — affects USD via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "Pound To Dollar Week-Ahead Forecast: Stocks, FED Hike And US CPI - Exchange Rates UK",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdVBxR08wcGdoSmEySkpJMWFfb01aVWF5SjNNaXdhcEVEM0NWSkVRb2xCRFVZeHItYk5OVlZLd0NWUTdwV1I1YmpmQ1BUeE9nRWc2NE5PbmxzdVpkZzJGTEk3MFRtenhncTdfYy1XaUI0Q3FING14MTY1RndyWldxcjNMSWk2VjBBclYxMGRSV2pLdjdOVU1sSnM1Qzl3ZGF5MDZ4UUJ3Rm9QZGRoeVVaVUVINGZ0dWU3T2NQUmcwTQ?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T07:15:00+00:00",
-      "timeAgo": "1d ago",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Pound To Dollar Week-Ahead Forecast: Stocks, FED Hike And US CPI&nbsp;&nbsp;Exchange Rates UK",
-      "takeaway": "Pound To Dollar Week-Ahead Forecast: Stocks, FED Hike And US CPI&nbsp;&nbsp;Exchange Rates UK",
-      "keyTakeaways": [
-        "Headline Breakdown: Pound To Dollar Week-Ahead Forecast: Stocks, FED Hike And US CPI&nbsp;&nbsp;Exchange Rates UK",
-        "Direct Currency Impact: USD (BULLISH) — affects USD, GBP via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch USD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "ECB likely to need a rate hike at upcoming meeting, says Moulin - www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNZ0NfcElWY3cxeXp0aWczaFU0Tml3X19TTFhDa0x6LUo3X0ZiWmlwZG5XWTdSbTY1aGl4cGxPWWdFTnI4ZzYyQmNYZnBzcWctZjB2WTdDbmRLZ0Z3Qzhvd3o0akJ0bmxHcGlxWkplTHlCWF9WSWZsaHhQUGdKaDUyX08tbFRSRVZlVTNuZ1RFb01DcDE5cU9sY3k5dUtkalZGRGZTRV8zTnVrMERaWmQ1b1BnYXBqQ09LaEdTWXVZeFNTNm1ycmhKMTNKRlFVUTh2eWhjRlUwUzZEeVpzMUQycXhldw?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T00:54:57+00:00",
-      "timeAgo": "1d ago",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ECB likely to need a rate hike at upcoming meeting, says Moulin&nbsp;&nbsp;www.tmgm.com",
-      "takeaway": "ECB likely to need a rate hike at upcoming meeting, says Moulin&nbsp;&nbsp;www.tmgm.com",
-      "keyTakeaways": [
-        "Headline Breakdown: ECB likely to need a rate hike at upcoming meeting, says Moulin&nbsp;&nbsp;www.tmgm.com",
-        "Direct Currency Impact: EUR (BULLISH) — affects EUR via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "ECB’s Moulin: Rate hike likely needed at upcoming meeting - www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPeVVEQzdRU2h1X2pMbF9uc2ViLUVZbVFldXRCTEYtVDQ4VHI2WTJUMl9KUjZpQ1JEUWxoQkFONUZPblN4ZFlVTjRTQ2FPRU4wUjVvcGEwV2RtX3RZQTc5d1J3UnAtQ3loUDlDcm9iRUJnblN6a09pcHNsb3B3Y18xUkZ4enJGbk81TlVEb1B4OWJra0RSRVJpSWNWaDBGNVBUaGViQnA5VmZUSFlOR2tZR2VGdHhaZUNXNlVlMXVBYXQ4eG5OR3dBY2xsQ29fbHRJemhkUXdQdEdyZWo0cTl6OQ?oc=5",
-      "sources": [
-        "Google News Economic Calendar & Releases"
-      ],
-      "source": "Google News Economic Calendar & Releases",
-      "publishedAt": "2026-12-07T00:54:55+00:00",
-      "timeAgo": "1d ago",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ECB’s Moulin: Rate hike likely needed at upcoming meeting&nbsp;&nbsp;www.tmgm.com",
-      "takeaway": "ECB’s Moulin: Rate hike likely needed at upcoming meeting&nbsp;&nbsp;www.tmgm.com",
-      "keyTakeaways": [
-        "Headline Breakdown: ECB’s Moulin: Rate hike likely needed at upcoming meeting&nbsp;&nbsp;www.tmgm.com",
-        "Direct Currency Impact: EUR (BULLISH) — affects EUR via Google News Economic Calendar & Releases.",
-        "Rates & OIS Sensitivity: Watch EUR 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
-        "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
-      ]
-    },
-    {
-      "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
-      "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "source": "CNBC Economy & Central Banks",
-      "publishedAt": "2026-12-07T00:52:54+00:00",
-      "timeAgo": "1d ago",
-      "category": "GEOPOLITICS",
-      "currency": "AUD",
-      "dir": "BEARISH",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Modern China's first generation of entrepreneurs face a business transition test.",
-      "takeaway": "Modern China's first generation of entrepreneurs face a business transition test.",
-      "keyTakeaways": [
-        "Headline Breakdown: Modern China's first generation of entrepreneurs face a business transition test.",
-        "Direct Currency Impact: AUD (BEARISH) — affects AUD via CNBC Economy & Central Banks.",
-        "Rates & OIS Sensitivity: Watch AUD 2Y sovereign yield spread and central bank rate-path pricing for follow-through.",
         "Desk Positioning: Cross-check alignment with the G8 Fundamental Strength Ladder and VIX Risk Regime before executing."
       ]
     }
