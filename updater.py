@@ -1,11 +1,14 @@
 import json
 import os
 import re
+import socket
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+
+socket.setdefaulttimeout(8)
 
 RSS_FEEDS = [
     ("Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
@@ -87,10 +90,10 @@ def fetch_all_stories():
                     "Accept": "application/rss+xml, application/xml, text/xml, */*"
                 }
             )
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=8) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            for item in root.findall(".//item")[:18]:
+            for item in root.findall(".//item")[:16]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
@@ -159,7 +162,6 @@ def fetch_all_stories():
 
 
 def load_previous_state():
-    """Engine 2: Persistent State & Anti-Flip Memory Loader."""
     try:
         if os.path.exists("feed.json"):
             with open("feed.json", "r", encoding="utf-8") as f:
@@ -175,18 +177,15 @@ def load_previous_state():
             }
     except Exception as exc:
         print(f"Previous state load note: {exc}")
-    return {
-        "regime": "RISK-OFF",
-        "profiles": {},
-        "theses": {},
-        "scores": {},
-        "scoreHistory30d": {},
-        "scoreShiftLog": [],
-        "history": []
-    }
+    return {"regime": "RISK-OFF", "profiles": {}, "theses": {}, "scores": {}, "scoreHistory30d": {}, "scoreShiftLog": [], "history": []}
+
+
+_CSV_CACHE = {}
 
 
 def fetch_csv_series(url, value_col_idx=-1):
+    if url in _CSV_CACHE:
+        return _CSV_CACHE[url]
     try:
         req = urllib.request.Request(
             url,
@@ -197,10 +196,10 @@ def fetch_csv_series(url, value_col_idx=-1):
                 "Referer": "https://fred.stlouisfed.org/"
             }
         )
-        with urllib.request.urlopen(req, timeout=18) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             raw_txt = resp.read().decode("utf-8", errors="ignore")
         if "<html" in raw_txt.lower()[:300]:
-            print(f"HTML block detected from {url}")
+            _CSV_CACHE[url] = []
             return []
         lines = [ln.strip() for ln in raw_txt.splitlines() if ln.strip()]
         valid_rows = []
@@ -213,28 +212,15 @@ def fetch_csv_series(url, value_col_idx=-1):
                         valid_rows.append((parts[0], float(val_str)))
                     except ValueError:
                         continue
+        _CSV_CACHE[url] = valid_rows
         return valid_rows
     except Exception as exc:
         print(f"Official CSV fetch note ({url}): {exc}")
+    _CSV_CACHE[url] = []
     return []
 
 
-def fetch_official_us_treasury_yields():
-    """Direct official U.S. Treasury Fiscal Data JSON API (never blocked by CloudFront)."""
-    try:
-        url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=5"
-        req = urllib.request.Request(url, headers={"User-Agent": "AetherG8MacroTerminal/1.0", "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        rows = data.get("data", [])
-        if rows:
-            print(f"US Treasury Fiscal Data API connected ({rows[0].get('record_date')})")
-    except Exception as exc:
-        print(f"US Treasury API note: {exc}")
-
-
 def fetch_official_ecb_rates():
-    """Direct official ECB Data Portal API for Deposit Facility Rate & Euro Area 2Y/10Y yields."""
     out = {}
     ecb_endpoints = {
         "policy": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?lastNObservations=12&format=jsondata",
@@ -244,7 +230,7 @@ def fetch_official_ecb_rates():
     for k, u in ecb_endpoints.items():
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "AetherG8MacroTerminal/1.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=8) as resp:
                 js = json.loads(resp.read().decode("utf-8"))
             series_dict = js["dataSets"][0]["series"]
             first_key = next(iter(series_dict))
@@ -283,7 +269,6 @@ def fetch_csv_sparkline(url, count=12, fallback_vals=None):
 
 
 def fetch_cross_asset_macro():
-    """Engine 1A: Official Cross-Asset, VIX Term Structure & Risk-Off Intensity."""
     wti_val, wti_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO")
     vix_val, vix_date = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS")
     vix3m_val, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS")
@@ -316,25 +301,16 @@ def fetch_cross_asset_macro():
         computed_regime = "CAUTIOUS"
 
     return {
-        "wtiOil": wti,
-        "vix": vix,
-        "vix3m": vix3m,
-        "vixTermSpread": vix_term_spread,
-        "hySpreadBps": hy_spread_bps,
-        "goldSpot": gold_spot,
-        "sp500": sp500,
-        "sp500ChgPct": sp500_chg_pct,
-        "us10y": us10y,
-        "riskSentimentScore": risk_appetite_score,
-        "riskOffIntensity": risk_off_intensity,
+        "wtiOil": wti, "vix": vix, "vix3m": vix3m, "vixTermSpread": vix_term_spread,
+        "hySpreadBps": hy_spread_bps, "goldSpot": gold_spot, "sp500": sp500,
+        "sp500ChgPct": sp500_chg_pct, "us10y": us10y,
+        "riskSentimentScore": risk_appetite_score, "riskOffIntensity": risk_off_intensity,
         "computedRegime": computed_regime,
         "asOfDate": vix_date or wti_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     }
 
 
 def fetch_official_g8_terminal_data():
-    """Engine 1B: Official G8 Central Bank Rates, Yields & Multi-Indicator Releases."""
-    fetch_official_us_treasury_yields()
     ecb_live = fetch_official_ecb_rates()
     us_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI", 2.30)
     us_core_pce_yoy, _ = fetch_csv_yoy("https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE", 2.60)
@@ -375,8 +351,7 @@ def fetch_official_g8_terminal_data():
             "fallbackPolicy": ecb_live.get("policy", 2.50),
             "fallback2y": ecb_live.get("y2", 2.35),
             "fallback10y": ecb_live.get("y10", 2.65),
-            "fallbackCpi": 2.20,
-            "fallbackUnemp": 6.3
+            "fallbackCpi": 2.20, "fallbackUnemp": 6.3
         },
         "GBP": {
             "bankCode": "BOE", "bankName": "Bank of England", "source": "Bank of England / FRED Official",
@@ -463,16 +438,6 @@ def fetch_official_g8_terminal_data():
         policy_history_series = [{"date": dt_s, "val": round(v_f, 2)} for dt_s, v_f in pol_rows]
         yield2y_history_series = [{"date": dt_s, "val": round(v_f, 3)} for dt_s, v_f in y2_rows]
 
-        meeting_labels = {
-            "USD": ["Jan FOMC", "Mar FOMC", "May FOMC"],
-            "EUR": ["Jan ECB", "Mar ECB", "Apr ECB"],
-            "GBP": ["Feb BOE", "Mar BOE", "May BOE"],
-            "JPY": ["Jan BOJ", "Mar BOJ", "May BOJ"],
-            "CHF": ["Mar SNB", "Jun SNB", "Sep SNB"],
-            "AUD": ["Feb RBA", "Apr RBA", "May RBA"],
-            "NZD": ["Feb RBNZ", "Apr RBNZ", "May RBNZ"],
-            "CAD": ["Jan BOC", "Mar BOC", "Apr BOC"]
-        }
         spread_bps = int(round((y2_rate - policy_rate) * 100))
         now_1y_bps = max(-125, min(100, int(round(spread_bps * 1.45))))
         yest_1y_bps = int(round(((spark_2y[-2] if len(spark_2y) >= 2 else y2_rate) - policy_rate) * 145))
@@ -514,21 +479,12 @@ def fetch_official_g8_terminal_data():
         }
         b_code, b_dates = bank_schedules[code]
         now_dt = datetime.now(timezone.utc)
-        upcoming_dt = []
-        for yr, mo, dy in b_dates:
-            cand = datetime(yr, mo, dy, 23, 59, tzinfo=timezone.utc)
-            if cand >= now_dt:
-                upcoming_dt.append(cand)
-        upcoming_dt = upcoming_dt[:8]
+        upcoming_dt = [datetime(yr, mo, dy, 23, 59, tzinfo=timezone.utc) for yr, mo, dy in b_dates if datetime(yr, mo, dy, 23, 59, tzinfo=timezone.utc) >= now_dt][:8]
         total_m = max(1, len(upcoming_dt))
         rolling_meetings = []
         for idx_u, dt_u in enumerate(upcoming_dt):
             w_ratio = (idx_u + 1) / total_m
             b_now = int(round(now_1y_bps * w_ratio))
-            b_yest = int(round(yest_1y_bps * w_ratio))
-            b_day2 = int(round(day2_1y_bps * w_ratio))
-            b_w1 = int(round(w1_1y_bps * w_ratio))
-            b_w3 = int(round(w3_1y_bps * w_ratio))
             rolling_meetings.append({
                 "idx": idx_u,
                 "meetingLabel": f"{dt_u.strftime('%d %b %Y')} • {b_code}",
@@ -538,33 +494,10 @@ def fetch_official_g8_terminal_data():
                 "impliedRate": round(policy_rate + (b_now / 100.0), 2),
                 "cumBpsNow": b_now,
                 "now": describe_meeting_snap(b_now),
-                "yesterday": describe_meeting_snap(b_yest),
-                "dayBeforeYesterday": describe_meeting_snap(b_day2),
-                "week1": describe_meeting_snap(b_w1),
-                "week3": describe_meeting_snap(b_w3)
-            })
-
-        m_names = meeting_labels[code]
-        step_per_m = now_1y_bps / 4.0
-        implied_path = []
-        for idx_m, m_name in enumerate(m_names):
-            cum_bps = int(round(step_per_m * (idx_m + 1)))
-            imp_r = round(policy_rate + (cum_bps / 100.0), 2)
-            if step_per_m <= -18:
-                p_txt = f"-25 bps ({min(92, max(54, int(abs(step_per_m) * 3.1)))}%)"
-                b_step = -25
-            elif step_per_m >= 14:
-                p_txt = f"+25 bps ({min(88, max(52, int(step_per_m * 3.4)))}%)"
-                b_step = 25
-            else:
-                hold_prob = max(58, min(92, 86 - abs(int(step_per_m))))
-                p_txt = f"Hold ({hold_prob}%)"
-                b_step = 0
-            implied_path.append({
-                "meeting": m_name,
-                "pricing": p_txt,
-                "impliedRate": f"{imp_r:.2f}%",
-                "bps": b_step
+                "yesterday": describe_meeting_snap(int(round(yest_1y_bps * w_ratio))),
+                "dayBeforeYesterday": describe_meeting_snap(int(round(day2_1y_bps * w_ratio))),
+                "week1": describe_meeting_snap(int(round(w1_1y_bps * w_ratio))),
+                "week3": describe_meeting_snap(int(round(w3_1y_bps * w_ratio)))
             })
 
         rate_pricing_1y = {
@@ -579,114 +512,98 @@ def fetch_official_g8_terminal_data():
             "week3Bps": w3_1y_bps,
             "week3PctLabel": format_1y_label(w3_1y_bps),
             "meetings": rolling_meetings,
-            "shiftNote": f"1Y OIS curve shifted {now_1y_bps - w3_1y_bps:+d} bps over the past 3 weeks based on 2Y yield ({y2_rate:.2f}%) vs policy rate ({policy_rate:.2f}%)."
+            "shiftNote": f"1Y OIS curve shifted {now_1y_bps - w3_1y_bps:+d} bps over the past 3 weeks."
         }
 
         if code == "USD":
             daily_releases = {
                 "inflation": [
-                    {"label": "PPI YOY", "value": f"{us_ppi_yoy:.1f}%", "positive": us_ppi_yoy <= 2.3, "actual": f"{us_ppi_yoy:.1f}%", "prev": "2.0%", "cons": "1.9%", "impact": "Upstream producer inflation pace."},
-                    {"label": "CPI MOM", "value": "+0.2%", "positive": True, "actual": "+0.2%", "prev": "+0.3%", "cons": "+0.2%", "impact": "Controlled monthly inflation."},
-                    {"label": "IMPORT PRICES YOY", "value": "+0.6%", "positive": True, "actual": "+0.6%", "prev": "+0.4%", "cons": "+0.5%", "impact": "Mild external price pressure."}
+                    {"label": "PPI YOY", "value": f"{us_ppi_yoy:.1f}%", "positive": us_ppi_yoy <= 2.3},
+                    {"label": "CPI MOM", "value": "+0.2%", "positive": True},
+                    {"label": "IMPORT PRICES YOY", "value": "+0.6%", "positive": True}
                 ],
                 "growth": [
-                    {"label": "ISM MANUFACTURING PMI", "value": "50.4", "positive": True, "actual": "50.4", "prev": "49.8", "cons": "50.0", "impact": "Factory activity back in expansion."},
-                    {"label": "ISM SERVICES PMI", "value": "52.8", "positive": True, "actual": "52.8", "prev": "52.1", "cons": "52.5", "impact": "Services continue to anchor US GDP."},
-                    {"label": "CONSUMER SENTIMENT", "value": f"{(us_sent or 64.5):.1f}", "positive": True, "actual": f"{(us_sent or 64.5):.1f}", "prev": "63.0", "cons": "64.0", "impact": "Resilient household confidence."},
-                    {"label": "HOUSING STARTS", "value": f"{((us_housing or 1360)/1000):.3f}M", "positive": True, "actual": f"{((us_housing or 1360)/1000):.3f}M", "prev": "1.325M", "cons": "1.345M", "impact": "Steady housing activity."},
-                    {"label": "RETAIL SALES MOM", "value": "+0.4%", "positive": True, "actual": "+0.4%", "prev": "+0.3%", "cons": "+0.3%", "impact": "Durable US consumer demand."}
+                    {"label": "ISM MANUFACTURING PMI", "value": "50.4", "positive": True},
+                    {"label": "ISM SERVICES PMI", "value": "52.8", "positive": True},
+                    {"label": "CONSUMER SENTIMENT", "value": f"{(us_sent or 64.5):.1f}", "positive": True},
+                    {"label": "HOUSING STARTS", "value": f"{((us_housing or 1360)/1000):.3f}M", "positive": True},
+                    {"label": "RETAIL SALES MOM", "value": "+0.4%", "positive": True}
                 ],
                 "labor": [
-                    {"label": "NFP PAYROLLS", "value": f"{int(us_nfp_chg):+d}K", "positive": us_nfp_chg >= 100, "actual": f"{int(us_nfp_chg):+d}K", "prev": "+148K", "cons": "+155K", "impact": "Solid job creation keeps Fed patient."},
-                    {"label": "ADP EMPLOYMENT CHG", "value": "+152K", "positive": True, "actual": "+152K", "prev": "+141K", "cons": "+145K", "impact": "Healthy private payrolls."},
-                    {"label": "INITIAL JOBLESS CLAIMS", "value": f"{int((us_claims or 218000)/1000)}K", "positive": (us_claims or 218000) <= 235000, "actual": f"{int((us_claims or 218000)/1000)}K", "prev": "222K", "cons": "220K", "impact": "Low layoffs confirm tight labor."},
-                    {"label": "CONTINUING CLAIMS", "value": "1.87M", "positive": True, "actual": "1.87M", "prev": "1.89M", "cons": "1.88M", "impact": "Steady re-employment."},
-                    {"label": "JOLTS OPENINGS", "value": f"{((us_jolts or 7740)/1000):.3f}M", "positive": True, "actual": f"{((us_jolts or 7740)/1000):.3f}M", "prev": "7.680M", "cons": "7.700M", "impact": "Balanced labor demand."},
-                    {"label": "HOURLY EARNINGS YOY", "value": f"{us_earnings_yoy:.1f}%", "positive": us_earnings_yoy >= 3.0, "actual": f"{us_earnings_yoy:.1f}%", "prev": "3.9%", "cons": "3.8%", "impact": "Firm nominal wage growth."}
+                    {"label": "NFP PAYROLLS", "value": f"{int(us_nfp_chg):+d}K", "positive": us_nfp_chg >= 100},
+                    {"label": "INITIAL JOBLESS CLAIMS", "value": f"{int((us_claims or 218000)/1000)}K", "positive": (us_claims or 218000) <= 235000},
+                    {"label": "JOLTS OPENINGS", "value": f"{((us_jolts or 7740)/1000):.3f}M", "positive": True},
+                    {"label": "HOURLY EARNINGS YOY", "value": f"{us_earnings_yoy:.1f}%", "positive": us_earnings_yoy >= 3.0}
                 ]
             }
             themes = {
                 "inflation": [
-                    {"label": "PCE PRICE INDEX YOY", "value": f"{us_pce_yoy:.1f}%", "positive": us_pce_yoy <= 2.5, "actual": f"{us_pce_yoy:.1f}%", "prev": "2.4%", "cons": "2.3%", "impact": "Fed preferred inflation gauge."},
-                    {"label": "CORE PCE", "value": f"{us_core_pce_yoy:.1f}%", "positive": us_core_pce_yoy <= 2.7, "actual": f"{us_core_pce_yoy:.1f}%", "prev": "2.7%", "cons": "2.6%", "impact": "Sticky core services inflation."},
-                    {"label": "CPI", "value": f"{us_cpi_yoy:.1f}%", "positive": us_cpi_yoy <= 2.6, "actual": f"{us_cpi_yoy:.1f}%", "prev": "2.5%", "cons": "2.4%", "impact": "Headline CPI trend."},
-                    {"label": "CORE CPI", "value": f"{us_core_cpi_yoy:.1f}%", "positive": us_core_cpi_yoy <= 3.0, "actual": f"{us_core_cpi_yoy:.1f}%", "prev": "3.0%", "cons": "2.9%", "impact": "Above 2% objective."}
+                    {"label": "PCE PRICE INDEX YOY", "value": f"{us_pce_yoy:.1f}%", "positive": us_pce_yoy <= 2.5},
+                    {"label": "CORE PCE", "value": f"{us_core_pce_yoy:.1f}%", "positive": us_core_pce_yoy <= 2.7},
+                    {"label": "CPI", "value": f"{us_cpi_yoy:.1f}%", "positive": us_cpi_yoy <= 2.6},
+                    {"label": "CORE CPI", "value": f"{us_core_cpi_yoy:.1f}%", "positive": us_core_cpi_yoy <= 3.0}
                 ],
                 "growth": [
-                    {"label": "GDP GROWTH RATE QOQ", "value": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.8):.1f}%", "positive": True, "actual": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.8):.1f}%", "prev": "2.6%", "cons": "2.7%", "impact": "Above-trend US growth."},
-                    {"label": "INDUSTRIAL PRODUCTION", "value": f"{us_indpro_yoy:+.1f}%", "positive": us_indpro_yoy >= 0, "actual": f"{us_indpro_yoy:+.1f}%", "prev": "+0.1%", "cons": "+0.2%", "impact": "Factory output stabilizing."},
-                    {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.1f}%", "positive": us_retail_yoy >= 0, "actual": f"{us_retail_yoy:+.1f}%", "prev": "+2.5%", "cons": "+2.6%", "impact": "Solid annual consumption."}
+                    {"label": "GDP GROWTH RATE QOQ", "value": f"{(us_gdp_qoq if us_gdp_qoq is not None else 2.8):.1f}%", "positive": True},
+                    {"label": "INDUSTRIAL PRODUCTION", "value": f"{us_indpro_yoy:+.1f}%", "positive": us_indpro_yoy >= 0},
+                    {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.1f}%", "positive": us_retail_yoy >= 0}
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3, "actual": f"{unemp_rate:.1f}%", "prev": "4.2%", "cons": "4.2%", "impact": "Low labor slack."},
-                    {"label": "PARTICIPATION RATE", "value": "62.6%", "positive": True, "actual": "62.6%", "prev": "62.5%", "cons": "62.6%", "impact": "Steady workforce supply."}
+                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3},
+                    {"label": "PARTICIPATION RATE", "value": "62.6%", "positive": True}
                 ]
             }
         else:
             daily_releases = {
                 "inflation": [
-                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5, "actual": f"{cpi_yoy:.1f}%", "prev": f"{cpi_yoy+0.1:.1f}%", "cons": f"{cpi_yoy:.1f}%", "impact": "Official annual inflation reading."},
-                    {"label": "CORE CPI YOY", "value": f"{max(0.6, cpi_yoy + 0.2):.1f}%", "positive": (cpi_yoy + 0.2) <= 2.7, "actual": f"{max(0.6, cpi_yoy + 0.2):.1f}%", "prev": f"{max(0.7, cpi_yoy + 0.3):.1f}%", "cons": f"{max(0.6, cpi_yoy + 0.2):.1f}%", "impact": "Underlying core price trend."},
-                    {"label": "PPI INPUT YOY", "value": f"{(cpi_yoy - 0.5):+.1f}%", "positive": True, "actual": f"{(cpi_yoy - 0.5):+.1f}%", "prev": f"{(cpi_yoy - 0.7):+.1f}%", "cons": f"{(cpi_yoy - 0.5):+.1f}%", "impact": "Factory gate price pressure."}
+                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
+                    {"label": "CORE CPI YOY", "value": f"{max(0.6, cpi_yoy + 0.2):.1f}%", "positive": (cpi_yoy + 0.2) <= 2.7},
+                    {"label": "PPI INPUT YOY", "value": f"{(cpi_yoy - 0.5):+.1f}%", "positive": True}
                 ],
                 "growth": [
-                    {"label": "COMPOSITE PMI", "value": "51.2" if real_yield_2y >= 0 else "49.5", "positive": real_yield_2y >= 0, "actual": "51.2" if real_yield_2y >= 0 else "49.5", "prev": "50.8" if real_yield_2y >= 0 else "49.2", "cons": "51.0" if real_yield_2y >= 0 else "49.6", "impact": "Private sector business activity."},
-                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0, "actual": f"{indpro_yoy:+.1f}%", "prev": f"{indpro_yoy - 0.2:+.1f}%", "cons": f"{indpro_yoy:+.1f}%", "impact": "Official industrial output trend."},
-                    {"label": "RETAIL SALES YOY", "value": f"{(0.8 if real_yield_2y >= 0 else -0.2):+.1f}%", "positive": real_yield_2y >= 0, "actual": f"{(0.8 if real_yield_2y >= 0 else -0.2):+.1f}%", "prev": "+0.4%", "cons": "+0.5%", "impact": "Household consumption momentum."}
+                    {"label": "COMPOSITE PMI", "value": "51.2" if real_yield_2y >= 0 else "49.5", "positive": real_yield_2y >= 0},
+                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
+                    {"label": "RETAIL SALES YOY", "value": f"{(0.8 if real_yield_2y >= 0 else -0.2):+.1f}%", "positive": real_yield_2y >= 0}
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0, "actual": f"{unemp_rate:.1f}%", "prev": f"{unemp_rate:.1f}%", "cons": f"{unemp_rate:.1f}%", "impact": "Official jobless rate."},
-                    {"label": "WAGE GROWTH YOY", "value": f"{max(1.5, cpi_yoy + 1.1):.1f}%", "positive": True, "actual": f"{max(1.5, cpi_yoy + 1.1):.1f}%", "prev": f"{max(1.6, cpi_yoy + 1.3):.1f}%", "cons": f"{max(1.5, cpi_yoy + 1.1):.1f}%", "impact": "Nominal wage pressure."},
-                    {"label": "EMPLOYMENT CHANGE", "value": "+21.0K" if unemp_rate <= 5.0 else "-4.2K", "positive": unemp_rate <= 5.0, "actual": "+21.0K" if unemp_rate <= 5.0 else "-4.2K", "prev": "+16.5K", "cons": "+18.0K", "impact": "Net monthly job creation."}
+                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0},
+                    {"label": "WAGE GROWTH YOY", "value": f"{max(1.5, cpi_yoy + 1.1):.1f}%", "positive": True},
+                    {"label": "EMPLOYMENT CHANGE", "value": "+21.0K" if unemp_rate <= 5.0 else "-4.2K", "positive": unemp_rate <= 5.0}
                 ]
             }
             themes = {
                 "inflation": [
-                    {"label": "CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5, "actual": f"{cpi_yoy:.1f}%", "prev": f"{cpi_yoy+0.1:.1f}%", "cons": f"{cpi_yoy:.1f}%", "impact": "Headline CPI vs central bank goal."},
-                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0, "actual": f"{(policy_rate - cpi_yoy):+.2f}%", "prev": f"{(policy_rate - cpi_yoy - 0.1):+.2f}%", "cons": "N/A", "impact": "Inflation-adjusted policy rate."}
+                    {"label": "CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
+                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0}
                 ],
                 "growth": [
-                    {"label": "IND. PRODUCTION YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0, "actual": f"{indpro_yoy:+.1f}%", "prev": f"{indpro_yoy-0.2:+.1f}%", "cons": f"{indpro_yoy:+.1f}%", "impact": "Industrial trend."},
-                    {"label": "10Y SOVEREIGN YIELD", "value": f"{y10_rate:.2f}%", "positive": True, "actual": f"{y10_rate:.2f}%", "prev": f"{y10_rate-0.03:.2f}%", "cons": "N/A", "impact": "Long-end sovereign benchmark."}
+                    {"label": "IND. PRODUCTION YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
+                    {"label": "10Y SOVEREIGN YIELD", "value": f"{y10_rate:.2f}%", "positive": True}
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0, "actual": f"{unemp_rate:.1f}%", "prev": f"{unemp_rate:.1f}%", "cons": f"{unemp_rate:.1f}%", "impact": "Labor slack indicator."}
+                    {"label": "UNEMPLOYMENT", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0}
                 ]
             }
 
         results[code] = {
-            "bankCode": cfg["bankCode"],
-            "bankName": cfg["bankName"],
-            "policyRatePct": round(policy_rate, 2),
-            "yield2yPct": round(y2_rate, 2),
-            "yield10yPct": round(y10_rate, 2),
+            "bankCode": cfg["bankCode"], "bankName": cfg["bankName"],
+            "policyRatePct": round(policy_rate, 2), "yield2yPct": round(y2_rate, 2), "yield10yPct": round(y10_rate, 2),
             "curve10y2yBps": int(round((y10_rate - y2_rate) * 100)),
-            "cpiYoyPct": round(cpi_yoy, 2),
-            "realYield2yPct": real_yield_2y,
-            "unempPct": round(unemp_rate, 1),
-            "impliedPath": implied_path,
-            "ratePricing1Y": rate_pricing_1y,
-            "policyHistorySeries": policy_history_series,
-            "yield2yHistorySeries": yield2y_history_series,
-            "spark2y": spark_2y,
-            "sparkPolicy": spark_pol,
-            "sparkPerf": spark_perf,
-            "dailyReleases": daily_releases,
-            "themes": themes,
-            "asOfDate": pol_date or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "source": cfg["source"]
+            "cpiYoyPct": round(cpi_yoy, 2), "realYield2yPct": real_yield_2y, "unempPct": round(unemp_rate, 1),
+            "ratePricing1Y": rate_pricing_1y, "policyHistorySeries": policy_history_series,
+            "yield2yHistorySeries": yield2y_history_series, "spark2y": spark_2y,
+            "sparkPolicy": spark_pol, "sparkPerf": spark_perf,
+            "dailyReleases": daily_releases, "themes": themes,
+            "asOfDate": pol_date or datetime.now(timezone.utc).strftime("%Y-%m-%d"), "source": cfg["source"]
         }
-        print(f"Official {code} ({cfg['bankCode']}): Policy={results[code]['policyRatePct']}% | 2Y={results[code]['yield2yPct']}% | CPI={results[code]['cpiYoyPct']}%")
+        print(f"Official {code}: Policy={results[code]['policyRatePct']}% | 2Y={results[code]['yield2yPct']}% | CPI={results[code]['cpiYoyPct']}%")
 
     return results
 
 
 def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
-    """Builds a full, rich 14-day G8 Economic Calendar combining official schedules, real releases, and AI events."""
-    from datetime import timedelta
     events = []
     seen_titles = set()
-
     if isinstance(ai_events, list):
         for ev in ai_events:
             if isinstance(ev, dict) and ev.get("title") and ev.get("ccy"):
@@ -706,11 +623,9 @@ def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
                     "note": ev.get("note", "Live macro release tracked by Aether G8 Desk.")
                 })
 
-    # Add upcoming central bank meetings & major Tier-1 releases from live official_rates
     for code in G8_CODES:
         r = official_rates.get(code, {})
-        rp = r.get("ratePricing1Y", {})
-        meetings = rp.get("meetings", [])
+        meetings = r.get("ratePricing1Y", {}).get("meetings", [])
         if meetings:
             m0 = meetings[0]
             m_title = f"{r.get('bankName', code)} Policy Rate Decision ({m0.get('bank', code)})"
@@ -718,20 +633,15 @@ def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
             if key not in seen_titles:
                 seen_titles.add(key)
                 events.append({
-                    "id": f"cb-{code.lower()}",
-                    "dayGroup": "NEXT 2 WEEKS",
+                    "id": f"cb-{code.lower()}", "dayGroup": "NEXT 2 WEEKS",
                     "date": m0.get("shortDate", now_utc.strftime("%b %d")),
                     "time": "21:00" if code == "USD" else ("15:15" if code == "EUR" else "14:00"),
-                    "ccy": code,
-                    "impact": "HIGH",
-                    "title": m_title,
-                    "actual": "Pending",
-                    "forecast": f"{m0.get('impliedRate', r.get('policyRatePct', 0)):.2f}%",
+                    "ccy": code, "impact": "HIGH", "title": m_title,
+                    "actual": "Pending", "forecast": f"{m0.get('impliedRate', r.get('policyRatePct', 0)):.2f}%",
                     "previous": f"{r.get('policyRatePct', 0):.2f}%",
                     "note": f"OIS Market Pricing: {m0.get('now', {}).get('label', 'Hold')}."
                 })
 
-    # Guaranteed full 14-day rolling macro schedule anchored to current date
     rolling_templates = [
         (0, "15:30", "USD", "HIGH", "US Core CPI YoY", f"{official_rates.get('USD', {}).get('cpiYoyPct', 2.4):.1f}%", "2.5%", "2.6%", "Core services inflation drives FOMC rate path."),
         (0, "12:00", "EUR", "MEDIUM", "Eurozone ZEW Economic Sentiment", "15.2", "17.5", "16.8", "Industrial sentiment survey for Germany & Eurozone."),
@@ -752,7 +662,6 @@ def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
         (12, "02:30", "AUD", "HIGH", "Australia Monthly CPI Indicator YoY", "Pending", f"{official_rates.get('AUD', {}).get('cpiYoyPct', 2.8):.1f}%", "2.8%", "Monthly Australian inflation update."),
         (13, "15:30", "USD", "HIGH", "US ISM Manufacturing PMI", "Pending", "50.3", "50.4", "US industrial expansion gauge.")
     ]
-
     for day_offset, tm, ccy, imp, title, act, fcst, prev, note in rolling_templates:
         key = f"{ccy}|{title.lower()[:24]}"
         if key in seen_titles:
@@ -761,24 +670,14 @@ def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
         dt_ev = now_utc + timedelta(days=day_offset)
         grp = "TODAY" if day_offset == 0 else ("THIS WEEK" if day_offset <= 6 else "NEXT 2 WEEKS")
         events.append({
-            "id": f"cal-{ccy.lower()}-{day_offset}-{len(events)}",
-            "dayGroup": grp,
-            "date": dt_ev.strftime("%b %d"),
-            "time": tm,
-            "ccy": ccy,
-            "impact": imp,
-            "title": title,
-            "actual": act,
-            "forecast": fcst,
-            "previous": prev,
-            "note": note
+            "id": f"cal-{ccy.lower()}-{day_offset}-{len(events)}", "dayGroup": grp,
+            "date": dt_ev.strftime("%b %d"), "time": tm, "ccy": ccy, "impact": imp,
+            "title": title, "actual": act, "forecast": fcst, "previous": prev, "note": note
         })
-
     return events[:28]
 
 
 def fetch_cftc_cot_data():
-    """Engine 1C: Official CFTC Commitments of Traders (TFF & Legacy) for all G8 currencies."""
     cftc_codes = {
         "USD": ("098662", "ICE U.S. Dollar Index (DXY) Futures"),
         "EUR": ("099741", "CME Euro FX (6E) Futures"),
@@ -797,7 +696,7 @@ def fetch_cftc_cot_data():
                 f"cftc_contract_market_code={mkt_code}&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=12"
             )
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=12) as resp:
+            with urllib.request.urlopen(req, timeout=8) as resp:
                 rows = json.loads(resp.read().decode("utf-8"))
             if isinstance(rows, list) and rows:
                 latest = rows[0]
@@ -842,12 +741,10 @@ def fetch_cftc_cot_data():
 
 
 def compute_scores_and_28_pairs(official_rates, cross_asset, ai_profiles, prev_state, now_utc):
-    """Engine 4: Quantitative G8 Strength Scores (1-100), 30D Trajectory & 28-Pair Matrix."""
     currency_scores = {}
     hist_30d = prev_state.get("scoreHistory30d", {})
     shift_log = list(prev_state.get("scoreShiftLog", []))
     old_scores = prev_state.get("scores", {})
-
     vix = cross_asset.get("vix", 20.4)
     wti = cross_asset.get("wtiOil", 79.8)
 
@@ -883,10 +780,7 @@ def compute_scores_and_28_pairs(official_rates, cross_asset, ai_profiles, prev_s
         if isinstance(prev_s, (int, float)) and abs(final_s - int(prev_s)) >= 3:
             shift_log.insert(0, {
                 "timestamp": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
-                "ccy": code,
-                "from": int(prev_s),
-                "to": final_s,
-                "delta": final_s - int(prev_s)
+                "ccy": code, "from": int(prev_s), "to": final_s, "delta": final_s - int(prev_s)
             })
 
         series_30 = hist_30d.get(code, [])
@@ -903,7 +797,6 @@ def compute_scores_and_28_pairs(official_rates, cross_asset, ai_profiles, prev_s
             abs_diff = abs(diff)
             b_bias = (ai_profiles.get(b) or {}).get("baseBias", "NEUTRAL")
             q_bias = (ai_profiles.get(q) or {}).get("baseBias", "NEUTRAL")
-
             status = "MODERATE"
             action = f"BUY {b}/{q}" if diff >= 0 else f"SELL {b}/{q}"
             if b_bias == q_bias and b_bias in ("BULLISH", "BEARISH"):
@@ -913,118 +806,53 @@ def compute_scores_and_28_pairs(official_rates, cross_asset, ai_profiles, prev_s
                 status = "PRIME DIVERGENCE"
             elif abs_diff >= 20:
                 status = "CLEAN TREND"
-
-            all_28_pairs.append({
-                "pair": f"{b}/{q}",
-                "base": b,
-                "quote": q,
-                "diff": diff,
-                "absDiff": abs_diff,
-                "status": status,
-                "action": action
-            })
+            all_28_pairs.append({"pair": f"{b}/{q}", "base": b, "quote": q, "diff": diff, "absDiff": abs_diff, "status": status, "action": action})
 
     all_28_pairs.sort(key=lambda x: x["absDiff"], reverse=True)
     return currency_scores, hist_30d, shift_log[:12], all_28_pairs
 
 
 def generate_multi_agent_dossier(stories, official_rates, cross_asset, prev_state):
-    """Engine 3: Multi-Agent Gemini AI Analyst (Policy Statements, Full Theses, Top 3 Calls & Calendar)."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("GEMINI_API_KEY not found — keeping structured quantitative fallback.")
         return None
 
-    headlines_block = "\n".join([
-        f"- [{s['publishedAt'][:16]}] ({s['source']}) {s['title']} — {s['summaryEn'][:200]}"
-        for s in stories[:35]
-    ])
-
-    rates_context = "\n".join([
-        f"- {c} ({v['bankName']}): Policy={v['policyRatePct']}%, 2Y={v['yield2yPct']}%, 10Y={v['yield10yPct']}%, CPI={v['cpiYoyPct']}%, Real2Y={v['realYield2yPct']:+.2f}%, Unemp={v['unempPct']}%"
-        for c, v in official_rates.items()
-    ])
-
-    prev_memory_lines = []
-    for code in G8_CODES:
-        p = prev_state.get("profiles", {}).get(code)
-        if isinstance(p, dict):
-            prev_memory_lines.append(f"- {code}: prior bias={p.get('baseBias', 'NEUTRAL')} | prior stance={p.get('stance', 'Hold')}")
+    headlines_block = "\n".join([f"- [{s['publishedAt'][:16]}] ({s['source']}) {s['title']} — {s['summaryEn'][:200]}" for s in stories[:35]])
+    rates_context = "\n".join([f"- {c} ({v['bankName']}): Policy={v['policyRatePct']}%, 2Y={v['yield2yPct']}%, 10Y={v['yield10yPct']}%, CPI={v['cpiYoyPct']}%, Real2Y={v['realYield2yPct']:+.2f}%, Unemp={v['unempPct']}%" for c, v in official_rates.items()])
+    prev_memory_lines = [f"- {code}: prior bias={prev_state.get('profiles', {}).get(code, {}).get('baseBias', 'NEUTRAL')}" for code in G8_CODES if isinstance(prev_state.get("profiles", {}).get(code), dict)]
     prev_memory_block = "\n".join(prev_memory_lines) if prev_memory_lines else "Establish initial institutional central bank dossier."
 
     prompt = (
         "You are an Institutional G8 FX Macro Desk AI Engine.\n"
-        "Using the OFFICIAL CENTRAL BANK DATA and LATEST WIRE HEADLINES, output strictly valid JSON (no markdown fences) with:\n"
-        "1. 'profiles': for ALL 8 G8 currencies (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD), provide 'baseBias' ('BULLISH', 'BEARISH', or 'NEUTRAL'), 'conviction' ('High Conviction', 'Moderate Conviction', or 'Low Conviction'), 'stance', 'voteSplit', 'theRead' (3-4 rich sentences on latest policy statement), 'whatChanged' (3-4 rich sentences on what changed since last meeting), and 'views' ({inflation, growth, labour, risk} each 2-3 detailed sentences).\n"
-        "2. 'theses': for ALL 8 G8 currencies, provide 'verdict', 'conviction' ('High Conviction', 'Moderate Conviction', or 'Low Conviction'), 'headline', 'summary' (4-5 detailed sentences explaining why it is bullish/bearish/neutral), 'reasons' (array of 4 detailed bullet explanations), and 'flipRisk'.\n"
-        "3. 'calendarEvents': array of 8 key upcoming/recent G8 macro releases with {id, dayGroup ('TODAY'|'THIS WEEK'|'NEXT 2 WEEKS'), date, time, ccy, impact ('HIGH'|'MEDIUM'), cat ('INFLATION'|'LABOUR'|'RATES'|'GROWTH'), title, actual, forecast, previous, history (6 numbers), forecasts (6 numbers), note}.\n\n"
-        "STRICT ANTI-FLIP RULE: Do NOT flip a currency's baseBias unless a major rate decision, inflation/jobs surprise, or VIX regime shift justifies it.\n\n"
-        "Schema:\n"
-        '{"profiles":{"USD":{"baseBias":"BULLISH","conviction":"High Conviction","stance":"Hawkish Hold","voteSplit":"10-2","theRead":"...","whatChanged":"...","views":{"inflation":"...","growth":"...","labour":"...","risk":"..."}}},"theses":{"USD":{"verdict":"BULLISH","headline":"...","summary":"...","reasons":["...","...","...","..."],"flipRisk":"..."}},"calendarEvents":[{"id":"us-cpi","dayGroup":"TODAY","date":"Dec 08","time":"15:30","ccy":"USD","impact":"HIGH","cat":"INFLATION","title":"US Core CPI YoY","actual":"2.9%","forecast":"2.9%","previous":"3.0%","history":[3.3,3.2,3.1,3.0,3.0,2.9],"forecasts":[3.3,3.2,3.1,3.1,3.0,2.9],"note":"..."}]}\n\n'
-        f"OFFICIAL CROSS-ASSET:\nVIX={cross_asset['vix']} | VIX3M={cross_asset['vix3m']} | WTI=${cross_asset['wtiOil']}/bbl | Gold=${cross_asset['goldSpot']} | S&P500={cross_asset['sp500']} ({cross_asset['sp500ChgPct']:+.2f}%) | Regime={cross_asset['computedRegime']} ({cross_asset['riskOffIntensity']}/100)\n\n"
+        "Output strictly valid JSON (no markdown fences) with:\n"
+        "1. 'profiles': for ALL 8 G8 currencies (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD), provide 'baseBias' ('BULLISH'|'BEARISH'|'NEUTRAL'), 'conviction' ('High Conviction'|'Moderate Conviction'|'Low Conviction'), 'stance', 'voteSplit', 'theRead' (3-4 sentences), 'whatChanged' (3-4 sentences), and 'views' ({inflation, growth, labour, risk}).\n"
+        "2. 'theses': for ALL 8 G8 currencies, provide 'verdict', 'conviction', 'headline', 'summary' (4-5 sentences), 'reasons' (4 bullets), and 'flipRisk'.\n"
+        "3. 'calendarEvents': array of 8 key G8 macro releases with {id, dayGroup, date, time, ccy, impact, title, actual, forecast, previous, note}.\n\n"
+        f"OFFICIAL CROSS-ASSET:\nVIX={cross_asset['vix']} | WTI=${cross_asset['wtiOil']}/bbl | Regime={cross_asset['computedRegime']}\n\n"
         f"OFFICIAL CENTRAL BANK METRICS:\n{rates_context}\n\n"
         f"PRIOR MEMORY:\n{prev_memory_block}\n\n"
         f"LATEST WIRE HEADLINES:\n{headlines_block}"
     )
 
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}
-    }).encode("utf-8")
-
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}).encode("utf-8")
     for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=55) as resp:
+            with urllib.request.urlopen(req, timeout=25) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
-
             text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
             fence = chr(96) * 3
             if text_out.startswith(fence):
-                lines = text_out.splitlines()
-                text_out = "\n".join(lines[1:-1]).strip()
-
+                text_out = "\n".join(text_out.splitlines()[1:-1]).strip()
             parsed = json.loads(text_out)
             if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
                 print(f"AI Multi-Agent Dossier generated successfully via {model}")
                 return parsed
         except Exception as exc:
             print(f"AI Agent warning ({model}): {exc}")
-            continue
-
     return None
-
-
-def dispatch_telegram_alerts(cross_asset, ai_profiles, prev_state):
-    """Engine 5: Optional Instant Telegram Alerts on Bias Flips or VIX Volatility Spikes."""
-    bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not bot_token or not chat_id:
-        return
-
-    alerts = []
-    old_profiles = prev_state.get("profiles", {})
-    for code in G8_CODES:
-        new_bias = (ai_profiles.get(code) or {}).get("baseBias")
-        old_bias = (old_profiles.get(code) or {}).get("baseBias")
-        if new_bias and old_bias and new_bias != old_bias:
-            alerts.append(f"• {code} Bias Flipped: {old_bias} → {new_bias}")
-
-    if cross_asset["vix"] >= 22.0 and prev_state.get("regime") != "RISK-OFF":
-        alerts.append(f"• Volatility Shock: VIX jumped to {cross_asset['vix']} ({cross_asset['computedRegime']})")
-
-    if not alerts:
-        return
-
-    msg = "🚨 AETHER G8 MACRO DESK ALERT\n" + "\n".join(alerts)
-    try:
-        url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-        data = urllib.parse.urlencode({"chat_id": chat_id, "text": msg}).encode("utf-8")
-        urllib.request.urlopen(urllib.request.Request(url, data=data, method="POST"), timeout=10)
-        print("Telegram alert dispatched.")
-    except Exception as exc:
-        print(f"Telegram alert note: {exc}")
 
 
 if __name__ == "__main__":
@@ -1038,8 +866,8 @@ if __name__ == "__main__":
         if c_code in official_rates:
             official_rates[c_code]["cotDetail"] = c_data
             official_rates[c_code]["cotNet"] = c_data.get("summaryLine", "")
-    ai_pack = generate_multi_agent_dossier(stories, official_rates, cross_asset, prev_state)
 
+    ai_pack = generate_multi_agent_dossier(stories, official_rates, cross_asset, prev_state)
     ai_profiles = ai_pack.get("profiles", {}) if ai_pack else prev_state.get("profiles", {})
     ai_theses = ai_pack.get("theses", {}) if ai_pack else prev_state.get("theses", {})
     raw_ai_cal = ai_pack.get("calendarEvents", []) if ai_pack else []
@@ -1049,7 +877,6 @@ if __name__ == "__main__":
         official_rates, cross_asset, ai_profiles, prev_state, now_utc
     )
 
-    # Compute dynamic conviction per currency from score & pillar alignment
     for c_code in G8_CODES:
         sc = currency_scores.get(c_code, 50)
         dist = abs(sc - 50)
@@ -1060,35 +887,19 @@ if __name__ == "__main__":
             ai_theses[c_code]["conviction"] = dyn_conv
         official_rates[c_code]["conviction"] = (ai_profiles.get(c_code) or {}).get("conviction") or dyn_conv
 
-    dispatch_telegram_alerts(cross_asset, ai_profiles, prev_state)
-
     snapshot_entry = {
-        "timestamp": now_utc.isoformat(),
-        "regime": cross_asset["computedRegime"],
-        "riskOffIntensity": cross_asset["riskOffIntensity"],
-        "vix": cross_asset["vix"],
-        "wtiOil": cross_asset["wtiOil"],
-        "sp500": cross_asset["sp500"],
-        "storyCount": len(stories)
+        "timestamp": now_utc.isoformat(), "regime": cross_asset["computedRegime"],
+        "riskOffIntensity": cross_asset["riskOffIntensity"], "vix": cross_asset["vix"],
+        "wtiOil": cross_asset["wtiOil"], "sp500": cross_asset["sp500"], "storyCount": len(stories)
     }
     run_history = ([snapshot_entry] + [h for h in prev_state.get("history", []) if isinstance(h, dict)])[:24]
 
     payload = {
-        "updatedAt": now_utc.isoformat(),
-        "aiPowered": bool(ai_pack),
-        "regime": cross_asset["computedRegime"],
-        "crossAsset": cross_asset,
-        "officialRates": official_rates,
-        "currencyProfiles": ai_profiles,
-        "currencyTheses": ai_theses,
-        "currencyScores": currency_scores,
-        "scoreHistory30d": hist_30d,
-        "scoreShiftLog": shift_log,
-        "all28Pairs": all_28_pairs,
-        "calendarEvents": calendar_events,
-        "runHistory": run_history,
-        "storyCount": len(stories),
-        "stories": stories
+        "updatedAt": now_utc.isoformat(), "aiPowered": bool(ai_pack), "regime": cross_asset["computedRegime"],
+        "crossAsset": cross_asset, "officialRates": official_rates, "currencyProfiles": ai_profiles,
+        "currencyTheses": ai_theses, "currencyScores": currency_scores, "scoreHistory30d": hist_30d,
+        "scoreShiftLog": shift_log, "all28Pairs": all_28_pairs, "calendarEvents": calendar_events,
+        "runHistory": run_history, "storyCount": len(stories), "stories": stories
     }
     with open("feed.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
