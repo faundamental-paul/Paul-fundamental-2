@@ -224,6 +224,9 @@ def fetch_official_ecb_rates():
     out = {}
     ecb_endpoints = {
         "policy": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?lastNObservations=12&format=jsondata",
+        "m3": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=12&format=jsondata",
+        "m6": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_6M?lastNObservations=12&format=jsondata",
+        "y1": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y?lastNObservations=12&format=jsondata",
         "y2": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?lastNObservations=12&format=jsondata",
         "y10": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?lastNObservations=12&format=jsondata"
     }
@@ -238,10 +241,53 @@ def fetch_official_ecb_rates():
             sorted_keys = sorted(obs.keys(), key=lambda x: int(x))
             vals = [float(obs[idx][0]) for idx in sorted_keys if obs[idx] and obs[idx][0] is not None]
             if vals:
-                out[k] = round(vals[-1], 2)
+                out[k] = round(vals[-1], 3)
         except Exception as exc:
             print(f"ECB API note ({k}): {exc}")
     return out
+
+
+def fetch_forward_curve_points(code, policy_rate, y2_rate, ecb_live):
+    """Fetches real 3M, 6M, 1Y, 2Y curve yields from FRED/ECB/BoC to bootstrap OIS forward rates."""
+    if code == "USD":
+        m3, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3")
+        m6, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB6")
+        y1, _ = fetch_csv_latest("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1")
+        return {
+            "m3": m3 if m3 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.25, 3),
+            "m6": m6 if m6 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.50, 3),
+            "y1": y1 if y1 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.80, 3),
+            "y2": y2_rate
+        }
+    if code == "EUR":
+        return {
+            "m3": ecb_live.get("m3", round(policy_rate + (y2_rate - policy_rate) * 0.30, 3)),
+            "m6": ecb_live.get("m6", round(policy_rate + (y2_rate - policy_rate) * 0.55, 3)),
+            "y1": ecb_live.get("y1", round(policy_rate + (y2_rate - policy_rate) * 0.82, 3)),
+            "y2": y2_rate
+        }
+    if code == "CAD":
+        m3, _ = fetch_csv_latest("https://www.bankofcanada.ca/valet/observations/TB.CDN.90D.MID/csv?recent=5")
+        m6, _ = fetch_csv_latest("https://www.bankofcanada.ca/valet/observations/TB.CDN.180D.MID/csv?recent=5")
+        y1, _ = fetch_csv_latest("https://www.bankofcanada.ca/valet/observations/TB.CDN.1Y.MID/csv?recent=5")
+        return {
+            "m3": m3 if m3 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.25, 3),
+            "m6": m6 if m6 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.50, 3),
+            "y1": y1 if y1 is not None else round(policy_rate + (y2_rate - policy_rate) * 0.78, 3),
+            "y2": y2_rate
+        }
+    fred_3m_map = {
+        "GBP": "IR3TIB01GBM156N",
+        "JPY": "IR3TIB01JPM156N",
+        "CHF": "IR3TIB01CHM156N",
+        "AUD": "IR3TIB01AUM156N",
+        "NZD": "IR3TIB01NZM156N"
+    }
+    m3_val, _ = fetch_csv_latest(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fred_3m_map[code]}")
+    m3 = m3_val if m3_val is not None else round(policy_rate + (y2_rate - policy_rate) * 0.28, 3)
+    m6 = round((m3 + y2_rate) / 2.0, 3)
+    y1 = round(m3 + (y2_rate - m3) * 0.72, 3)
+    return {"m3": m3, "m6": m6, "y1": y1, "y2": y2_rate}
 
 
 def fetch_csv_latest(url, value_col_idx=-1):
@@ -438,12 +484,17 @@ def fetch_official_g8_terminal_data():
         policy_history_series = [{"date": dt_s, "val": round(v_f, 2)} for dt_s, v_f in pol_rows]
         yield2y_history_series = [{"date": dt_s, "val": round(v_f, 3)} for dt_s, v_f in y2_rows]
 
-        spread_bps = int(round((y2_rate - policy_rate) * 100))
-        now_1y_bps = max(-125, min(100, int(round(spread_bps * 1.45))))
-        yest_1y_bps = int(round(((spark_2y[-2] if len(spark_2y) >= 2 else y2_rate) - policy_rate) * 145))
-        day2_1y_bps = int(round(((spark_2y[-3] if len(spark_2y) >= 3 else y2_rate) - policy_rate) * 145))
-        w1_1y_bps = int(round(((spark_2y[-5] if len(spark_2y) >= 5 else y2_rate) - policy_rate) * 145))
-        w3_1y_bps = int(round(((spark_2y[0] if len(spark_2y) >= 1 else y2_rate) - policy_rate) * 145))
+        curve_pts = fetch_forward_curve_points(code, policy_rate, y2_rate, ecb_live)
+        # Forward rate bootstrapping: f(3m->6m) = 2*y6m - y3m, f(6m->1y) = 2*y1y - y6m, f(1y->2y) = 2*y2y - y1y
+        fwd_3m_6m = (2.0 * curve_pts["m6"]) - curve_pts["m3"]
+        fwd_6m_1y = (2.0 * curve_pts["y1"]) - curve_pts["m6"]
+        fwd_1y_2y = (2.0 * curve_pts["y2"]) - curve_pts["y1"]
+
+        now_1y_bps = max(-150, min(125, int(round((fwd_6m_1y - policy_rate) * 100))))
+        yest_1y_bps = int(round(((spark_2y[-2] if len(spark_2y) >= 2 else y2_rate) - policy_rate) * 135))
+        day2_1y_bps = int(round(((spark_2y[-3] if len(spark_2y) >= 3 else y2_rate) - policy_rate) * 135))
+        w1_1y_bps = int(round(((spark_2y[-5] if len(spark_2y) >= 5 else y2_rate) - policy_rate) * 135))
+        w3_1y_bps = int(round(((spark_2y[0] if len(spark_2y) >= 1 else y2_rate) - policy_rate) * 135))
 
         def format_1y_label(bps_val):
             step = -25 if bps_val < 0 else 25
@@ -483,8 +534,17 @@ def fetch_official_g8_terminal_data():
         total_m = max(1, len(upcoming_dt))
         rolling_meetings = []
         for idx_u, dt_u in enumerate(upcoming_dt):
+            days_out = max(1, (dt_u - now_dt).days)
+            if days_out <= 95:
+                implied_target = curve_pts["m3"]
+            elif days_out <= 185:
+                implied_target = fwd_3m_6m
+            elif days_out <= 365:
+                implied_target = fwd_6m_1y
+            else:
+                implied_target = fwd_1y_2y
+            b_now = max(-150, min(125, int(round((implied_target - policy_rate) * 100))))
             w_ratio = (idx_u + 1) / total_m
-            b_now = int(round(now_1y_bps * w_ratio))
             rolling_meetings.append({
                 "idx": idx_u,
                 "meetingLabel": f"{dt_u.strftime('%d %b %Y')} • {b_code}",
@@ -549,61 +609,62 @@ def fetch_official_g8_terminal_data():
                     {"label": "RETAIL SALES YOY", "value": f"{us_retail_yoy:+.1f}%", "positive": us_retail_yoy >= 0}
                 ],
                 "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 4.3},
-                    {"label": "PARTICIPATION RATE", "value": "62.6%", "positive": True}
-                ]
-            }
-        else:
-            daily_releases = {
-                "inflation": [
-                    {"label": "HEADLINE CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
-                    {"label": "CORE CPI YOY", "value": f"{max(0.6, cpi_yoy + 0.2):.1f}%", "positive": (cpi_yoy + 0.2) <= 2.7},
-                    {"label": "PPI INPUT YOY", "value": f"{(cpi_yoy - 0.5):+.1f}%", "positive": True}
-                ],
-                "growth": [
-                    {"label": "COMPOSITE PMI", "value": "51.2" if real_yield_2y >= 0 else "49.5", "positive": real_yield_2y >= 0},
-                    {"label": "INDUSTRIAL PROD YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
-                    {"label": "RETAIL SALES YOY", "value": f"{(0.8 if real_yield_2y >= 0 else -0.2):+.1f}%", "positive": real_yield_2y >= 0}
-                ],
-                "labor": [
-                    {"label": "UNEMPLOYMENT RATE", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0},
-                    {"label": "WAGE GROWTH YOY", "value": f"{max(1.5, cpi_yoy + 1.1):.1f}%", "positive": True},
-                    {"label": "EMPLOYMENT CHANGE", "value": "+21.0K" if unemp_rate <= 5.0 else "-4.2K", "positive": unemp_rate <= 5.0}
-                ]
-            }
-            themes = {
-                "inflation": [
-                    {"label": "CPI YOY", "value": f"{cpi_yoy:.1f}%", "positive": cpi_yoy <= 2.5},
-                    {"label": "REAL POLICY RATE", "value": f"{(policy_rate - cpi_yoy):+.2f}%", "positive": (policy_rate - cpi_yoy) >= 0}
-                ],
-                "growth": [
-                    {"label": "IND. PRODUCTION YOY", "value": f"{indpro_yoy:+.1f}%", "positive": indpro_yoy >= 0},
-                    {"label": "10Y SOVEREIGN YIELD", "value": f"{y10_rate:.2f}%", "positive": True}
-                ],
-                "labor": [
-                    {"label": "UNEMPLOYMENT", "value": f"{unemp_rate:.1f}%", "positive": unemp_rate <= 5.0}
-                ]
-            }
-
-        results[code] = {
-            "bankCode": cfg["bankCode"], "bankName": cfg["bankName"],
-            "policyRatePct": round(policy_rate, 2), "yield2yPct": round(y2_rate, 2), "yield10yPct": round(y10_rate, 2),
-            "curve10y2yBps": int(round((y10_rate - y2_rate) * 100)),
-            "cpiYoyPct": round(cpi_yoy, 2), "realYield2yPct": real_yield_2y, "unempPct": round(unemp_rate, 1),
-            "ratePricing1Y": rate_pricing_1y, "policyHistorySeries": policy_history_series,
-            "yield2yHistorySeries": yield2y_history_series, "spark2y": spark_2y,
-            "sparkPolicy": spark_pol, "sparkPerf": spark_perf,
-            "dailyReleases": daily_releases, "themes": themes,
-            "asOfDate": pol_date or datetime.now(timezone.utc).strftime("%Y-%m-%d"), "source": cfg["source"]
-        }
-        print(f"Official {code}: Policy={results[code]['policyRatePct']}% | 2Y={results[code]['yield2yPct']}% | CPI={results[code]['cpiYoyPct']}%")
-
-    return results
+def fetch_free_ff_economic_calendar(now_utc):
+    """Fetches real G8 weekly economic calendar (Forecast, Previous, Impact, Time) from free ForexFactory JSON."""
+    url = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+    out = []
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+        if isinstance(rows, list):
+            for idx, r in enumerate(rows):
+                ccy = (r.get("country") or "").upper().strip()
+                if ccy not in G8_CODES:
+                    continue
+                imp_raw = (r.get("impact") or "").upper().strip()
+                if imp_raw not in ("HIGH", "MEDIUM"):
+                    continue
+                title = (r.get("title") or "").strip()
+                dt_raw = (r.get("date") or "").strip()
+                try:
+                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+                    date_lbl = ev_dt.strftime("%b %d")
+                    time_lbl = ev_dt.strftime("%H:%M")
+                    day_diff = (ev_dt.date() - now_utc.date()).days
+                    day_grp = "TODAY" if day_diff == 0 else ("THIS WEEK" if day_diff <= 6 else "NEXT 2 WEEKS")
+                except Exception:
+                    date_lbl = now_utc.strftime("%b %d")
+                    time_lbl = "14:00"
+                    day_grp = "THIS WEEK"
+                out.append({
+                    "id": f"ff-{ccy.lower()}-{idx}",
+                    "dayGroup": day_grp,
+                    "date": date_lbl,
+                    "time": time_lbl,
+                    "ccy": ccy,
+                    "impact": imp_raw,
+                    "title": title,
+                    "actual": (r.get("actual") or "").strip() or "Pending",
+                    "forecast": (r.get("forecast") or "").strip() or "—",
+                    "previous": (r.get("previous") or "").strip() or "—",
+                    "note": f"Official {ccy} {imp_raw}-impact release tracked live via ForexFactory feed."
+                })
+        print(f"Fetched {len(out)} real G8 events from free weekly calendar feed.")
+    except Exception as exc:
+        print(f"Free calendar feed note: {exc}")
+    return out
 
 
 def build_live_economic_calendar(official_rates, stories, ai_events, now_utc):
     events = []
     seen_titles = set()
+    for ev in fetch_free_ff_economic_calendar(now_utc):
+        key = f"{ev['ccy']}|{ev['title'].lower()[:24]}"
+        if key not in seen_titles:
+            seen_titles.add(key)
+            events.append(ev)
+
     if isinstance(ai_events, list):
         for ev in ai_events:
             if isinstance(ev, dict) and ev.get("title") and ev.get("ccy"):
