@@ -183,8 +183,14 @@ def fetch_live_news_wire():
         ("Federal Reserve", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
         ("European Central Bank", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
         ("Bank of England", "CENTRAL BANKS", "GBP", "https://www.bankofengland.co.uk/rss/news"),
-        ("CNBC Economy", "POLICY", "USD", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
-        ("FX Macro Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=central+bank+interest+rates+forex+inflation&hl=en-US&gl=US&ceid=US:en")
+        ("Bank of Japan Wire", "CENTRAL BANKS", "JPY", "https://news.google.com/rss/search?q=Bank+of+Japan+BoJ+Ueda+yen+interest+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("Swiss National Bank Wire", "CENTRAL BANKS", "CHF", "https://news.google.com/rss/search?q=Swiss+National+Bank+SNB+Schlegel+franc+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("Reserve Bank of Australia Wire", "CENTRAL BANKS", "AUD", "https://news.google.com/rss/search?q=Reserve+Bank+of+Australia+RBA+Bullock+Australian+dollar&hl=en-US&gl=US&ceid=US:en"),
+        ("Reserve Bank of New Zealand Wire", "CENTRAL BANKS", "NZD", "https://news.google.com/rss/search?q=Reserve+Bank+of+New+Zealand+RBNZ+OCR+kiwi+dollar&hl=en-US&gl=US&ceid=US:en"),
+        ("Bank of Canada Wire", "CENTRAL BANKS", "CAD", "https://news.google.com/rss/search?q=Bank+of+Canada+BoC+Macklem+Canadian+dollar+oil&hl=en-US&gl=US&ceid=US:en"),
+        ("Eurozone Macro Wire", "POLICY", "EUR", "https://news.google.com/rss/search?q=ECB+Lagarde+eurozone+inflation+euro+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("UK Macro Wire", "POLICY", "GBP", "https://news.google.com/rss/search?q=Bank+of+England+Bailey+UK+inflation+pound+sterling&hl=en-US&gl=US&ceid=US:en"),
+        ("Geopolitics & Energy Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=geopolitics+oil+tariffs+central+banks+forex&hl=en-US&gl=US&ceid=US:en")
     ]
     stories = []
     seen_titles = set()
@@ -193,7 +199,7 @@ def fetch_live_news_wire():
         try:
             xml_txt = http_get_text(url, timeout=10)
             root = ET.fromstring(xml_txt)
-            items = root.findall(".//item")[:5]
+            items = root.findall(".//item")[:4]
             for it in items:
                 title = (it.findtext("title") or "").strip()
                 link = (it.findtext("link") or "#").strip()
@@ -215,25 +221,32 @@ def fetch_live_news_wire():
 
                 ccy = default_ccy
                 t_up = title.upper()
-                if any(k in t_up for k in ["ECB", "EUROZONE", "LAGARDE", "BUND", "GERMAN"]):
+                if any(k in t_up for k in ["ECB", "EUROZONE", "LAGARDE", "BUND", "GERMAN", "EURO "]):
                     ccy = "EUR"
-                elif any(k in t_up for k in ["BOE", "BANK OF ENGLAND", "BAILEY", "UK ", "STERLING", "GILT"]):
+                elif any(k in t_up for k in ["BOE", "BANK OF ENGLAND", "BAILEY", "UK ", "STERLING", "GILT", "POUND"]):
                     ccy = "GBP"
-                elif any(k in t_up for k in ["BOJ", "BANK OF JAPAN", "UEDA", "YEN", "TOKYO"]):
+                elif any(k in t_up for k in ["BOJ", "BANK OF JAPAN", "UEDA", "YEN", "TOKYO", "JAPAN"]):
                     ccy = "JPY"
-                elif any(k in t_up for k in ["SNB", "SWISS", "FRANC", "SCHLEGEL"]):
+                elif any(k in t_up for k in ["SNB", "SWISS", "FRANC", "SCHLEGEL", "SWITZERLAND"]):
                     ccy = "CHF"
                 elif any(k in t_up for k in ["RBA", "AUSTRALIA", "BULLOCK", "AUSSIE"]):
                     ccy = "AUD"
                 elif any(k in t_up for k in ["RBNZ", "NEW ZEALAND", "KIWI"]):
                     ccy = "NZD"
-                elif any(k in t_up for k in ["BOC", "BANK OF CANADA", "MACKLEM", "LOONIE", "OIL", "WTI"]):
+                elif any(k in t_up for k in ["BOC", "BANK OF CANADA", "MACKLEM", "LOONIE", "CANADA"]):
                     ccy = "CAD"
+                elif any(k in t_up for k in ["FED", "FOMC", "POWELL", "US ", "TREASURY", "DOLLAR"]):
+                    ccy = "USD"
 
-                is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION"])
+                is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION", "EASING"])
                 direction = "BEARISH" if is_bear else "BULLISH"
-                opp_ccy = "USD" if ccy != "USD" else "EUR"
-                opp_dir = "BULLISH" if direction == "BEARISH" else "BEARISH"
+                base_desc = desc[:420] if desc else f"Official institutional wire report impacting {ccy}: {title}."
+                rich_summary = (
+                    f"{base_desc} Market participants across G10 interest rate and foreign exchange desks are actively repricing "
+                    f"front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for {ccy} in response to this headline. "
+                    f"Shifts in central bank forward guidance, inflation persistence, or cross-border capital flows directly alter "
+                    f"{ccy} carry attractiveness and relative fundamental rankings across the G8 strength ladder."
+                )
 
                 stories.append({
                     "title": title,
@@ -242,33 +255,20 @@ def fetch_live_news_wire():
                     "category": default_cat,
                     "currency": ccy,
                     "dir": direction,
-                    "currencyImpacts": [{"code": ccy, "dir": direction}, {"code": opp_ccy, "dir": opp_dir}],
-                    "summaryEn": desc[:320] if desc else f"Institutional wire update on {ccy}: {title}. Market participants are repricing front-end OIS swap curves and sovereign 2Y differentials.",
+                    "currencyImpacts": [{"code": ccy, "dir": direction}],
+                    "summaryEn": rich_summary,
                     "keyTakeaways": [
-                        f"Primary FX Impact: {ccy} ({direction}) via front-end rate expectations and cross-asset liquidity.",
-                        f"Relative Value Watch: Monitor {ccy}/{opp_ccy} spread divergence and VIX regime confirmation."
+                        f"Primary FX Transmission ({ccy} {direction}): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for {ccy}.",
+                        f"Central Bank Policy Path: Alters institutional expectations for upcoming {ccy} rate decisions, terminal rate pricing, and hawk-dove committee balance.",
+                        f"Cross-Asset & Volatility Confirmation: Traders monitor CBOE VIX and High-Yield credit spreads to validate whether {ccy} momentum is backed by macro flows.",
+                        f"Desk Execution Strategy: Pair {ccy} against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment."
                     ],
                     "url": link
                 })
         except Exception as exc:
             print(f"[WARN] RSS feed {source_name} failed: {exc}")
 
-    return stories[:24]
-
-
-def fetch_eodhd_calendar():
-    """Skip economic-events endpoint when unauthorized/unavailable on plan."""
-    if not EODHD_API_KEY:
-        return []
-    return []
-
-
-def compute_1y_rate_pricing(code, policy_rate, y2_yield):
-    """Compute a structured 1Y OIS rate pricing breakdown from policy rate and 2Y yield."""
-    spread_bps = int(round((y2_yield - policy_rate) * 100))
-    step_bps = max(-175, min(125, spread_bps))
-    per_mtg = step_bps / 4.0
-    print(f"[INFO] {code} OIS calc -> policy={policy_rate:.2f}%, y2={y2_yield:.2f}%, spread={spread_bps:+d} bps")
+    return stories[:36]
     meetings = []
     labels = [
         f"Next Meeting • {code}",
@@ -301,19 +301,19 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
         meetings.append({
             "meetingLabel": lbl,
             "impliedRate": imp,
-            "now": {"label": now_txt},
-            "yesterday": {"label": yest_txt},
-            "week1": {"label": w1_txt},
-            "week3": {"label": w3_txt}
-        })
-
-    terminal_imp = meetings[-1]["impliedRate"] if meetings else policy_rate
-    now_bps = int(round((terminal_imp - policy_rate) * 100))
+    risk_score = max(1, min(99, int(round(100 - (vix * 3.1)))))
     return {
-        "nowBps": now_bps,
-        "nowSummary": f"{now_bps:+d} bps over 1Y (Implied {terminal_imp:.2f}%)",
-        "shiftCommentary": f"Derived from {code} policy rate ({policy_rate:.2f}%) vs 2Y yield ({y2_yield:.2f}%).",
-        "meetings": meetings
+        "regime": regime,
+        "vix": vix,
+        "vix3m": vix3m,
+        "vixTermSpread": term_spread,
+        "sp500": sp500,
+        "sp500ChgPct": sp_chg,
+        "wtiOil": wti,
+        "goldSpot": gold,
+        "hySpreadBps": hy_spread,
+        "riskSentimentScore": risk_score,
+        "riskOffIntensity": 100 - risk_score
     }
 
 
