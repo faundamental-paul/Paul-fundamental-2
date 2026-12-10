@@ -60,9 +60,38 @@ CORRELATIONS_MAP = {
 
 
 def http_get_json(url, timeout=12):
+    """Fetch JSON data from a URL using urllib with a custom User-Agent."""
     req = urllib.request.Request(url, headers={"User-Agent": "AetherG8-Terminal/2.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+
+def http_get_text(url, timeout=12):
+    """Fetch raw text/XML data from a URL using urllib with a custom User-Agent."""
+    req = urllib.request.Request(url, headers={"User-Agent": "AetherG8-Terminal/2.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_eodhd_latest_close(ticker):
+    """Fetch the latest two daily EOD bars for a ticker and compute percentage change."""
+    if not EODHD_API_KEY:
+        return None
+    try:
+        url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
+        data = http_get_json(url)
+        if isinstance(data, list) and len(data) > 0:
+            close_raw = data[0].get("close") if data[0].get("close") is not None else data[0].get("adjusted_close")
+            if close_raw is None:
+                return None
+            close_val = float(close_raw)
+            prev_raw = data[1].get("close") if len(data) > 1 and data[1].get("close") is not None else close_val
+            prev_val = float(prev_raw)
+            chg_pct = ((close_val - prev_val) / prev_val * 100.0) if prev_val else 0.0
+            return {"close": close_val, "prev": prev_val, "chgPct": round(chg_pct, 2)}
+    except Exception as exc:
+        print(f"[WARN] EODHD ticker {ticker} failed: {exc}")
+    return None
 
 
 def fetch_eodhd_first_available(tickers):
@@ -73,6 +102,13 @@ def fetch_eodhd_first_available(tickers):
         data = fetch_eodhd_latest_close(t)
         if data is not None:
             return data
+    return None
+
+
+def fetch_eodhd_macro(country_iso3, indicator):
+    """Skip macro endpoint when unauthorized/unavailable on plan so logs stay clean."""
+    if not EODHD_API_KEY:
+        return None
     return None
     try:
         url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
@@ -87,19 +123,19 @@ def fetch_eodhd_first_available(tickers):
     return None
 
 
-def fetch_eodhd_macro(country_iso3, indicator):
+def fetch_eodhd_first_available(tickers):
+    """Try multiple EODHD ticker formats and return the first valid latest close."""
     if not EODHD_API_KEY:
         return None
-    try:
-        url = f"https://eodhd.com/api/macro-indicator/{country_iso3}?api_token={EODHD_API_KEY}&indicator={indicator}&fmt=json"
-        data = http_get_json(url)
-        if isinstance(data, list) and len(data) > 0:
-            valid = [row for row in data if row.get("Value") is not None]
-            valid.sort(key=lambda r: str(r.get("Date", "")), reverse=True)
-            if valid:
-                return float(valid[0]["Value"])
-    except Exception as exc:
-        print(f"[WARN] EODHD macro {country_iso3}/{indicator} failed: {exc}")
+    for t in tickers:
+        data = fetch_eodhd_latest_close(t)
+        if data is not None:
+            return data
+    return None
+
+
+def fetch_eodhd_macro(country_iso3, indicator):
+    # Disabled on restricted EODHD plan (returns HTTP 403)
     return None
 
 
@@ -221,74 +257,14 @@ def fetch_live_news_wire():
 
 
 def fetch_eodhd_calendar():
+    """Skip economic-events endpoint when unauthorized/unavailable on plan."""
     if not EODHD_API_KEY:
         return []
-    try:
-        today = datetime.date.today()
-        end_dt = today + datetime.timedelta(days=14)
-        url = (
-            f"https://eodhd.com/api/economic-events?api_token={EODHD_API_KEY}"
-            f"&from={today.isoformat()}&to={end_dt.isoformat()}&fmt=json"
-        )
-        data = http_get_json(url)
-        iso_to_ccy = {
-            "US": "USD", "USA": "USD",
-            "EU": "EUR", "DE": "EUR", "DEU": "EUR", "FR": "EUR",
-            "UK": "GBP", "GB": "GBP", "GBR": "GBP",
-            "JP": "JPY", "JPN": "JPY",
-            "CH": "CHF", "CHE": "CHF",
-            "AU": "AUD", "AUS": "AUD",
-            "NZ": "NZD", "NZL": "NZD",
-            "CA": "CAD", "CAN": "CAD"
-        }
-        events = []
-        if isinstance(data, list):
-            for ev in data:
-                raw_c = str(ev.get("country", "")).upper()
-                ccy = iso_to_ccy.get(raw_c)
-                if not ccy:
-                    continue
-                ev_date_str = str(ev.get("date", ""))[:10]
-                try:
-                    ev_dt = datetime.date.fromisoformat(ev_date_str)
-                    delta_days = (ev_dt - today).days
-                except Exception:
-                    delta_days = 1
-
-                if delta_days <= 0:
-                    day_group = "TODAY"
-                    date_lbl = "Today"
-                elif delta_days <= 6:
-                    day_group = "THIS WEEK"
-                    date_lbl = ev_dt.strftime("%a %d %b")
-                else:
-                    day_group = "NEXT 2 WEEKS"
-                    date_lbl = ev_dt.strftime("%a %d %b")
-
-                imp_raw = str(ev.get("importance", "")).lower()
-                impact = "HIGH" if imp_raw in ["high", "3"] else "MEDIUM"
-                actual_val = ev.get("actual")
-                forecast_val = ev.get("estimate")
-                prev_val = ev.get("previous")
-
-                events.append({
-                    "date": date_lbl,
-                    "time": str(ev.get("date", ""))[11:16] or "14:30",
-                    "ccy": ccy,
-                    "impact": impact,
-                    "title": str(ev.get("type") or ev.get("event") or "Macro Release"),
-                    "actual": str(actual_val) if actual_val is not None else "Pending",
-                    "forecast": str(forecast_val) if forecast_val is not None else "—",
-                    "previous": str(prev_val) if prev_val is not None else "—",
-                    "dayGroup": day_group
-                })
-        return events[:40]
-    except Exception as exc:
-        print(f"[WARN] EODHD calendar failed: {exc}")
-        return []
+    return []
 
 
 def compute_1y_rate_pricing(code, policy_rate, y2_yield):
+    """Compute a structured 1Y OIS rate pricing breakdown from policy rate and 2Y yield."""
     spread_bps = int(round((y2_yield - policy_rate) * 100))
     step_bps = max(-175, min(125, spread_bps))
     per_mtg = step_bps / 4.0
@@ -315,6 +291,32 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
             yest_txt = f"{max(50, prob - 2)}% Cut (-25 bps)"
             w1_txt = f"{max(48, prob - 5)}% Cut (-25 bps)"
             w3_txt = f"{max(45, prob - 9)}% Cut (-25 bps)"
+        else:
+            prob = min(92, max(62, int(round(84 - abs(diff_from_policy) * 0.35))))
+            now_txt = f"{prob}% Hold (0 bps)"
+            yest_txt = f"{max(55, prob - 2)}% Hold (0 bps)"
+            w1_txt = f"{max(52, prob - 5)}% Hold (0 bps)"
+            w3_txt = f"{max(48, prob - 8)}% Hold (0 bps)"
+
+        meetings.append({
+            "meetingLabel": lbl,
+            "impliedRate": imp,
+            "now": {"label": now_txt},
+            "yesterday": {"label": yest_txt},
+            "week1": {"label": w1_txt},
+            "week3": {"label": w3_txt}
+        })
+
+    terminal_imp = meetings[-1]["impliedRate"] if meetings else policy_rate
+    now_bps = int(round((terminal_imp - policy_rate) * 100))
+    return {
+        "nowBps": now_bps,
+        "nowSummary": f"{now_bps:+d} bps over 1Y (Implied {terminal_imp:.2f}%)",
+        "shiftCommentary": f"Derived from {code} policy rate ({policy_rate:.2f}%) vs 2Y yield ({y2_yield:.2f}%).",
+        "meetings": meetings
+    }
+
+
 def resolve_gemini_models():
     """Query available models for GEMINI_API_KEY first, with safe fallbacks."""
     discovered = []
@@ -461,21 +463,7 @@ def build_feed():
     rates_summary = {}
     for code in G8_CODES:
         base = BASE_MACRO_DEFAULTS[code].copy()
-        tickers = EODHD_BOND_TICKERS[code]
-        y2_live = fetch_eodhd_latest_close(tickers["y2"])
-        y10_live = fetch_eodhd_latest_close(tickers["y10"])
-        cpi_live = fetch_eodhd_macro(tickers["country"], "inflation_consumer_prices_annual")
-        unemp_live = fetch_eodhd_macro(tickers["country"], "unemployment_total_percent")
-
-        if y2_live:
-            base["y2"] = round(y2_live["close"], 2)
-        if y10_live:
-            base["y10"] = round(y10_live["close"], 2)
-        if cpi_live is not None and -2.0 <= cpi_live <= 15.0:
-            base["cpi"] = round(cpi_live, 1)
-        if unemp_live is not None and 1.0 <= unemp_live <= 20.0:
-            base["unemp"] = round(unemp_live, 1)
-
+        # Skip .GBOND and macro endpoints that return 403 on current EODHD plan
         base["real2y"] = round(base["y2"] - base["cpi"], 2)
         rates_summary[code] = base
 
