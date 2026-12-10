@@ -65,15 +65,15 @@ def http_get_json(url, timeout=12):
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
 
-def http_get_text(url, timeout=12):
-    req = urllib.request.Request(url, headers={"User-Agent": "AetherG8-Terminal/2.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def fetch_eodhd_latest_close(ticker):
+def fetch_eodhd_first_available(tickers):
+    """Try multiple EODHD ticker formats and return the first valid latest close."""
     if not EODHD_API_KEY:
         return None
+    for t in tickers:
+        data = fetch_eodhd_latest_close(t)
+        if data is not None:
+            return data
+    return None
     try:
         url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
         data = http_get_json(url)
@@ -104,11 +104,11 @@ def fetch_eodhd_macro(country_iso3, indicator):
 
 
 def fetch_cross_asset_regime():
-    vix_data = fetch_eodhd_latest_close("VIX.INDX")
-    vix3m_data = fetch_eodhd_latest_close("VIX3M.INDX")
-    sp_data = fetch_eodhd_latest_close("GSPC.INDX")
-    wti_data = fetch_eodhd_latest_close("CL.COMM")
-    gold_data = fetch_eodhd_latest_close("GC.COMM")
+    vix_data = fetch_eodhd_first_available(["VIX.INDX"])
+    vix3m_data = fetch_eodhd_first_available(["VIX3M.INDX"])
+    sp_data = fetch_eodhd_first_available(["GSPC.INDX", "SPY.US"])
+    wti_data = fetch_eodhd_first_available(["CL.COM", "CL.NYMEX", "USOIL.FOREX"])
+    gold_data = fetch_eodhd_first_available(["GC.COM", "GC.COMEX", "XAUUSD.FOREX"])
 
     vix = round(vix_data["close"], 2) if vix_data else 20.4
     vix3m = round(vix3m_data["close"], 2) if vix3m_data else round(vix + 1.35, 2)
@@ -292,6 +292,7 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
     spread_bps = int(round((y2_yield - policy_rate) * 100))
     step_bps = max(-175, min(125, spread_bps))
     per_mtg = step_bps / 4.0
+    print(f"[INFO] {code} OIS calc -> policy={policy_rate:.2f}%, y2={y2_yield:.2f}%, spread={spread_bps:+d} bps")
     meetings = []
     labels = [
         f"Next Meeting • {code}",
@@ -314,26 +315,26 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
             yest_txt = f"{max(50, prob - 2)}% Cut (-25 bps)"
             w1_txt = f"{max(48, prob - 5)}% Cut (-25 bps)"
             w3_txt = f"{max(45, prob - 9)}% Cut (-25 bps)"
-        else:
-            prob = min(88, max(56, int(round(78 - abs(diff_from_policy) * 0.4))))
-            now_txt = f"{prob}% Hold (0 bps)"
-            yest_txt = f"{min(90, prob + 1)}% Hold (0 bps)"
-            w1_txt = f"{min(90, prob + 3)}% Hold (0 bps)"
-            w3_txt = f"{min(90, prob + 5)}% Hold (0 bps)"
-        meetings.append({
-            "meetingLabel": lbl,
-            "impliedRate": imp,
-            "now": {"label": now_txt},
-            "yesterday": {"label": yest_txt},
-            "week1": {"label": w1_txt},
-            "week3": {"label": w3_txt}
-        })
-    return {
-        "nowBps": step_bps,
-        "nowSummary": f"{step_bps:+d} bps priced over 1Y (Implied {meetings[-1]['impliedRate']:.2f}%)",
-        "shiftCommentary": f"2Y sovereign yield ({y2_yield:.2f}%) vs policy rate ({policy_rate:.2f}%) implies {step_bps:+d} bps over 12 months.",
-        "meetings": meetings
-    }
+def resolve_gemini_models():
+    """Query available models for GEMINI_API_KEY first, with safe fallbacks."""
+    discovered = []
+    if GEMINI_API_KEY:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+            data = http_get_json(url, timeout=12)
+            for m in data.get("models", []):
+                name = str(m.get("name", "")).replace("models/", "")
+                methods = m.get("supportedGenerationMethods", []) or []
+                if "gemini" in name and ("generateContent" in methods or not methods):
+                    discovered.append(name)
+        except Exception as exc:
+            print(f"[WARN] Gemini list models failed: {exc}")
+    fallbacks = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+    ordered = []
+    for m in discovered + fallbacks:
+        if m and m not in ordered:
+            ordered.append(m)
+    return ordered
 
 
 def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
@@ -397,7 +398,7 @@ Required JSON Schema:
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"}
     }).encode("utf-8")
 
-    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+    for model in resolve_gemini_models():
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
