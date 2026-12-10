@@ -143,8 +143,8 @@ def fetch_cross_asset_regime():
     vix_data = fetch_eodhd_first_available(["VIX.INDX"])
     vix3m_data = fetch_eodhd_first_available(["VIX3M.INDX"])
     sp_data = fetch_eodhd_first_available(["GSPC.INDX", "SPY.US"])
-    wti_data = fetch_eodhd_first_available(["CL.COM", "CL.NYMEX", "USOIL.FOREX"])
-    gold_data = fetch_eodhd_first_available(["GC.COM", "GC.COMEX", "XAUUSD.FOREX"])
+    wti_data = fetch_eodhd_first_available(["USO.US"])
+    gold_data = fetch_eodhd_first_available(["GLD.US"])
 
     vix = round(vix_data["close"], 2) if vix_data else 20.4
     vix3m = round(vix3m_data["close"], 2) if vix3m_data else round(vix + 1.35, 2)
@@ -318,7 +318,13 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
 
 
 def resolve_gemini_models():
-    """Query available models for GEMINI_API_KEY first, with safe fallbacks."""
+    """Return fast, proven text-generation Gemini models first to avoid 404/429 cascades."""
+    preferred = [
+        "gemini-3.1-flash-lite-preview",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash-lite",
+        "gemini-2.0-flash"
+    ]
     discovered = []
     if GEMINI_API_KEY:
         try:
@@ -327,26 +333,20 @@ def resolve_gemini_models():
             for m in data.get("models", []):
                 name = str(m.get("name", "")).replace("models/", "")
                 methods = m.get("supportedGenerationMethods", []) or []
-                if "gemini" in name and ("generateContent" in methods or not methods):
+                if (
+                    "gemini" in name
+                    and "flash" in name
+                    and not any(bad in name for bad in ["tts", "image", "audio", "transcribe", "embedding", "banana"])
+                    and ("generateContent" in methods or not methods)
+                ):
                     discovered.append(name)
         except Exception as exc:
             print(f"[WARN] Gemini list models failed: {exc}")
-    fallbacks = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     ordered = []
-    for m in discovered + fallbacks:
+    for m in preferred + discovered:
         if m and m not in ordered:
             ordered.append(m)
-    return ordered
-
-
-def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
-    if not GEMINI_API_KEY:
-        return None
-    headlines = [f"[{s['currency']} {s['dir']}] {s['title']}" for s in stories[:12]]
-    prompt = f"""You are a Senior Managing Director & Head of G10 FX Macro Strategy at a Tier-1 investment bank.
-Analyze the live official rates, yields, inflation, labor data, cross-asset regime, and breaking news headlines below.
-Return ONLY valid JSON with two top-level keys: "profiles" and "theses" for all 8 currencies: {json.dumps(G8_CODES)}.
-
+    return ordered[:3]
 CRITICAL DEPTH REQUIREMENT: Write comprehensive, institutional-grade, multi-paragraph analysis (NO short 2-line summaries!).
 - "theRead": Write 7-9 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, whether policymakers discussed rate hikes vs rate cuts vs holding, what they expect for core inflation, wages, and GDP, and how financial conditions are viewed.
 - "whatChanged": Write 5-7 detailed sentences comparing the latest statement to the prior meeting, noting exact wording shifts, dissent votes, forward guidance changes, and how OIS swap markets repriced.
