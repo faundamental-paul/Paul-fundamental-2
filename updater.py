@@ -347,6 +347,22 @@ def resolve_gemini_models():
         if m and m not in ordered:
             ordered.append(m)
     return ordered[:3]
+
+
+def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
+    """Synthesize institutional G8 central bank statements and macro theses via Gemini."""
+    if not GEMINI_API_KEY:
+        return None
+
+    headlines = [
+        {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
+        for s in (stories or [])[:12]
+    ]
+
+    prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
+Analyze the live G8 central bank rates, 2Y/10Y yields, cross-asset risk regime, and breaking news headlines below.
+Return ONLY valid JSON matching the exact schema requested, covering all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.
+
 CRITICAL DEPTH REQUIREMENT: Write comprehensive, institutional-grade, multi-paragraph analysis (NO short 2-line summaries!).
 - "theRead": Write 7-9 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, whether policymakers discussed rate hikes vs rate cuts vs holding, what they expect for core inflation, wages, and GDP, and how financial conditions are viewed.
 - "whatChanged": Write 5-7 detailed sentences comparing the latest statement to the prior meeting, noting exact wording shifts, dissent votes, forward guidance changes, and how OIS swap markets repriced.
