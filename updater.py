@@ -106,40 +106,17 @@ def fetch_eodhd_first_available(tickers):
 
 
 def fetch_eodhd_macro(country_iso3, indicator):
-    """Skip macro endpoint when unauthorized/unavailable on plan so logs stay clean."""
-    if not EODHD_API_KEY:
-        return None
-    return None
-    try:
-        url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
-        data = http_get_json(url)
-        if isinstance(data, list) and len(data) > 0:
-            close_val = float(data[0].get("close") or data[0].get("adjusted_close"))
-            prev_val = float(data[1].get("close")) if len(data) > 1 and data[1].get("close") else close_val
-            chg_pct = ((close_val - prev_val) / prev_val * 100.0) if prev_val else 0.0
-            return {"close": close_val, "prev": prev_val, "chgPct": round(chg_pct, 2)}
-    except Exception as exc:
-        print(f"[WARN] EODHD ticker {ticker} failed: {exc}")
+    """Disabled on restricted EODHD plan (returns HTTP 403)."""
     return None
 
 
-def fetch_eodhd_first_available(tickers):
-    """Try multiple EODHD ticker formats and return the first valid latest close."""
-    if not EODHD_API_KEY:
-        return None
-    for t in tickers:
-        data = fetch_eodhd_latest_close(t)
-        if data is not None:
-            return data
-    return None
-
-
-def fetch_eodhd_macro(country_iso3, indicator):
-    # Disabled on restricted EODHD plan (returns HTTP 403)
-    return None
+def fetch_eodhd_calendar():
+    """Disabled on restricted EODHD plan (returns HTTP 403)."""
+    return []
 
 
 def fetch_cross_asset_regime():
+    """Fetch live cross-asset volatility, equity, oil, and gold prices from EODHD."""
     vix_data = fetch_eodhd_first_available(["VIX.INDX"])
     vix3m_data = fetch_eodhd_first_available(["VIX3M.INDX"])
     sp_data = fetch_eodhd_first_available(["GSPC.INDX", "SPY.US"])
@@ -162,7 +139,7 @@ def fetch_cross_asset_regime():
     else:
         regime = "CAUTIOUS"
 
-    risk_score = max(8, min(92, int(round(100 - (vix * 3.1)))))
+    risk_score = max(1, min(99, int(round(100 - (vix * 3.1)))))
     return {
         "regime": regime,
         "vix": vix,
@@ -179,6 +156,7 @@ def fetch_cross_asset_regime():
 
 
 def fetch_live_news_wire():
+    """Fetch live RSS feeds for all G8 central banks, macro policy, and geopolitics."""
     rss_feeds = [
         ("Federal Reserve", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
         ("European Central Bank", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
@@ -269,6 +247,12 @@ def fetch_live_news_wire():
             print(f"[WARN] RSS feed {source_name} failed: {exc}")
 
     return stories[:36]
+
+
+def compute_1y_rate_pricing(code, policy_rate, y2_yield):
+    """Compute implied 1-year rate path from policy rate and 2Y yield."""
+    spread_bps = round((y2_yield - policy_rate) * 100.0)
+    per_mtg = spread_bps / 4.0
     meetings = []
     labels = [
         f"Next Meeting • {code}",
@@ -282,38 +266,21 @@ def fetch_live_news_wire():
         if diff_from_policy >= 18:
             prob = min(92, max(55, int(round(62 + abs(diff_from_policy) * 0.45))))
             now_txt = f"{prob}% Hike (+25 bps)"
-            yest_txt = f"{max(50, prob - 2)}% Hike (+25 bps)"
-            w1_txt = f"{max(48, prob - 5)}% Hike (+25 bps)"
-            w3_txt = f"{max(45, prob - 9)}% Hike (+25 bps)"
         elif diff_from_policy <= -18:
             prob = min(94, max(58, int(round(65 + abs(diff_from_policy) * 0.40))))
             now_txt = f"{prob}% Cut (-25 bps)"
-            yest_txt = f"{max(50, prob - 2)}% Cut (-25 bps)"
-            w1_txt = f"{max(48, prob - 5)}% Cut (-25 bps)"
-            w3_txt = f"{max(45, prob - 9)}% Cut (-25 bps)"
         else:
             prob = min(92, max(62, int(round(84 - abs(diff_from_policy) * 0.35))))
             now_txt = f"{prob}% Hold (0 bps)"
-            yest_txt = f"{max(55, prob - 2)}% Hold (0 bps)"
-            w1_txt = f"{max(52, prob - 5)}% Hold (0 bps)"
-            w3_txt = f"{max(48, prob - 8)}% Hold (0 bps)"
-
         meetings.append({
             "meetingLabel": lbl,
             "impliedRate": imp,
-    risk_score = max(1, min(99, int(round(100 - (vix * 3.1)))))
+            "nowPricing": now_txt
+        })
     return {
-        "regime": regime,
-        "vix": vix,
-        "vix3m": vix3m,
-        "vixTermSpread": term_spread,
-        "sp500": sp500,
-        "sp500ChgPct": sp_chg,
-        "wtiOil": wti,
-        "goldSpot": gold,
-        "hySpreadBps": hy_spread,
-        "riskSentimentScore": risk_score,
-        "riskOffIntensity": 100 - risk_score
+        "cumulativeShiftBps": spread_bps,
+        "terminalImpliedRate": round(max(0.0, policy_rate + spread_bps / 100.0), 2),
+        "meetings": meetings
     }
 
 
@@ -433,6 +400,7 @@ Required JSON Schema:
 
 
 def compute_composite_g8_score(code, prof, cross_asset, ai_bias):
+    """Compute composite 1-100 fundamental currency strength score."""
     score = 50.0
     real_2y = prof["real2y"]
     policy = prof["policy"]
@@ -458,7 +426,7 @@ def compute_composite_g8_score(code, prof, cross_asset, ai_bias):
     vix = cross_asset["vix"]
     wti = cross_asset["wtiOil"]
     if vix >= 20.0:
-        if code in ["USD", "CHF"]:
+        if code in ["USD", "CHF", "JPY"]:
             score += 6.5
         elif code in ["AUD", "NZD"]:
             score -= 7.0
@@ -472,6 +440,7 @@ def compute_composite_g8_score(code, prof, cross_asset, ai_bias):
 
 
 def build_feed():
+    """Main entry point to assemble and write feed.json."""
     cross_asset = fetch_cross_asset_regime()
     stories = fetch_live_news_wire()
     calendar_events = fetch_eodhd_calendar()
@@ -479,7 +448,6 @@ def build_feed():
     rates_summary = {}
     for code in G8_CODES:
         base = BASE_MACRO_DEFAULTS[code].copy()
-        # Skip .GBOND and macro endpoints that return 403 on current EODHD plan
         base["real2y"] = round(base["y2"] - base["cpi"], 2)
         rates_summary[code] = base
 
