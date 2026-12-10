@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:31:38.117819+00:00",
+  "updatedAt": "2026-12-10T17:49:17.809332+00:00",
   "dataSource": "EODHD + Official RSS + Gemini AI",
   "crossAsset": {
     "regime": "RISK-OFF",
@@ -9,7 +9,7 @@
     "sp500": 7108.0,
     "sp500ChgPct": -2.07,
     "wtiOil": 79.85,
-    "goldSpot": 2684.5,
+    "goldSpot": 3746.4,
     "hySpreadBps": 342,
     "riskSentimentScore": 25,
     "riskOffIntensity": 75
@@ -52,55 +52,55 @@
       },
       "ratePricing1Y": {
         "nowBps": 22,
-        "nowSummary": "+22 bps priced over 1Y (Implied 4.10%)",
-        "shiftCommentary": "2Y sovereign yield (4.10%) vs policy rate (3.88%) implies +22 bps over 12 months.",
+        "nowSummary": "+22 bps over 1Y (Implied 4.10%)",
+        "shiftCommentary": "Derived from USD policy rate (3.88%) vs 2Y yield (4.10%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • USD",
             "impliedRate": 3.94,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "82% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "77% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "week1": {
-              "label": "79% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "81% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • USD",
             "impliedRate": 3.99,
             "now": {
-              "label": "74% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "75% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "77% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "79% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • USD",
             "impliedRate": 4.04,
             "now": {
-              "label": "72% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "73% Hold (0 bps)"
+              "label": "76% Hold (0 bps)"
             },
             "week1": {
-              "label": "75% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "week3": {
-              "label": "77% Hold (0 bps)"
+              "label": "70% Hold (0 bps)"
             }
           },
           {
@@ -159,23 +159,23 @@
       },
       "ratePricing1Y": {
         "nowBps": -47,
-        "nowSummary": "-47 bps priced over 1Y (Implied 2.28%)",
-        "shiftCommentary": "2Y sovereign yield (2.28%) vs policy rate (2.75%) implies -47 bps over 12 months.",
+        "nowSummary": "-47 bps over 1Y (Implied 2.28%)",
+        "shiftCommentary": "Derived from EUR policy rate (2.75%) vs 2Y yield (2.28%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • EUR",
             "impliedRate": 2.63,
             "now": {
-              "label": "73% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "74% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "78% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             }
           },
           {
@@ -266,23 +266,23 @@
       },
       "ratePricing1Y": {
         "nowBps": -45,
-        "nowSummary": "-45 bps priced over 1Y (Implied 4.05%)",
-        "shiftCommentary": "2Y sovereign yield (4.05%) vs policy rate (4.50%) implies -45 bps over 12 months.",
+        "nowSummary": "-45 bps over 1Y (Implied 4.05%)",
+        "shiftCommentary": "Derived from GBP policy rate (4.50%) vs 2Y yield (4.05%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • GBP",
             "impliedRate": 4.39,
             "now": {
-              "label": "74% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "75% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "77% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "79% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             }
           },
           {
@@ -373,23 +373,23 @@
       },
       "ratePricing1Y": {
         "nowBps": 37,
-        "nowSummary": "+37 bps priced over 1Y (Implied 0.62%)",
-        "shiftCommentary": "2Y sovereign yield (0.62%) vs policy rate (0.25%) implies +37 bps over 12 months.",
+        "nowSummary": "+37 bps over 1Y (Implied 0.62%)",
+        "shiftCommentary": "Derived from JPY policy rate (0.25%) vs 2Y yield (0.62%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • JPY",
             "impliedRate": 0.34,
             "now": {
-              "label": "74% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "75% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "week1": {
-              "label": "77% Hold (0 bps)"
+              "label": "76% Hold (0 bps)"
             },
             "week3": {
-              "label": "79% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             }
           },
           {
@@ -480,71 +480,71 @@
       },
       "ratePricing1Y": {
         "nowBps": 9,
-        "nowSummary": "+9 bps priced over 1Y (Implied 0.34%)",
-        "shiftCommentary": "2Y sovereign yield (0.34%) vs policy rate (0.25%) implies +9 bps over 12 months.",
+        "nowSummary": "+9 bps over 1Y (Implied 0.34%)",
+        "shiftCommentary": "Derived from CHF policy rate (0.25%) vs 2Y yield (0.34%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • CHF",
             "impliedRate": 0.27,
             "now": {
-              "label": "77% Hold (0 bps)"
+              "label": "83% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "78% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             },
             "week1": {
-              "label": "80% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week3": {
-              "label": "82% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • CHF",
             "impliedRate": 0.29,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "83% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "77% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             },
             "week1": {
-              "label": "79% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week3": {
-              "label": "81% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • CHF",
             "impliedRate": 0.32,
             "now": {
-              "label": "75% Hold (0 bps)"
+              "label": "82% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "week1": {
-              "label": "78% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "80% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • CHF",
             "impliedRate": 0.34,
             "now": {
-              "label": "74% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "75% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "week1": {
-              "label": "77% Hold (0 bps)"
+              "label": "76% Hold (0 bps)"
             },
             "week3": {
-              "label": "79% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             }
           }
         ]
@@ -587,39 +587,39 @@
       },
       "ratePricing1Y": {
         "nowBps": -28,
-        "nowSummary": "-28 bps priced over 1Y (Implied 3.82%)",
-        "shiftCommentary": "2Y sovereign yield (3.82%) vs policy rate (4.10%) implies -28 bps over 12 months.",
+        "nowSummary": "-28 bps over 1Y (Implied 3.82%)",
+        "shiftCommentary": "Derived from AUD policy rate (4.10%) vs 2Y yield (3.82%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • AUD",
             "impliedRate": 4.03,
             "now": {
-              "label": "75% Hold (0 bps)"
+              "label": "82% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "week1": {
-              "label": "78% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "80% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • AUD",
             "impliedRate": 3.96,
             "now": {
-              "label": "72% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "73% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week1": {
-              "label": "75% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "week3": {
-              "label": "77% Hold (0 bps)"
+              "label": "71% Hold (0 bps)"
             }
           },
           {
@@ -694,23 +694,23 @@
       },
       "ratePricing1Y": {
         "nowBps": -40,
-        "nowSummary": "-40 bps priced over 1Y (Implied 3.35%)",
-        "shiftCommentary": "2Y sovereign yield (3.35%) vs policy rate (3.75%) implies -40 bps over 12 months.",
+        "nowSummary": "-40 bps over 1Y (Implied 3.35%)",
+        "shiftCommentary": "Derived from NZD policy rate (3.75%) vs 2Y yield (3.35%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • NZD",
             "impliedRate": 3.65,
             "now": {
-              "label": "74% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "75% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "77% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "79% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             }
           },
           {
@@ -801,55 +801,55 @@
       },
       "ratePricing1Y": {
         "nowBps": -23,
-        "nowSummary": "-23 bps priced over 1Y (Implied 3.02%)",
-        "shiftCommentary": "2Y sovereign yield (3.02%) vs policy rate (3.25%) implies -23 bps over 12 months.",
+        "nowSummary": "-23 bps over 1Y (Implied 3.02%)",
+        "shiftCommentary": "Derived from CAD policy rate (3.25%) vs 2Y yield (3.02%).",
         "meetings": [
           {
             "meetingLabel": "Next Meeting • CAD",
             "impliedRate": 3.19,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "82% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "77% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "week1": {
-              "label": "79% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "81% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • CAD",
             "impliedRate": 3.13,
             "now": {
-              "label": "73% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "74% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "78% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • CAD",
             "impliedRate": 3.08,
             "now": {
-              "label": "71% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "72% Hold (0 bps)"
+              "label": "76% Hold (0 bps)"
             },
             "week1": {
-              "label": "74% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Hold (0 bps)"
             }
           },
           {
@@ -1379,7 +1379,7 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQWZUWG5JUUlHRGpfSlE2LVhiQUpncWR0NGswVG5Ka1NlNE9BSGxhQWRSTHRfX2pqeW1Sc1VOdEUyNzZ1QWN2Y3dKU202ZGtQNEpZb3VaMlJSN1VudmdaRTRTazFQYldHYzY4dEJoaFdtRFlOV1RiLV9mWFRlWldDdzhyUEE0VFp2ZHdpSE1HM0xpMjFXZVdFdVp6UjdUcVVmdDI1TE0zVGtrYWJIUTRNTVZINUdVQQ?oc=5"
     },
     {
-      "title": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again - Bloomberg.com",
+      "title": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again - Bloomberg",
       "source": "FX Macro Wire",
       "publishedAt": "2026-12-10T09:46:39+00:00",
       "category": "GEOPOLITICS",
@@ -1395,7 +1395,7 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again&nbsp;&nbsp;Bloomberg.com",
+      "summaryEn": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again&nbsp;&nbsp;Bloomberg",
       "keyTakeaways": [
         "Primary FX Impact: CHF (BULLISH) via front-end rate expectations and cross-asset liquidity.",
         "Relative Value Watch: Monitor CHF/USD spread divergence and VIX regime confirmation."
@@ -1427,9 +1427,9 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeWRUN2FMeUJUenNWMl92NkFJaGZwLWZIdU94U2VjSlV6MGRFcGllQlkwdnBhTVFkVFBtekZzdUo0V1VFdC1JdlJ5dDhPZS1XSEpJZ3AzRzhGY1ZhOVIwckJWUmVuTXJfY2Q2WkdVSF96Yk1fZWdDYUtBM2pWTVZLWmNfM0ZtWEdGdEk3WGRZNkFYazFYRzN5VWxTUdIBmwFBVV95cUxPS0ppMHQ0cEtfODBNRGdMbVpVbkRlTWdKVEhxZHNyeG5fcDlhSWRoZndteFNOTV9hVUZPeGlJYzdnSGdlZEFZLVB4YUllb09GWWg3OWloX3I2X0piUG1aeUR2WU5fTTRLS1NlaU81QWFoNkdEcGpCYTQ5QkE4RTY0bVhmX0V6cms2cTFwaHNhYzBJWkJOMk1wRDV6NA?oc=5"
     },
     {
-      "title": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data - FXStreet",
+      "title": "Why US Fed Hiked Interest Rates And What It Means For India, World Economy - NDTV",
       "source": "FX Macro Wire",
-      "publishedAt": "2026-12-10T07:48:45+00:00",
+      "publishedAt": "2026-12-10T01:37:03+00:00",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1443,12 +1443,12 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data&nbsp;&nbsp;FXStreet",
+      "summaryEn": "Why US Fed Hiked Interest Rates And What It Means For India, World Economy&nbsp;&nbsp;NDTV",
       "keyTakeaways": [
         "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZHF1U1duODJnOXdXNlNlNC1xcjRCRDhsMS1qUnV0enc2LVFURzJjYWFVaDFrQmtVMjZ6cWVuYi1BZXZiSmQ0dVdRdGcyZlBVUjR0aVo3X0x6VGpheHRjXzVZVmdNdFFfU3JRWGtGeEI0cjQwSFRNUXpWRzBQVThUN1J5VDRiaERxX2dJRS1oekRtUTZEMG1FN0FFbHlQTDBqa2tocEw1OHpBSWpoRmU4SzRJOEFMeVM5OWotY1FvejRtQVU?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNGZsRk1SOS1nNzFPM25sQUJlUDZwTXZNeU9BSVd2cFJLSTB1aXZIMGppVDk1ZEV2WGdvWUJ0MlA4cmR1ME11MkJNYm1IU1dEenJLa01CblgwbkVUUG00bjVPbVVnenpvMi1TejdXa3Rxb2F4RHNIblc5VHY5UXRnNGhtMWpULUhZc3ZaTk0xbmxwbG1xMlR2WURuMnppYU5nTC1vX2xZN2lZbVA1Z3pMdklVaTdTeXJf0gHAAUFVX3lxTE4wQ1pfQkt4Q2psRjdVVHpNdjhHNnlueUpnSzBuYXE3TmxSYm5ad3NEYUpOQVIydFllYmtObHNCUUxEMDh4TEdGeFRBOFg0aVNIM0RKZUJqNHhjUU1TdEIwc1Z2aERaU3Qxa01rR2tJd3I2cFF2MW5xVFZWZU94S1RxbXhoa0JCTGI2MnZPYVBVLXRiYm0tNzJOTUpZdThJTTJ4aEhOZ1dBRkUtN3NnX09GQkZQUklJUXU0S3dpbDg4bQ?oc=5"
     }
   ],
   "calendarEvents": []
