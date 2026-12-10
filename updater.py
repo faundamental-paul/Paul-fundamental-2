@@ -290,7 +290,7 @@ def fetch_eodhd_calendar():
 
 def compute_1y_rate_pricing(code, policy_rate, y2_yield):
     spread_bps = int(round((y2_yield - policy_rate) * 100))
-    step_bps = max(-175, min(100, spread_bps))
+    step_bps = max(-175, min(125, spread_bps))
     per_mtg = step_bps / 4.0
     meetings = []
     labels = [
@@ -301,19 +301,32 @@ def compute_1y_rate_pricing(code, policy_rate, y2_yield):
     ]
     for idx, lbl in enumerate(labels):
         imp = max(0.0, round(policy_rate + (per_mtg * (idx + 1)) / 100.0, 2))
-        if per_mtg <= -12:
-            now_txt = "78% Cut (-25 bps)"
-        elif per_mtg >= 10:
-            now_txt = "64% Hike (+25 bps)"
+        diff_from_policy = (imp - policy_rate) * 100.0
+        if diff_from_policy >= 18:
+            prob = min(92, max(55, int(round(62 + abs(diff_from_policy) * 0.45))))
+            now_txt = f"{prob}% Hike (+25 bps)"
+            yest_txt = f"{max(50, prob - 2)}% Hike (+25 bps)"
+            w1_txt = f"{max(48, prob - 5)}% Hike (+25 bps)"
+            w3_txt = f"{max(45, prob - 9)}% Hike (+25 bps)"
+        elif diff_from_policy <= -18:
+            prob = min(94, max(58, int(round(65 + abs(diff_from_policy) * 0.40))))
+            now_txt = f"{prob}% Cut (-25 bps)"
+            yest_txt = f"{max(50, prob - 2)}% Cut (-25 bps)"
+            w1_txt = f"{max(48, prob - 5)}% Cut (-25 bps)"
+            w3_txt = f"{max(45, prob - 9)}% Cut (-25 bps)"
         else:
-            now_txt = "76% Hold (0 bps)"
+            prob = min(88, max(56, int(round(78 - abs(diff_from_policy) * 0.4))))
+            now_txt = f"{prob}% Hold (0 bps)"
+            yest_txt = f"{min(90, prob + 1)}% Hold (0 bps)"
+            w1_txt = f"{min(90, prob + 3)}% Hold (0 bps)"
+            w3_txt = f"{min(90, prob + 5)}% Hold (0 bps)"
         meetings.append({
             "meetingLabel": lbl,
             "impliedRate": imp,
             "now": {"label": now_txt},
-            "yesterday": {"label": now_txt},
-            "week1": {"label": now_txt},
-            "week3": {"label": now_txt}
+            "yesterday": {"label": yest_txt},
+            "week1": {"label": w1_txt},
+            "week3": {"label": w3_txt}
         })
     return {
         "nowBps": step_bps,
