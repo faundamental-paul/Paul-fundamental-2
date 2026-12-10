@@ -1,6 +1,7 @@
 import os
 import json
 import re
+import time
 import datetime
 import urllib.request
 import urllib.parse
@@ -9,42 +10,18 @@ from email.utils import parsedate_to_datetime
 
 EODHD_API_KEY = os.environ.get("EODHD_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 G8_CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
-EODHD_BOND_TICKERS = {
-    "USD": {"y2": "US2Y.GBOND", "y10": "US10Y.GBOND", "country": "USA"},
-    "EUR": {"y2": "DE2Y.GBOND", "y10": "DE10Y.GBOND", "country": "DEU"},
-    "GBP": {"y2": "UK2Y.GBOND", "y10": "UK10Y.GBOND", "country": "GBR"},
-    "JPY": {"y2": "JP2Y.GBOND", "y10": "JP10Y.GBOND", "country": "JPN"},
-    "CHF": {"y2": "CH2Y.GBOND", "y10": "CH10Y.GBOND", "country": "CHE"},
-    "AUD": {"y2": "AU2Y.GBOND", "y10": "AU10Y.GBOND", "country": "AUS"},
-    "NZD": {"y2": "NZ2Y.GBOND", "y10": "NZ10Y.GBOND", "country": "NZL"},
-    "CAD": {"y2": "CA2Y.GBOND", "y10": "CA10Y.GBOND", "country": "CAN"}
-}
-
 BASE_MACRO_DEFAULTS = {
-    "USD": {"bank": "Federal Reserve (FOMC)", "policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2, "nextMeeting": "Jan 29", "cotNet": "Net Long +14,200 contracts"},
-    "CHF": {"bank": "Swiss National Bank (SNB)", "policy": 0.25, "y2": 0.34, "y10": 0.58, "cpi": 0.7, "unemp": 2.6, "nextMeeting": "Mar 20", "cotNet": "Net Short -18,400 (Covering)"},
-    "GBP": {"bank": "Bank of England (BoE)", "policy": 4.50, "y2": 4.05, "y10": 4.42, "cpi": 2.5, "unemp": 4.4, "nextMeeting": "Feb 06", "cotNet": "Net Long +21,800 contracts"},
-    "CAD": {"bank": "Bank of Canada (BoC)", "policy": 3.25, "y2": 3.02, "y10": 3.28, "cpi": 2.0, "unemp": 6.5, "nextMeeting": "Jan 29", "cotNet": "Net Short -64,200 contracts"},
-    "AUD": {"bank": "Reserve Bank of Australia (RBA)", "policy": 4.10, "y2": 3.82, "y10": 4.25, "cpi": 2.8, "unemp": 4.1, "nextMeeting": "Feb 18", "cotNet": "Net Short -28,500 contracts"},
-    "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "policy": 3.75, "y2": 3.35, "y10": 4.18, "cpi": 2.2, "unemp": 4.8, "nextMeeting": "Feb 19", "cotNet": "Net Short -36,800 contracts"},
-    "EUR": {"bank": "European Central Bank (ECB)", "policy": 2.75, "y2": 2.28, "y10": 2.52, "cpi": 2.3, "unemp": 6.3, "nextMeeting": "Jan 30", "cotNet": "Net Short -72,400 contracts"},
-    "JPY": {"bank": "Bank of Japan (BoJ)", "policy": 0.25, "y2": 0.62, "y10": 1.08, "cpi": 2.3, "unemp": 2.5, "nextMeeting": "Jan 24", "cotNet": "Net Short -48,600 contracts"}
-}
-
-SEASONALITY_12M = {
-    "USD": [0.42, 0.31, 0.18, -0.24, 0.29, -0.15, 0.12, 0.35, 0.28, 0.44, 0.38, -0.18],
-    "CHF": [0.25, -0.12, 0.14, 0.08, 0.19, 0.31, 0.22, 0.38, 0.15, -0.09, 0.21, 0.34],
-    "GBP": [0.18, -0.21, 0.15, 0.45, -0.32, 0.09, 0.24, -0.19, 0.11, -0.14, 0.22, 0.29],
-    "CAD": [-0.14, 0.09, 0.18, 0.34, -0.11, 0.21, -0.08, -0.16, 0.12, -0.22, 0.07, 0.19],
-    "AUD": [0.14, 0.22, -0.18, 0.31, -0.25, 0.12, 0.19, -0.34, -0.15, 0.08, 0.26, 0.17],
-    "NZD": [0.09, 0.16, -0.22, 0.28, -0.31, -0.14, 0.15, -0.39, -0.24, 0.11, 0.21, 0.18],
-    "EUR": [-0.35, -0.18, 0.14, 0.29, -0.38, 0.11, -0.09, -0.22, -0.19, -0.27, -0.14, 0.36],
-    "JPY": [-0.28, -0.19, 0.12, -0.34, 0.16, -0.22, 0.31, 0.27, -0.15, -0.31, -0.24, 0.18]
+    "USD": {"bank": "Federal Reserve (FOMC)", "policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2},
+    "CHF": {"bank": "Swiss National Bank (SNB)", "policy": 0.25, "y2": 0.34, "y10": 0.58, "cpi": 0.7, "unemp": 2.6},
+    "GBP": {"bank": "Bank of England (BoE)", "policy": 4.50, "y2": 4.05, "y10": 4.42, "cpi": 2.5, "unemp": 4.4},
+    "CAD": {"bank": "Bank of Canada (BoC)", "policy": 3.25, "y2": 3.02, "y10": 3.28, "cpi": 2.0, "unemp": 6.5},
+    "AUD": {"bank": "Reserve Bank of Australia (RBA)", "policy": 4.10, "y2": 3.82, "y10": 4.25, "cpi": 2.8, "unemp": 4.1},
+    "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "policy": 3.75, "y2": 3.35, "y10": 4.18, "cpi": 2.2, "unemp": 4.8},
+    "EUR": {"bank": "European Central Bank (ECB)", "policy": 2.75, "y2": 2.28, "y10": 2.52, "cpi": 2.3, "unemp": 6.3},
+    "JPY": {"bank": "Bank of Japan (BoJ)", "policy": 0.25, "y2": 0.62, "y10": 1.08, "cpi": 2.3, "unemp": 2.5}
 }
 
 CORRELATIONS_MAP = {
@@ -103,16 +80,6 @@ def fetch_eodhd_first_available(tickers):
         if data is not None:
             return data
     return None
-
-
-def fetch_eodhd_macro(country_iso3, indicator):
-    """Disabled on restricted EODHD plan (returns HTTP 403)."""
-    return None
-
-
-def fetch_eodhd_calendar():
-    """Disabled on restricted EODHD plan (returns HTTP 403)."""
-    return []
 
 
 def fetch_cross_asset_regime():
@@ -218,12 +185,13 @@ def fetch_live_news_wire():
 
                 is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION", "EASING"])
                 direction = "BEARISH" if is_bear else "BULLISH"
-                base_desc = desc[:420] if desc else f"Official institutional wire report impacting {ccy}: {title}."
+                base_desc = desc[:650] if desc else f"Official institutional wire report impacting {ccy}: {title}."
                 rich_summary = (
-                    f"{base_desc} Market participants across G10 interest rate and foreign exchange desks are actively repricing "
+                    f"{base_desc} Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing "
                     f"front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for {ccy} in response to this headline. "
-                    f"Shifts in central bank forward guidance, inflation persistence, or cross-border capital flows directly alter "
-                    f"{ccy} carry attractiveness and relative fundamental rankings across the G8 strength ladder."
+                    f"Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks "
+                    f"shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, "
+                    f"altering carry attractiveness, real yield differentials, and implied options volatility."
                 )
 
                 stories.append({
@@ -236,61 +204,25 @@ def fetch_live_news_wire():
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
                     "summaryEn": rich_summary,
                     "keyTakeaways": [
-                        f"Primary FX Transmission ({ccy} {direction}): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for {ccy}.",
-                        f"Central Bank Policy Path: Alters institutional expectations for upcoming {ccy} rate decisions, terminal rate pricing, and hawk-dove committee balance.",
-                        f"Cross-Asset & Volatility Confirmation: Traders monitor CBOE VIX and High-Yield credit spreads to validate whether {ccy} momentum is backed by macro flows.",
-                        f"Desk Execution Strategy: Pair {ccy} against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment."
+                        f"Primary FX Transmission ({ccy} {direction}): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for {ccy} over the next 3 to 6 central bank meetings.",
+                        f"Central Bank Policy Path & Guidance: Alters institutional expectations regarding {ccy} rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+                        f"Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether {ccy} momentum is backed by structural capital flows.",
+                        f"Relative Value & Pair Execution: Pair {ccy} against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
                     ],
                     "url": link
                 })
         except Exception as exc:
             print(f"[WARN] RSS feed {source_name} failed: {exc}")
 
-    return stories[:36]
-
-
-def compute_1y_rate_pricing(code, policy_rate, y2_yield):
-    """Compute implied 1-year rate path from policy rate and 2Y yield."""
-    spread_bps = round((y2_yield - policy_rate) * 100.0)
-    per_mtg = spread_bps / 4.0
-    meetings = []
-    labels = [
-        f"Next Meeting • {code}",
-        f"Meeting +2 • {code}",
-        f"Meeting +3 • {code}",
-        f"Meeting +4 • {code}"
-    ]
-    for idx, lbl in enumerate(labels):
-        imp = max(0.0, round(policy_rate + (per_mtg * (idx + 1)) / 100.0, 2))
-        diff_from_policy = (imp - policy_rate) * 100.0
-        if diff_from_policy >= 18:
-            prob = min(92, max(55, int(round(62 + abs(diff_from_policy) * 0.45))))
-            now_txt = f"{prob}% Hike (+25 bps)"
-        elif diff_from_policy <= -18:
-            prob = min(94, max(58, int(round(65 + abs(diff_from_policy) * 0.40))))
-            now_txt = f"{prob}% Cut (-25 bps)"
-        else:
-            prob = min(92, max(62, int(round(84 - abs(diff_from_policy) * 0.35))))
-            now_txt = f"{prob}% Hold (0 bps)"
-        meetings.append({
-            "meetingLabel": lbl,
-            "impliedRate": imp,
-            "nowPricing": now_txt
-        })
-    return {
-        "cumulativeShiftBps": spread_bps,
-        "terminalImpliedRate": round(max(0.0, policy_rate + spread_bps / 100.0), 2),
-        "meetings": meetings
-    }
+    return stories[:42]
 
 
 def resolve_gemini_models():
-    """Return fast, proven text-generation Gemini models first to avoid 404/429 cascades."""
+    """Return active text-generation Gemini models first to avoid 404/429 cascades."""
     preferred = [
         "gemini-3.1-flash-lite-preview",
-        "gemini-2.5-flash-lite",
-        "gemini-2.0-flash-lite",
-        "gemini-2.0-flash"
+        "gemini-3-flash-preview",
+        "gemini-3.5-flash"
     ]
     discovered = []
     if GEMINI_API_KEY:
@@ -303,7 +235,7 @@ def resolve_gemini_models():
                 if (
                     "gemini" in name
                     and "flash" in name
-                    and not any(bad in name for bad in ["tts", "image", "audio", "transcribe", "embedding", "banana"])
+                    and not any(bad in name for bad in ["tts", "image", "audio", "transcribe", "embedding", "banana", "2.0", "2.5"])
                     and ("generateContent" in methods or not methods)
                 ):
                     discovered.append(name)
@@ -313,31 +245,31 @@ def resolve_gemini_models():
     for m in preferred + discovered:
         if m and m not in ordered:
             ordered.append(m)
-    return ordered[:3]
+    return ordered[:4]
 
 
 def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
-    """Synthesize institutional G8 central bank statements and macro theses via Gemini."""
+    """Synthesize deep institutional G8 central bank statements and macro theses via Gemini."""
     if not GEMINI_API_KEY:
         return None
 
     headlines = [
         {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
-        for s in (stories or [])[:12]
+        for s in (stories or [])[:16]
     ]
 
     prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
 Analyze the live G8 central bank rates, 2Y/10Y yields, cross-asset risk regime, and breaking news headlines below.
 Return ONLY valid JSON matching the exact schema requested, covering all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.
 
-CRITICAL DEPTH REQUIREMENT: Write comprehensive, institutional-grade, multi-paragraph analysis (NO short 2-line summaries!).
-- "theRead": Write 7-9 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, whether policymakers discussed rate hikes vs rate cuts vs holding, what they expect for core inflation, wages, and GDP, and how financial conditions are viewed.
-- "whatChanged": Write 5-7 detailed sentences comparing the latest statement to the prior meeting, noting exact wording shifts, dissent votes, forward guidance changes, and how OIS swap markets repriced.
-- "rateTriggerGuidance": Write 3-4 sentences specifying the exact macro thresholds (CPI, NFP, GDP, wages) that would trigger a rate HIKE vs a rate CUT.
-- "committeeDynamics": Write 2-3 sentences detailing the vote split and internal hawk vs dove balance on the policy board.
-- "views": Detailed 3-4 sentence analysis for each of "inflation", "growth", "labour", and "risk".
-- "theses[CCY].summary": Write 7-9 detailed sentences synthesizing real 2Y yields, central bank divergence, macro growth/labor, CFTC positioning, and cross-asset VIX/oil regime.
-- "theses[CCY].reasons": Provide 6 thorough bullet points explaining the fundamental drivers.
+CRITICAL DEPTH REQUIREMENT: Write exhaustive, institutional-grade, multi-paragraph analysis with maximum detail (NO short summaries!).
+- "theRead": Write 10-14 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, whether policymakers discussed rate hikes vs rate cuts vs holding, what they expect for headline and core inflation, wage growth, GDP, and how financial conditions and currency levels are viewed.
+- "whatChanged": Write 7-9 detailed sentences comparing the latest statement to the prior meeting, noting exact wording shifts, dissent votes, forward guidance changes, balance sheet / QT updates, and how OIS swap markets repriced.
+- "rateTriggerGuidance": Write 5-6 detailed sentences specifying exact macro thresholds (CPI, core inflation, unemployment, payrolls, GDP, wages) that would trigger a rate HIKE vs an extended HOLD vs a rate CUT.
+- "committeeDynamics": Write 4-5 sentences detailing the vote split, named policymakers or hawks vs doves balance on the policy board, and internal debate.
+- "views": Detailed 5-6 sentence institutional analysis for each of "inflation", "growth", "labour", and "risk".
+- "theses[CCY].summary": Write 10-14 detailed sentences synthesizing real 2Y yields, central bank divergence, macro growth/labor dynamics, cross-asset VIX/oil/gold regime, capital flows, and G8 pair positioning.
+- "theses[CCY].reasons": Provide 7 thorough, multi-sentence bullet points explaining all fundamental drivers.
 
 Live Official Rates & Yields:
 {json.dumps(rates_summary, ensure_ascii=False)}
@@ -355,25 +287,25 @@ Required JSON Schema:
       "baseBias": "BULLISH|BEARISH|NEUTRAL",
       "conviction": "High Conviction|Moderate Conviction|Low Conviction",
       "stance": "2-3 word stance",
-      "voteSplit": "e.g. 10-2 or Unanimous",
-      "theRead": "7-9 detailed sentences...",
-      "whatChanged": "5-7 detailed sentences...",
-      "rateTriggerGuidance": "HIKE TRIGGER: ... CUT TRIGGER: ...",
-      "committeeDynamics": "2-3 sentences on vote split and hawks vs doves...",
+      "voteSplit": "e.g. 11-1 Hold or Unanimous",
+      "theRead": "10-14 detailed sentences...",
+      "whatChanged": "7-9 detailed sentences...",
+      "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
+      "committeeDynamics": "4-5 sentences on vote split and hawks vs doves...",
       "views": {{
-        "inflation": "3-4 sentences...",
-        "growth": "3-4 sentences...",
-        "labour": "3-4 sentences...",
-        "risk": "3-4 sentences..."
+        "inflation": "5-6 sentences...",
+        "growth": "5-6 sentences...",
+        "labour": "5-6 sentences...",
+        "risk": "5-6 sentences..."
       }}
     }}
   }},
   "theses": {{
     "USD": {{
       "headline": "Institutional macro headline",
-      "summary": "7-9 detailed sentences...",
-      "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6"],
-      "flipRisk": "Specific macro catalyst that invalidates the thesis"
+      "summary": "10-14 detailed sentences...",
+      "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6", "Driver 7"],
+      "flipRisk": "Detailed 3-4 sentence explanation of specific macro catalysts that invalidate the thesis"
     }}
   }}
 }}"""
@@ -384,18 +316,24 @@ Required JSON Schema:
     }).encode("utf-8")
 
     for model in resolve_gemini_models():
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-                txt = raw["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(txt)
-                if isinstance(parsed, dict) and "profiles" in parsed and "theses" in parsed:
-                    print(f"[OK] Gemini AI synthesis succeeded via {model}")
-                    return parsed
-        except Exception as exc:
-            print(f"[WARN] Gemini model {model} failed: {exc}")
+        for attempt in range(2):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                    txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(txt)
+                    if isinstance(parsed, dict) and "profiles" in parsed and "theses" in parsed:
+                        print(f"[OK] Gemini AI synthesis succeeded via {model}")
+                        return parsed
+            except Exception as exc:
+                err_str = str(exc)
+                print(f"[WARN] Gemini model {model} (try {attempt + 1}) failed: {exc}")
+                if "503" in err_str and attempt == 0:
+                    time.sleep(3)
+                    continue
+                break
     return None
 
 
@@ -443,7 +381,6 @@ def build_feed():
     """Main entry point to assemble and write feed.json."""
     cross_asset = fetch_cross_asset_regime()
     stories = fetch_live_news_wire()
-    calendar_events = fetch_eodhd_calendar()
 
     rates_summary = {}
     for code in G8_CODES:
@@ -473,17 +410,13 @@ def build_feed():
             "conviction": ai_prof.get("conviction") or ("High Conviction" if abs(final_score - 50) >= 20 else "Moderate Conviction"),
             "stance": ai_prof.get("stance") or ("Hawkish Hold" if final_bias == "BULLISH" else "Dovish Easing"),
             "voteSplit": ai_prof.get("voteSplit") or "Consensus",
-            "nextMeeting": r["nextMeeting"],
             "policy": r["policy"],
             "y2": r["y2"],
             "y10": r["y10"],
             "cpi": r["cpi"],
             "unemp": r["unemp"],
             "real2y": r["real2y"],
-            "cotNet": r["cotNet"],
-            "seasonality12m": SEASONALITY_12M[code],
-            "correlations": CORRELATIONS_MAP[code],
-            "ratePricing1Y": compute_1y_rate_pricing(code, r["policy"], r["y2"])
+            "correlations": CORRELATIONS_MAP[code]
         }
         if ai_prof.get("theRead"):
             prof_obj["theRead"] = ai_prof["theRead"]
@@ -512,8 +445,7 @@ def build_feed():
         "crossAsset": cross_asset,
         "profiles": profiles,
         "theses": theses,
-        "stories": stories,
-        "calendarEvents": calendar_events
+        "stories": stories
     }
 
     with open("feed.json", "w", encoding="utf-8") as f:
