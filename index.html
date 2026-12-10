@@ -563,8 +563,20 @@
       const rawList = Array.isArray(live) && live.length ? live : FALLBACK_STORIES;
       return rawList.map((s, idx) => {
         const hi = /rate|fomc|ecb|boe|boj|snb|rba|rbnz|boc|cpi|inflation|nfp|payroll|gdp|hormuz|tariff|war|oil|powell|lagarde|bailey|ueda/i.test(s.title || '');
+        const primaryCcy = (s.currency || 'USD').toUpperCase();
+        const defaultExtendedSummary = `${s.summaryEn || s.title} Institutional fixed-income and FX desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign yield spreads for ${primaryCcy} following this development. When official central bank communication, macroeconomic releases, or geopolitical supply shocks alter the expected terminal rate path, cross-currency capital flows rapidly adjust across G8 pairs, impacting both spot momentum and implied volatility.`;
+        const baseTakeaways = Array.isArray(s.keyTakeaways) && s.keyTakeaways.length ? s.keyTakeaways : [];
+        const extendedTakeaways = baseTakeaways.length >= 4 ? baseTakeaways : [
+          ...baseTakeaways,
+          `Primary FX Transmission (${primaryCcy} ${s.dir || 'BULLISH'}): Reprices front-end 2Y sovereign yield differentials and central bank policy rate expectations over the next 3 to 6 meetings.`,
+          `Cross-Asset & Liquidity Spillover: Institutional macro funds monitor CBOE VIX and High-Yield credit spreads to confirm whether ${primaryCcy} moves represent durable fundamental divergence or temporary positioning noise.`,
+          `Execution & Pair Selection: Pair ${primaryCcy} against a G8 counterpart with an opposing central bank stance and confirm Gatekeeper alignment before deploying full risk.`
+        ];
         return {
           ...s,
+          currency: primaryCcy,
+          summaryEn: defaultExtendedSummary,
+          keyTakeaways: extendedTakeaways,
           timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
           impact: s.impact || (hi ? 'HIGH' : 'MEDIUM')
         };
@@ -940,8 +952,7 @@
       const stories = getStories();
       const filtered = stories.filter(st => {
         const cOk = state.allG8SelectedCcys.length === 0
-          || state.allG8SelectedCcys.includes(st.currency)
-          || (st.currencyImpacts || []).some(im => state.allG8SelectedCcys.includes(im.code));
+          || state.allG8SelectedCcys.includes((st.currency || '').toUpperCase());
         const catOk = state.allG8Cat === 'ALL' || (st.category || '').toUpperCase() === state.allG8Cat;
         const impOk = state.allG8Impact === 'ALL' || (st.impact || '').toUpperCase() === state.allG8Impact;
         return cOk && catOk && impOk;
@@ -976,25 +987,34 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${filtered.length ? filtered.map((st, idx) => `
               <article data-story-idx="${idx}" class="g8-story-card cursor-pointer bg-[#0a0f19] hover:bg-slate-800/60 border border-slate-800 hover:border-blue-500/50 rounded-xl p-4 flex flex-col justify-between space-y-3 transition">
-                <div class="space-y-2">
+                <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2 text-[10px] mono">
                     <span class="px-2 py-0.5 rounded bg-slate-800 text-blue-300 font-bold">${st.category || 'MACRO WIRE'}</span>
                     <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(st.dir)}">${st.currency} ${st.dir}</span>
                   </div>
-                  <h3 class="text-sm font-bold text-white leading-snug">${st.title}</h3>
-                  <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">${st.summaryEn || ''}</p>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${st.title}</h3>
+                  <div class="space-y-1">
+                    <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${st.summaryEn || ''}</p>
+                  </div>
+                  <div class="space-y-1 pt-1 border-t border-slate-800/80">
+                    <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS</div>
+                    <ul class="space-y-1 text-[11px] text-slate-300">
+                      ${(st.keyTakeaways || []).slice(0, 3).map(kt => `<li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span><span>${kt}</span></li>`).join('')}
+                    </ul>
+                  </div>
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 mono">
                   <span>${st.source} • ${st.timeAgo}</span>
-                  <span class="text-blue-400 font-bold">Read Brief ↗</span>
+                  <span class="text-blue-400 font-bold">Open Full Institutional Brief ↗</span>
                 </div>
               </article>
             `).join('') : `
               <div class="col-span-full bg-[#0a0f19] border border-slate-800 rounded-xl p-6 text-center text-xs text-slate-400 mono">
-                No headlines match the current filter combination. Click "ALL G8" to view all live wire stories.
+                No headlines currently cached for ${state.allG8SelectedCcys.join(', ')}. Run workflow or click "ALL G8" to view all live wire stories.
               </div>
             `}
           </div>
@@ -1039,48 +1059,48 @@
       const ca = getCrossAsset();
       const isRiskOff = ca.regime === 'RISK-OFF';
       const isRiskOn = ca.regime === 'RISK-ON';
-      const riskOnPct = Math.max(5, Math.min(95, Number(ca.riskSentimentScore || 34)));
+      const riskOnPct = Math.max(1, Math.min(99, Number(ca.riskSentimentScore || 34)));
       const riskOffPct = 100 - riskOnPct;
 
       const explanation = isRiskOff
-        ? `CBOE VIX is elevated at ${ca.vix.toFixed(2)} (above the 20.0 institutional stress threshold) with S&P 500 at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%) and High-Yield credit spreads near ${ca.hySpreadBps} bps. Institutional desks are rotating out of high-beta currencies (AUD, NZD) and into defensive safe havens (USD, CHF).`
+        ? `The global macro regime is currently ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON because CBOE VIX spot is elevated at ${ca.vix.toFixed(2)} (above the 20.0 institutional volatility threshold) while the S&P 500 sits at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%) and US High-Yield credit spreads trade near ${ca.hySpreadBps} bps. When implied equity volatility rises and credit spreads widen, institutional multi-asset portfolios systematically reduce exposure to high-beta cyclical currencies (AUD, NZD, CAD) and rotate capital into core G8 safe-haven liquidity currencies: USD, CHF, and JPY. Additionally, crude oil at $${ca.wtiOil.toFixed(2)} and gold at $${ca.goldSpot.toFixed(1)} confirm defensive hedging demand across global desks.`
         : isRiskOn
-          ? `CBOE VIX is suppressed at ${ca.vix.toFixed(2)} (below 16.5) with positive VIX term-structure contango and supportive S&P 500 momentum (${ca.sp500.toFixed(1)}). Liquidity conditions favor high-beta and carry currencies (AUD, NZD, CAD, GBP) over low-yielding safe havens.`
-          : `CBOE VIX sits in a transitional range at ${ca.vix.toFixed(2)} (between 16.5 and 20.0). Markets are selective, favoring currencies backed by high real 2Y yields and central bank policy divergence (USD, GBP, CHF) rather than broad directional beta.`;
+          ? `The global macro regime is currently ${riskOnPct}% RISK-ON / ${riskOffPct}% RISK-OFF because CBOE VIX spot is compressed at ${ca.vix.toFixed(2)} (below the 16.5 low-volatility threshold) with a healthy VIX 3M term structure (${ca.vix3m.toFixed(2)}), supportive S&P 500 equity momentum (${ca.sp500.toFixed(1)}, ${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%), and tight US High-Yield credit spreads (${ca.hySpreadBps} bps). Low volatility encourages institutional carry trades, rotating capital out of low-yielding safe havens (JPY, CHF, USD) and into higher-yielding cyclical currencies (AUD, NZD, CAD, GBP).`
+          : `The global macro regime is balanced in a transitional zone at ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON because CBOE VIX spot sits at ${ca.vix.toFixed(2)} (between 16.5 and 20.0) alongside S&P 500 at ${ca.sp500.toFixed(1)} and US HY credit spreads at ${ca.hySpreadBps} bps. Without an extreme volatility panic or euphoria wave, institutional FX flows are driven primarily by central bank interest rate divergence, real 2Y sovereign yield differentials, and safe-haven selectivity (USD, CHF, JPY vs AUD, NZD).`;
 
       document.getElementById('view-risk').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <div class="text-[11px] text-blue-400 font-bold mono">CROSS-ASSET VOLATILITY, EQUITIES & MACRO RISK BAROMETER</div>
-              <h2 class="text-lg sm:text-xl font-bold text-white mono">GLOBAL MARKET REGIME: ${ca.regime}</h2>
+              <h2 class="text-lg sm:text-xl font-bold text-white mono">GLOBAL MARKET REGIME: ${ca.regime} (${riskOffPct}% RISK-OFF • ${riskOnPct}% RISK-ON)</h2>
             </div>
             <span class="px-3 py-1 rounded border text-xs font-bold mono ${isRiskOff ? 'bg-rose-500/15 text-rose-300 border-rose-500/40' : isRiskOn ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-amber-500/15 text-amber-300 border-amber-500/40'}">
-              ${ca.regime} • RISK SCORE ${riskOnPct}/100
+              ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON
             </span>
           </div>
 
           <!-- VISUAL RISK-OFF / RISK-ON BAR -->
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5 mono">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-rose-400">RISK-OFF INTENSITY: ${riskOffPct}%</span>
-              <span class="text-slate-400">CBOE VIX: ${ca.vix.toFixed(2)}</span>
-              <span class="text-emerald-400">RISK-ON APPETITE: ${riskOnPct}%</span>
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span class="text-rose-400">RISK-OFF: ${riskOffPct}%</span>
+              <span class="text-slate-300">CBOE VIX: ${ca.vix.toFixed(2)} • VIX 3M: ${ca.vix3m.toFixed(2)}</span>
+              <span class="text-emerald-400">RISK-ON: ${riskOnPct}%</span>
             </div>
-            <div class="w-full h-4 rounded-full bg-slate-900 border border-slate-700 overflow-hidden flex">
-              <div style="width: ${riskOffPct}%" class="bg-gradient-to-r from-rose-600 to-rose-400 h-full transition-all duration-500"></div>
-              <div style="width: ${riskOnPct}%" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full transition-all duration-500"></div>
+            <div class="w-full h-5 rounded-full bg-slate-900 border border-slate-700 overflow-hidden flex">
+              <div style="width: ${riskOffPct}%" class="bg-gradient-to-r from-rose-600 to-rose-400 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-500">${riskOffPct >= 15 ? `${riskOffPct}%` : ''}</div>
+              <div style="width: ${riskOnPct}%" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full flex items-center justify-center text-[10px] font-bold text-slate-950 transition-all duration-500">${riskOnPct >= 15 ? `${riskOnPct}%` : ''}</div>
             </div>
-            <div class="flex justify-between text-[10px] text-slate-500">
-              <span>Safe-Haven Bid (USD, CHF)</span>
-              <span>Neutral / Cautious (VIX 16.5–20.0)</span>
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>Safe-Haven Bid (USD, CHF, JPY)</span>
+              <span>Neutral / Transitional (VIX 16.5–20.0)</span>
               <span>High-Beta Carry Bid (AUD, NZD, CAD)</span>
             </div>
           </div>
 
           <!-- EXPLANATION OF WHY -->
-          <div class="bg-[#0a0f19] border border-blue-500/30 rounded-xl p-4 space-y-1.5">
-            <div class="text-[10px] font-bold text-blue-400 mono">WHY THE MARKET IS IN ${ca.regime} RIGHT NOW</div>
+          <div class="bg-[#0a0f19] border border-blue-500/30 rounded-xl p-4 space-y-2">
+            <div class="text-[10px] font-bold text-blue-400 mono">WHY THE MARKET IS ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON RIGHT NOW</div>
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${explanation}</p>
           </div>
 
@@ -1109,7 +1129,7 @@
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">GOLD (XAU / GLD)</div>
               <div class="text-base font-bold text-amber-300 mt-0.5">$${ca.goldSpot.toFixed(1)}</div>
-              <div class="text-[10px] text-slate-500">CHF Safe-Haven Beta</div>
+              <div class="text-[10px] text-slate-500">CHF & JPY Safe-Haven</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">US HY CREDIT OAS</div>
@@ -1119,21 +1139,21 @@
           </div>
 
           <!-- CURRENCY REGIME MATRIX -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
             <div class="bg-[#0a0f19] border border-emerald-500/30 rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold text-emerald-400 mono">FAVORED CURRENCIES IN CURRENT ${ca.regime}</div>
-              <p class="text-slate-300 leading-relaxed">
+              <div class="text-[10px] font-bold text-emerald-400 mono">SAFE-HAVEN & FAVORED CURRENCIES (${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON)</div>
+              <p class="text-slate-200 leading-relaxed">
                 ${isRiskOff
-                  ? 'USD and CHF attract systematic safe-haven inflows, high real yields, and defensive portfolio rotation.'
-                  : 'AUD, NZD, CAD, and GBP benefit from risk appetite, carry demand, and commodity/equity correlation.'}
+                  ? 'Core Safe Havens — USD, CHF, and JPY — attract institutional defensive inflows when VIX rises above 20.0. USD leads due to its +1.70% real 2Y yield and global reserve liquidity, CHF benefits from Switzerland’s massive current account surplus and SNB zero-bound floor, and JPY draws repatriation and carry-unwind demand during acute equity drawdowns.'
+                  : 'Cyclical & Carry Leaders — AUD, NZD, CAD, and GBP — outperform when VIX stays compressed and equities trend higher, supported by commodity terms-of-trade and positive interest rate carry.'}
               </p>
             </div>
             <div class="bg-[#0a0f19] border border-rose-500/30 rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold text-rose-400 mono">VULNERABLE CURRENCIES IN CURRENT ${ca.regime}</div>
-              <p class="text-slate-300 leading-relaxed">
+              <div class="text-[10px] font-bold text-rose-400 mono">VULNERABLE & FUNDING CURRENCIES IN CURRENT REGIME</div>
+              <p class="text-slate-200 leading-relaxed">
                 ${isRiskOff
-                  ? 'AUD and NZD face high-beta equity liquidation pressure, while EUR and JPY suffer from negative real yields and energy import sensitivity.'
-                  : 'Low-yielding defensive currencies (CHF, JPY) typically underperform as funding legs for higher-yielding G8 crosses.'}
+                  ? 'High-beta cyclical currencies (AUD and NZD) suffer from equity liquidation and negative VIX beta, while EUR faces structural headwinds from negative real 2Y yields, consecutive ECB rate cuts, and energy import costs.'
+                  : 'Low-yielding defensive safe havens (JPY, CHF, and USD) typically lag high-beta crosses as institutional desks use low-rate currencies to fund higher-yielding carry positions.'}
               </p>
             </div>
           </div>
