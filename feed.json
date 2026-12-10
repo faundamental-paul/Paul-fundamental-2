@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-10T16:24:20.359139+00:00",
+  "updatedAt": "2026-12-10T17:31:38.117819+00:00",
   "dataSource": "EODHD + Official RSS + Gemini AI",
   "crossAsset": {
     "regime": "RISK-OFF",
-    "vix": 20.63,
-    "vix3m": 22.02,
-    "vixTermSpread": -1.39,
-    "sp500": 7231.3,
-    "sp500ChgPct": -0.37,
+    "vix": 24.35,
+    "vix3m": 24.58,
+    "vixTermSpread": -0.23,
+    "sp500": 7108.0,
+    "sp500ChgPct": -2.07,
     "wtiOil": 79.85,
     "goldSpot": 2684.5,
     "hySpreadBps": 342,
-    "riskSentimentScore": 36,
-    "riskOffIntensity": 64
+    "riskSentimentScore": 25,
+    "riskOffIntensity": 75
   },
   "profiles": {
     "USD": {
@@ -875,6 +875,30 @@
   "theses": {},
   "stories": [
     {
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-10T16:45:00+00:00",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "keyTakeaways": [
+        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
+        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
+      ],
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"
+    },
+    {
       "title": "Federal Reserve issues FOMC statement",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-09T19:00:00+00:00",
@@ -969,30 +993,6 @@
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm"
-    },
-    {
-      "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-25T20:00:00+00:00",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-      "keyTakeaways": [
-        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
-        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
-      ],
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm"
     },
     {
       "title": "Frank Elderson: Interview with Milano Finanza",
@@ -1237,7 +1237,7 @@
     {
       "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
       "source": "CNBC Economy",
-      "publishedAt": "2026-12-10T14:38:40+00:00",
+      "publishedAt": "2026-12-10T16:34:49+00:00",
       "category": "POLICY",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1285,7 +1285,7 @@
     {
       "title": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
       "source": "CNBC Economy",
-      "publishedAt": "2026-12-10T12:00:01+00:00",
+      "publishedAt": "2026-12-10T16:51:27+00:00",
       "category": "POLICY",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1355,30 +1355,6 @@
       "url": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html"
     },
     {
-      "title": "Dollar Rallies to 20-Month High as CPI Cements Rate-Hike Bets - Bloomberg.com",
-      "source": "FX Macro Wire",
-      "publishedAt": "2026-12-10T15:36:41+00:00",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Dollar Rallies to 20-Month High as CPI Cements Rate-Hike Bets&nbsp;&nbsp;Bloomberg.com",
-      "keyTakeaways": [
-        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
-        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbTFtbTFQSlZBQUlSTmhPbU9kQTNOUUNveEttOFVoY0thYXFLZGlZdjNLNjM3YzBMbW9Sc2VlSnNKS1FTa2k2bGc0cTVaZHVTS180OURzSFY4dkdsS1hLUHBweDk3QUZFSVdCM0tEbVlidW1ib0ptak1STy1VUVJFdTNGSDZtSmgweTA1a2hHano0WE1YSVk3d3RxVFJ3ZXZBRThIRHNkYlZLTkRTc2FNM1pB?oc=5"
-    },
-    {
       "title": "Dollar nears 21-month highs after US inflation data - Reuters",
       "source": "FX Macro Wire",
       "publishedAt": "2026-12-10T13:50:04+00:00",
@@ -1403,33 +1379,57 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQWZUWG5JUUlHRGpfSlE2LVhiQUpncWR0NGswVG5Ka1NlNE9BSGxhQWRSTHRfX2pqeW1Sc1VOdEUyNzZ1QWN2Y3dKU202ZGtQNEpZb3VaMlJSN1VudmdaRTRTazFQYldHYzY4dEJoaFdtRFlOV1RiLV9mWFRlWldDdzhyUEE0VFp2ZHdpSE1HM0xpMjFXZVdFdVp6UjdUcVVmdDI1TE0zVGtrYWJIUTRNTVZINUdVQQ?oc=5"
     },
     {
-      "title": "USD, Rate Expectations High for FOMC - FOREX.com",
+      "title": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again - Bloomberg.com",
       "source": "FX Macro Wire",
-      "publishedAt": "2026-12-09T17:40:35+00:00",
+      "publishedAt": "2026-12-10T09:46:39+00:00",
       "category": "GEOPOLITICS",
-      "currency": "USD",
+      "currency": "CHF",
       "dir": "BULLISH",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "CHF",
           "dir": "BULLISH"
         },
         {
-          "code": "EUR",
+          "code": "USD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "USD, Rate Expectations High for FOMC&nbsp;&nbsp;FOREX.com",
+      "summaryEn": "SNB Steps Up Inflation Vigilance But Keeps Rate at Zero Again&nbsp;&nbsp;Bloomberg.com",
       "keyTakeaways": [
-        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
-        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
+        "Primary FX Impact: CHF (BULLISH) via front-end rate expectations and cross-asset liquidity.",
+        "Relative Value Watch: Monitor CHF/USD spread divergence and VIX regime confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV1ZESTNPUE8tQU8tVlNmNHFOQUNLOWliM3NNRHFIcklhbDBHcUR1XzlaSWNFeEJSdldFX0hjdW11T1RUQkFiT09wbTYxakhMN3RxbUIxME1La2ZVeXc0c3RBWlJYOS1hMTc2aGliZ0FjbS1HT2dJSHRERUxKamdRbG4xekN3eFk4SkHSAZYBQVVfeXFMTkJVdjc5akZJd195UWg0OGJCOWQ2NGpFYzQ4X01XNFR4U3NiMmY1bTlhRk5fQlpfaHNTWTlENGFBV1ZXeVMwV2FtMndXSFJMeE1vbl9sWWNVbDV4STc2RkdSSGtYb1g2dl9KMzdaLVRTVTlkYlRodDRFaC0td1hDQUNteTdYVTJZVFp1QWpkMGtsZjV0WGtR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdlR0WENKN1d3dWtkSk1MSG5qZTkwX2dJNlJBNEdBNVd3UkNTZlB1MVhnelJLV0NsSHlzOU45U1I5VDEyZHA1eE1jSERFZ3JHSWNqZjQxYW5HVzN1NzAycXBMZ2ZaU282aWJlVE1tSURpRXFodGp3S1ZLX1FHX0NTQTRJSlJtNUxzUTFTUWpoQW1ZLV9hVE9GT09WZkJodzRNMEVOVzFmeGJuM2FvSnp0U21obkQ?oc=5"
     },
     {
-      "title": "Breaking: US CPI inflation holds steady at 3.7% in November as anticipated - FXStreet",
+      "title": "Can the ECB and Federal Reserve tame inflation without hurting economic growth? - DW.com",
       "source": "FX Macro Wire",
-      "publishedAt": "2026-12-10T13:55:46+00:00",
+      "publishedAt": "2026-12-08T23:42:10+00:00",
+      "category": "GEOPOLITICS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "USD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Can the ECB and Federal Reserve tame inflation without hurting economic growth?&nbsp;&nbsp;DW.com",
+      "keyTakeaways": [
+        "Primary FX Impact: EUR (BULLISH) via front-end rate expectations and cross-asset liquidity.",
+        "Relative Value Watch: Monitor EUR/USD spread divergence and VIX regime confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeWRUN2FMeUJUenNWMl92NkFJaGZwLWZIdU94U2VjSlV6MGRFcGllQlkwdnBhTVFkVFBtekZzdUo0V1VFdC1JdlJ5dDhPZS1XSEpJZ3AzRzhGY1ZhOVIwckJWUmVuTXJfY2Q2WkdVSF96Yk1fZWdDYUtBM2pWTVZLWmNfM0ZtWEdGdEk3WGRZNkFYazFYRzN5VWxTUdIBmwFBVV95cUxPS0ppMHQ0cEtfODBNRGdMbVpVbkRlTWdKVEhxZHNyeG5fcDlhSWRoZndteFNOTV9hVUZPeGlJYzdnSGdlZEFZLVB4YUllb09GWWg3OWloX3I2X0piUG1aeUR2WU5fTTRLS1NlaU81QWFoNkdEcGpCYTQ5QkE4RTY0bVhmX0V6cms2cTFwaHNhYzBJWkJOMk1wRDV6NA?oc=5"
+    },
+    {
+      "title": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data - FXStreet",
+      "source": "FX Macro Wire",
+      "publishedAt": "2026-12-10T07:48:45+00:00",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1443,12 +1443,12 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Breaking: US CPI inflation holds steady at 3.7% in November as anticipated&nbsp;&nbsp;FXStreet",
+      "summaryEn": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data&nbsp;&nbsp;FXStreet",
       "keyTakeaways": [
         "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbTRUeXBJdnRyMEtwTEN0YnFra1ZCanVYMXF1N19iSUlKWlYxQUktY2d1X012dDllVnRoSmdINURjSlo2N1JSbnU1R210ZTBXNWE3WFBweU5sMnBmdVZ4YWoxRUNLZUlyMkx1WnV1WUd4REEwT25UOGpTWWtWb2RhakNoaHNqcExUQ3BmQ3VHaU10NGNOMlBha0xmNU1vMjFhamNTZ0daMmJHbHR0?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZHF1U1duODJnOXdXNlNlNC1xcjRCRDhsMS1qUnV0enc2LVFURzJjYWFVaDFrQmtVMjZ6cWVuYi1BZXZiSmQ0dVdRdGcyZlBVUjR0aVo3X0x6VGpheHRjXzVZVmdNdFFfU3JRWGtGeEI0cjQwSFRNUXpWRzBQVThUN1J5VDRiaERxX2dJRS1oekRtUTZEMG1FN0FFbHlQTDBqa2tocEw1OHpBSWpoRmU4SzRJOEFMeVM5OWotY1FvejRtQVU?oc=5"
     }
   ],
   "calendarEvents": []
