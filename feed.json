@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T18:30:02.522204+00:00",
+  "updatedAt": "2026-12-10T18:39:11.263894+00:00",
   "dataSource": "EODHD + Official RSS + Gemini AI",
   "crossAsset": {
     "regime": "RISK-OFF",
@@ -121,15 +121,15 @@
           }
         ]
       },
-      "theRead": "The Federal Reserve maintains a restrictive policy stance, with the current policy rate at 3.88% reflecting a deliberate effort to anchor inflation expectations. Policymakers have emphasized that while core inflation has moderated toward the 2% target, the labor market remains sufficiently tight to warrant a cautious approach to further easing. The FOMC continues to monitor the interplay between robust GDP growth and persistent service-sector inflation, suggesting that the 'higher for longer' narrative remains the baseline. Financial conditions have tightened as a result of the Fed's balance sheet normalization and the maintenance of elevated real rates. The committee has explicitly stated that they are not in a rush to cut rates, preferring to see sustained evidence of cooling in wage growth. Consequently, the Fed views the current policy setting as appropriate to balance the risks of premature easing against the potential for a growth slowdown. The latest projections suggest a gradual path toward neutral, contingent on incoming data confirming the disinflationary trend.",
-      "whatChanged": "The latest FOMC statement shifted toward a more data-dependent tone, moving away from the previous bias of active easing. Policymakers removed language suggesting an imminent pivot, instead highlighting the resilience of the U.S. economy as a reason to maintain current restrictive levels. OIS swap markets have aggressively repriced, pushing back the expected start date for the first rate cut as the market acknowledges the Fed's patience. There was a notable absence of dissent, signaling a unified front among committee members regarding the necessity of keeping rates elevated. The forward guidance has been refined to emphasize that the committee requires greater confidence in the inflation trajectory before considering any policy adjustment. This shift has effectively recalibrated market expectations, aligning them more closely with the 'dot plot' projections.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A sustained re-acceleration of core CPI above 3.5% and evidence of wage growth exceeding 4.5% would force a hawkish pivot. CUT TRIGGER: A sharp deterioration in NFP prints below 100k for three consecutive months or a significant spike in the unemployment rate toward 5.0% would necessitate immediate easing. GDP growth contracting for two consecutive quarters would also serve as a primary catalyst for a rate cut.",
-      "committeeDynamics": "The committee remains largely unified, with a dominant consensus favoring a patient, data-dependent approach. While there are subtle differences in individual projections, the core leadership maintains a hawkish grip, effectively neutralizing any potential dovish dissent.",
+      "theRead": "The Federal Reserve maintains a restrictive policy stance with the policy rate at 3.88%, emphasizing that the current level is appropriate to bring inflation back to the 2% target over time. Policymakers have signaled a cautious approach, prioritizing data-dependent decisions while acknowledging that core inflation remains sticky despite recent progress. During the press conference, Chair Powell highlighted that the labor market remains resilient, though cooling slightly, which provides the committee with flexibility to hold rates higher for longer. The FOMC projections suggest a cautious path forward, with members wary of premature easing that could reignite price pressures. Financial conditions are currently viewed as sufficiently restrictive, yet the committee remains vigilant regarding the potential for renewed volatility in the banking sector. Overall, the Fed is balancing the risk of overtightening against the necessity of anchoring inflation expectations firmly. The committee continues to monitor wage growth closely as a key indicator of underlying service-sector inflation dynamics.",
+      "whatChanged": "The latest FOMC statement shifted toward a more explicit 'higher-for-longer' narrative compared to the previous meeting, removing dovish language regarding potential near-term cuts. OIS markets have aggressively repriced, pushing back the expected start of the easing cycle as the committee emphasized that incoming data has not yet provided sufficient confidence in a sustained return to target. The committee’s updated economic projections show a slight upward revision to the terminal rate path, reflecting a more hawkish bias among participants. There was a notable absence of dissent, signaling a unified front in maintaining the current restrictive stance despite market volatility. Forward guidance has been tightened, with the committee explicitly stating that they are not in a rush to adjust policy until inflation data shows consistent downward momentum. This shift has effectively anchored the front end of the curve, keeping 2Y yields elevated relative to global peers.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained re-acceleration of core PCE above 3.0% combined with non-farm payrolls consistently exceeding 250k. CUT TRIGGER: A significant deterioration in the unemployment rate toward 5.0% or a sharp, sustained decline in core inflation toward 2.0% for three consecutive months.",
+      "committeeDynamics": "The committee remains largely unified with a hawkish tilt, prioritizing price stability over immediate growth concerns. There is a clear consensus among members that the risks of cutting too early outweigh the risks of holding rates at current levels for an extended period.",
       "views": {
-        "inflation": "Core inflation remains the primary focus, with the committee concerned about sticky service-sector prices. The Fed expects a slow, grinding decline toward the 2% target rather than a rapid drop. Sustained shelter inflation continues to be a key point of contention in their internal models.",
-        "growth": "The U.S. economy continues to exhibit surprising resilience, with GDP growth holding up despite high interest rates. The Fed views this as a double-edged sword, as it supports the 'soft landing' narrative but complicates the path to lower inflation. They remain vigilant for signs of a sudden consumption cliff.",
-        "labour": "The labor market is viewed as tight but gradually rebalancing, with the unemployment rate at 4.2% providing a stable backdrop. The Fed is closely monitoring wage growth as a proxy for underlying inflationary pressure. They believe the current level of labor demand is consistent with a sustainable economic expansion.",
-        "risk": "The committee views the current risk environment as balanced but skewed toward the upside for inflation. They are wary of financial stability risks, as evidenced by the new regulatory capital framework, but prioritize price stability above all else. Market volatility is seen as a secondary concern compared to the risk of an inflation resurgence."
+        "inflation": "Core inflation remains the primary concern, with the committee focused on services ex-housing as the key metric. Expectations are anchored, but the Fed remains wary of supply-side shocks impacting the headline print. The path to 2% is viewed as a long, non-linear process requiring sustained restrictive policy.",
+        "growth": "GDP growth is viewed as resilient, defying previous recessionary forecasts. The committee expects a period of below-trend growth to help rebalance the economy. There is little appetite for stimulus unless growth metrics show a sharp, systemic contraction.",
+        "labour": "The labor market is seen as cooling from an overheated state to a more sustainable equilibrium. Wage growth is moderating but remains slightly above levels consistent with the 2% inflation target. The Fed views the current unemployment rate as healthy and not indicative of an imminent downturn.",
+        "risk": "The Fed is monitoring financial stability risks, particularly in the banking sector, but views these as manageable through existing liquidity facilities. The current risk regime is characterized by high volatility, which the Fed treats as a secondary consideration to its primary inflation mandate."
       }
     },
     "EUR": {
@@ -138,7 +138,7 @@
       "bias": "BEARISH",
       "conviction": "Moderate Conviction",
       "stance": "Dovish Policy Divergence",
-      "voteSplit": "8-2",
+      "voteSplit": "8-1",
       "nextMeeting": "Jan 30",
       "policy": 2.75,
       "y2": 2.28,
@@ -238,15 +238,15 @@
           }
         ]
       },
-      "theRead": "The ECB is currently navigating a fragile economic landscape, with the policy rate at 2.75% reflecting a cautious stance amidst stagnant growth. Policymakers have signaled that the primary risk has shifted from inflation to the potential for a deeper economic downturn. There is an ongoing debate regarding the pace of rate cuts, with a growing faction of the Governing Council advocating for more aggressive easing to support the Eurozone's industrial base. Core inflation is trending toward target, but the ECB remains concerned about the impact of energy price volatility and geopolitical tensions. Financial conditions are viewed as overly restrictive given the weak credit impulse in the region. The ECB's communication emphasizes the need for flexibility, allowing them to adjust policy rapidly if the growth outlook deteriorates further.",
-      "whatChanged": "The latest ECB communication shifted toward a more explicitly dovish tone, acknowledging the weakness in the manufacturing sector. The Governing Council has moved away from the 'higher for longer' rhetoric, focusing instead on the risks of undershooting their inflation target. OIS markets have priced in a higher probability of consecutive rate cuts starting in Q1. The shift in language regarding the 'economic governance framework' suggests a move toward fiscal-monetary coordination to stimulate growth. Dissent has become more visible, with members from peripheral economies pushing for faster rate normalization.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A significant, unexpected spike in headline inflation above 3.0% driven by energy shocks. CUT TRIGGER: A contraction in Eurozone GDP for two consecutive quarters or a sharp rise in unemployment above 7.0% would trigger an immediate 25bps cut. A sustained drop in core inflation below 1.5% would also necessitate a shift to a more accommodative stance.",
-      "committeeDynamics": "The committee is increasingly divided, with a clear split between the traditional hawks and a growing group of doves concerned about the recessionary outlook. The leadership is attempting to maintain a consensus, but the internal pressure for easing is mounting.",
+      "theRead": "The ECB maintains a policy rate of 2.75%, reflecting a cautious stance as the Eurozone economy faces significant headwinds. Policymakers have expressed concern over the stagnation in growth, particularly in the manufacturing sector, which is weighing on the broader outlook. While inflation has moderated toward the target, the Governing Council remains wary of second-round effects from wage negotiations. The tone of recent communications suggests a shift toward a more neutral bias, with members increasingly discussing the timing of potential rate cuts. Financial conditions are viewed as tight, and there is growing anxiety regarding the impact of high rates on credit transmission. The ECB is actively monitoring the interplay between fiscal policy and monetary tightening to ensure stability. Overall, the central bank is attempting to navigate a soft landing while acknowledging the fragility of the current economic environment.",
+      "whatChanged": "The latest communication from the ECB has turned noticeably more dovish, with a shift in focus from fighting inflation to supporting economic activity. OIS markets have priced in a higher probability of rate cuts in the coming quarters, reflecting the bank's pivot in forward guidance. The statement acknowledged the weakening growth outlook, a departure from the previous emphasis on persistent price pressures. Dissent remains minimal, but the internal balance is shifting toward those favoring a more proactive approach to easing. The ECB has signaled that it is no longer strictly committed to a 'higher-for-longer' path if data continues to disappoint. This change has led to a compression in the 2Y/10Y spread as the market anticipates a more aggressive easing cycle.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A surprise surge in HICP inflation above 3% driven by energy or wage-price spirals. CUT TRIGGER: A sustained contraction in quarterly GDP or a significant rise in the unemployment rate above 7% signaling a deeper recession.",
+      "committeeDynamics": "The committee is increasingly divided between a core of hawks concerned about inflation persistence and a growing group of doves worried about the economic fallout of high rates. The current balance is tilting toward the doves as growth data continues to underperform.",
       "views": {
-        "inflation": "The ECB believes inflation is on a sustainable path to 2%, but remains wary of second-round effects in wages. They are monitoring service inflation closely as the final hurdle to declaring victory. The focus has shifted from fighting inflation to preventing a deflationary spiral.",
-        "growth": "Growth is the primary concern, with the ECB characterizing the outlook as 'anemic' and vulnerable to external shocks. They are particularly worried about the impact of AI-driven structural changes on the labor market and productivity. The bank is actively looking for ways to support investment through the new fiscal framework.",
-        "labour": "The labor market remains a bright spot, but the ECB expects some cooling as the economic slowdown takes hold. They are watching for signs of labor hoarding in the manufacturing sector. Wage growth is expected to moderate in line with the broader economic cooling.",
-        "risk": "The ECB views the risk of a policy error—specifically, keeping rates too high for too long—as the greatest threat to the Eurozone. Geopolitical risks and the potential for trade fragmentation are also high on their agenda. They are maintaining a defensive posture to protect against systemic shocks."
+        "inflation": "Inflation is trending toward the 2% target, reducing the urgency for further hikes. The ECB is now more concerned about the risk of undershooting the target if they remain restrictive for too long. Wage growth is being watched, but the committee is increasingly confident that it will moderate.",
+        "growth": "Growth is the primary concern, with the Eurozone facing a potential stagnation trap. The ECB views the current economic outlook as fragile and highly dependent on external demand. There is a clear recognition that the transmission of past hikes is still working through the system.",
+        "labour": "The labor market remains surprisingly tight, providing a buffer against a deeper recession. However, the ECB expects labor demand to soften as firms face margin compression. The committee is closely monitoring the impact of labor shortages on wage-setting behavior.",
+        "risk": "The ECB is focused on the risks of fragmentation and the potential for financial instability in the banking sector. The current risk-off environment is seen as an external headwind that could exacerbate domestic economic weakness."
       }
     },
     "GBP": {
@@ -254,7 +254,7 @@
       "score": 73,
       "bias": "BULLISH",
       "conviction": "Low Conviction",
-      "stance": "Data-Dependent Balancing",
+      "stance": "Data-Dependent Hold",
       "voteSplit": "7-2",
       "nextMeeting": "Feb 06",
       "policy": 4.5,
@@ -355,15 +355,15 @@
           }
         ]
       },
-      "theRead": "The Bank of England is maintaining a policy rate of 4.5%, reflecting a cautious approach to balancing persistent inflation with a cooling economy. Policymakers have emphasized that while headline inflation is nearing target, service-sector inflation remains sticky, necessitating a restrictive stance. The BoE is closely monitoring wage growth, which continues to be a primary driver of domestic price pressures. Financial conditions are viewed as appropriate, though the committee is wary of the impact of high borrowing costs on the housing market. The BoE has signaled that it will remain data-dependent, with no clear bias toward hiking or cutting in the near term. They are focused on ensuring that inflation expectations remain anchored while avoiding an unnecessary contraction in economic activity.",
-      "whatChanged": "The latest BoE statement maintained a neutral bias, but with a slight shift toward acknowledging the risks of a slowing labor market. The committee has focused on the 'Systemic Resilience Council' and wholesale market transformation, signaling a shift toward structural reform alongside monetary policy. OIS markets have remained relatively stable, reflecting the BoE's successful efforts to manage expectations. The dissent remains focused on the timing of the first rate cut, with two members consistently voting for a more dovish path. The forward guidance has been refined to emphasize the importance of incoming labor market data.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A sustained increase in service-sector inflation above 5% and wage growth exceeding 6%. CUT TRIGGER: A significant rise in the unemployment rate above 5.0% or a sharp decline in GDP growth below 0.5% would trigger a rate cut. A sustained drop in core CPI below 2.0% would also be a major factor.",
-      "committeeDynamics": "The committee is split, with a persistent minority advocating for earlier rate cuts to support the economy. The majority remains cautious, prioritizing the need to see clear evidence of disinflation in the service sector.",
+      "theRead": "The Bank of England holds the policy rate at 4.5%, maintaining a restrictive stance to combat persistent service-sector inflation. Policymakers have emphasized that the job is not yet done, with wage growth remaining a significant concern for the committee. The BoE's tone is balanced, acknowledging the need for restrictive policy while remaining sensitive to the risks of a prolonged economic slowdown. Financial conditions are viewed as tight, and the committee is closely monitoring the impact of mortgage resets on household consumption. The BoE expects inflation to remain above target for longer than previously anticipated, necessitating a cautious approach to any potential easing. Overall, the committee is in a 'wait-and-see' mode, requiring more evidence of cooling in the labor market before considering a pivot. The focus remains on anchoring expectations in a volatile global environment.",
+      "whatChanged": "The BoE's latest statement maintained a hawkish bias, but the internal dissent has become more pronounced as some members argue for a pause in tightening. OIS markets have adjusted their expectations, pricing in a slower path to normalization compared to earlier in the year. The committee has shifted its focus toward the duration of the current rate level rather than the need for further hikes. There is a clear emphasis on the 'persistence' of inflation, which has kept the BoE from signaling any near-term cuts. The market has reacted by flattening the yield curve, reflecting a belief that the BoE will be forced to hold rates high for an extended period. This shift has provided some support to the currency, though it remains vulnerable to broader risk-off sentiment.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sharp rebound in services inflation or a significant upside surprise in wage growth data. CUT TRIGGER: A sustained decline in core inflation toward 2% and a clear rise in the unemployment rate above 5%.",
+      "committeeDynamics": "The committee is split between a hawkish majority concerned about inflation persistence and a minority of doves who are increasingly worried about the impact of high rates on the real economy. The balance is currently held by the Governor, who remains focused on the inflation mandate.",
       "views": {
-        "inflation": "The BoE is concerned about the persistence of service-sector inflation, which they view as the main obstacle to reaching the 2% target. They expect inflation to remain volatile in the near term due to base effects. Anchoring expectations is their primary objective.",
-        "growth": "Growth is expected to be sluggish, with the BoE projecting a period of stagnation. They are monitoring the impact of high interest rates on household consumption and business investment. The focus is on achieving a 'soft landing' without triggering a recession.",
-        "labour": "The labor market is cooling, but the BoE remains concerned about the tightness in the service sector. They are watching wage growth as a key indicator of future inflation. The committee believes that a moderate increase in unemployment may be necessary to bring inflation down.",
-        "risk": "The BoE is focused on systemic risks, particularly in the wholesale markets and the financial sector. They are also wary of the impact of geopolitical tensions on energy prices. The committee is maintaining a cautious stance to avoid any sudden shocks to the financial system."
+        "inflation": "Inflation remains the primary challenge, with services inflation proving particularly sticky. The BoE is concerned that wage-price dynamics could lead to a longer period of above-target inflation. They remain committed to a restrictive stance until there is clear evidence of a downward trend.",
+        "growth": "Growth is expected to be sluggish, with the BoE forecasting a period of stagnation. The committee is monitoring the impact of high interest rates on consumer spending and business investment. They are cautious about the risk of a deeper downturn but prioritize inflation control.",
+        "labour": "The labor market is tight, with high vacancy rates and strong wage growth. The BoE views this as a key driver of domestic inflation and is looking for signs of cooling. They expect the labor market to loosen as the economy slows.",
+        "risk": "The BoE is focused on financial stability, particularly in the wholesale markets and the housing sector. The current risk-off environment is seen as a potential source of volatility that could complicate the policy path."
       }
     },
     "JPY": {
@@ -472,15 +472,15 @@
           }
         ]
       },
-      "theRead": "The Bank of Japan is in the early stages of policy normalization, with the policy rate at 0.25% reflecting a departure from extreme accommodation. Policymakers have signaled that they are looking for sustained evidence of wage-price spirals before considering further hikes. The BoJ is optimistic about the potential for AI to boost productivity and support long-term growth. Core inflation is currently at 2.3%, which the BoJ views as a positive development, provided it remains sustainable. Financial conditions are still accommodative, but the BoJ is gradually reducing its footprint in the bond market. The committee is focused on ensuring that the transition to a more normal policy environment is smooth and does not trigger market volatility.",
-      "whatChanged": "The BoJ has shifted toward a more constructive tone, acknowledging the potential for a virtuous cycle of wage growth and inflation. The latest communication highlights the 'AI opportunity' for the Japanese economy, signaling a shift in focus toward long-term structural growth. OIS markets have begun to price in a more aggressive path for rate hikes, reflecting the BoJ's changing stance. There is no dissent on the board, as the committee remains unified in its cautious approach to normalization. The forward guidance has been updated to reflect the BoJ's growing confidence in the inflation outlook.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A sustained increase in core inflation above 2.5% and evidence of wage growth exceeding 3%. CUT TRIGGER: A significant deterioration in the global economic outlook or a sharp decline in domestic demand would pause the normalization process. A return to deflationary pressures would necessitate a return to extreme accommodation.",
-      "committeeDynamics": "The committee is currently unified, with a strong consensus on the need for a gradual and measured approach to policy normalization. There is no significant hawk-dove split at this stage.",
+      "theRead": "The Bank of Japan maintains a policy rate of 0.25%, continuing its slow and deliberate path toward policy normalization. Policymakers have signaled that they are prepared to adjust policy if inflation and wage growth trends align with their 2% target. The tone remains cautious, with the BoJ emphasizing that it will not rush into tightening despite the global trend of higher rates. Financial conditions are viewed as accommodative, and the committee is monitoring the impact of yen weakness on import prices. The BoJ expects inflation to remain moderate, supported by a gradual increase in wages. Overall, the central bank is balancing the need for sustainable inflation with the desire to avoid disrupting the fragile economic recovery. The committee remains committed to a data-dependent approach, keeping all options on the table for future meetings.",
+      "whatChanged": "The BoJ has shifted toward a more hawkish rhetoric, acknowledging that the conditions for policy normalization are gradually being met. OIS markets have begun to price in a higher probability of rate hikes in the coming year, reflecting the bank's changing stance. The committee has removed some of the more dovish language regarding the need for sustained stimulus, signaling a pivot toward a more neutral policy framework. There is a growing consensus among members that the risks of keeping rates too low for too long are increasing. The market has responded by narrowing the yield gap between Japan and other G10 nations, providing support to the yen. This shift is a significant departure from the BoJ's long-standing ultra-loose policy, marking a new phase in their monetary strategy.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained rise in core inflation above 2.5% and clear evidence of wage growth exceeding 3%. CUT TRIGGER: A significant deterioration in the global economic outlook or a sharp, sustained decline in domestic inflation below 1%.",
+      "committeeDynamics": "The committee is largely unified in its cautious approach, with a growing consensus that the time for normalization is approaching. There is little internal dissent, as the board moves in lockstep toward a more balanced policy stance.",
       "views": {
-        "inflation": "The BoJ is cautiously optimistic that inflation is becoming more sustainable. They are monitoring wage negotiations closely as a key indicator of future price trends. The goal is to achieve a stable 2% inflation rate driven by domestic demand.",
-        "growth": "Growth is expected to be moderate, with the BoJ looking for ways to boost productivity through AI and structural reforms. They are concerned about the impact of a shrinking population on long-term growth potential. The focus is on creating a more dynamic and innovative economy.",
-        "labour": "The labor market is tight, with the unemployment rate at 2.5%. The BoJ is encouraging firms to raise wages to attract and retain talent. They believe that a tighter labor market is essential for achieving sustainable inflation.",
-        "risk": "The BoJ is wary of the risks associated with policy normalization, particularly the potential for market volatility. They are also concerned about the impact of global economic developments on the Japanese economy. The committee is maintaining a cautious approach to ensure stability."
+        "inflation": "Inflation is seen as reaching the 2% target, but the BoJ remains cautious about its sustainability. They are looking for evidence that wage growth will continue to support price increases. The committee is monitoring the impact of import costs on domestic inflation.",
+        "growth": "Growth is expected to be moderate, supported by domestic demand and a recovery in exports. The BoJ is cautious about the impact of global economic headwinds on the Japanese economy. They view the current growth path as sustainable but fragile.",
+        "labour": "The labor market is tight, with low unemployment and rising wage pressure. The BoJ views this as a positive development that will support the 2% inflation target. They are monitoring the impact of labor shortages on business investment.",
+        "risk": "The BoJ is focused on the risks of yen volatility and its impact on the economy. The current risk-off environment is seen as a potential source of pressure on the yen, which the BoJ is monitoring closely."
       }
     },
     "CHF": {
@@ -488,7 +488,7 @@
       "score": 51,
       "bias": "NEUTRAL",
       "conviction": "Moderate Conviction",
-      "stance": "Defensive Stability",
+      "stance": "Defensive Policy Stance",
       "voteSplit": "Unanimous",
       "nextMeeting": "Mar 20",
       "policy": 0.25,
@@ -589,15 +589,15 @@
           }
         ]
       },
-      "theRead": "The Swiss National Bank maintains a policy rate of 0.25%, reflecting a focus on currency stability and low inflation. Policymakers have signaled that they are comfortable with the current level of inflation, which is well below the 2% target. The SNB is closely monitoring the value of the CHF, as a strong currency remains a key tool for managing imported inflation. Financial conditions are viewed as stable, with the SNB ready to intervene if necessary to prevent excessive volatility. The committee is focused on maintaining a defensive stance, given the uncertainty in the global economic environment. They are not currently considering any major policy shifts, preferring to wait for more clarity on the global outlook.",
-      "whatChanged": "The SNB has maintained a consistent policy stance, with no major changes in communication. The committee remains focused on currency management and inflation control. OIS markets are stable, reflecting the market's confidence in the SNB's approach. There is no dissent on the board, as the committee remains unified in its strategy. The forward guidance remains unchanged, emphasizing the SNB's readiness to act if needed.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A significant increase in inflation above 1.5% or a sharp depreciation of the CHF. CUT TRIGGER: A significant deterioration in the global economic outlook or a sharp rise in the CHF that threatens the export sector. A return to deflationary pressures would also be a major factor.",
-      "committeeDynamics": "The committee is unified, with a strong consensus on the need for a stable and predictable policy environment. There is no significant hawk-dove split.",
+      "theRead": "The Swiss National Bank maintains a policy rate of 0.25%, reflecting a cautious approach in a low-inflation environment. Policymakers have emphasized that they are prepared to intervene in the foreign exchange market if necessary to ensure price stability. The tone remains defensive, with the SNB prioritizing the strength of the franc as a tool to mitigate imported inflation. Financial conditions are viewed as stable, and the committee is monitoring the impact of global economic developments on the Swiss economy. The SNB expects inflation to remain low, well within their target range, allowing them to maintain a flexible policy stance. Overall, the central bank is focused on maintaining stability in a volatile global environment, using both interest rates and FX intervention as policy tools. The committee remains committed to a data-dependent approach, keeping all options open.",
+      "whatChanged": "The SNB has maintained a consistent policy stance, with little change in its forward guidance or communication. OIS markets have remained stable, reflecting the market's expectation of a steady policy path. The committee has continued to emphasize its readiness to intervene in the FX market, which has kept the franc relatively strong. There is little evidence of internal dissent, as the board remains focused on its primary mandate of price stability. The market has responded by treating the franc as a safe-haven asset, which has been reinforced by the current risk-off environment. This stability is a key feature of the SNB's policy, providing a buffer against external shocks.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A significant rise in inflation above 2% or a sustained period of currency weakness. CUT TRIGGER: A sharp decline in inflation toward 0% or a significant deterioration in the economic outlook.",
+      "committeeDynamics": "The committee is unified in its approach, with a strong focus on price stability and the use of FX intervention as a key policy tool. There is little internal debate, as the board remains focused on its core mandate.",
       "views": {
-        "inflation": "The SNB is comfortable with the current low level of inflation. They are monitoring the impact of global price trends on the Swiss economy. The goal is to maintain price stability while supporting the economy.",
-        "growth": "Growth is expected to be stable, with the SNB focusing on maintaining a competitive environment for Swiss firms. They are concerned about the impact of global economic developments on the export sector. The focus is on long-term stability.",
-        "labour": "The labor market is stable, with the unemployment rate at 2.6%. The SNB is not concerned about labor market pressures at this stage. The focus is on maintaining a flexible and efficient labor market.",
-        "risk": "The SNB is wary of the risks associated with currency volatility and global economic uncertainty. They are maintaining a defensive posture to protect the Swiss economy from external shocks. The committee is focused on stability above all else."
+        "inflation": "Inflation is low and stable, well within the SNB's target range. The committee is not concerned about inflation at this time, but remains vigilant. They view the current inflation environment as supportive of their policy stance.",
+        "growth": "Growth is expected to be moderate, supported by a strong domestic economy and a resilient export sector. The SNB is cautious about the impact of global economic headwinds on the Swiss economy. They view the current growth path as sustainable.",
+        "labour": "The labor market is strong, with low unemployment and stable wage growth. The SNB views this as a positive development that supports the domestic economy. They are not concerned about labor market pressures at this time.",
+        "risk": "The SNB is focused on the risks of currency volatility and its impact on the economy. The current risk-off environment is seen as a potential source of strength for the franc, which the SNB is monitoring closely."
       }
     },
     "AUD": {
@@ -605,8 +605,8 @@
       "score": 53,
       "bias": "NEUTRAL",
       "conviction": "Moderate Conviction",
-      "stance": "Dovish Pivot",
-      "voteSplit": "7-2",
+      "stance": "Hawkish Hold",
+      "voteSplit": "6-3",
       "nextMeeting": "Feb 18",
       "policy": 4.1,
       "y2": 3.82,
@@ -706,15 +706,15 @@
           }
         ]
       },
-      "theRead": "The Reserve Bank of Australia is maintaining a policy rate of 4.1%, reflecting a cautious approach to balancing inflation and growth. Policymakers have signaled that they are increasingly concerned about the impact of high interest rates on the economy. The RBA is monitoring the labor market closely, as it remains a key driver of domestic price pressures. Financial conditions are viewed as restrictive, and the committee is considering the timing of the first rate cut. The RBA is focused on ensuring that inflation returns to the target range while avoiding a significant slowdown in economic activity. They are maintaining a data-dependent approach, with no clear bias toward further hikes.",
-      "whatChanged": "The RBA has shifted toward a more dovish tone, acknowledging the risks of a slowing economy. The committee has moved away from the 'higher for longer' rhetoric, focusing instead on the potential for rate cuts to support growth. OIS markets have priced in a higher probability of rate cuts in the coming months. There is a growing dissent on the board, with some members advocating for earlier rate cuts. The forward guidance has been updated to reflect the RBA's growing concern about the economic outlook.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A sustained increase in inflation above 3.5% or a sharp rise in wage growth. CUT TRIGGER: A significant rise in the unemployment rate above 4.5% or a sharp decline in GDP growth. A sustained drop in core CPI below 2.5% would also be a major factor.",
-      "committeeDynamics": "The committee is increasingly divided, with a growing faction of doves pushing for rate cuts. The leadership is attempting to maintain a consensus, but the pressure for easing is mounting.",
+      "theRead": "The Reserve Bank of Australia maintains a policy rate of 4.1%, emphasizing that the current level is appropriate to bring inflation back to target. Policymakers have signaled a cautious approach, noting that the economy is facing significant headwinds from both domestic and global factors. The tone is hawkish, with the RBA highlighting that it is prepared to raise rates further if inflation proves to be more persistent than expected. Financial conditions are viewed as tight, and the committee is monitoring the impact of high rates on household consumption and the housing market. The RBA expects inflation to moderate, but the path is uncertain, requiring a data-dependent approach. Overall, the committee is balancing the need for price stability with the desire to avoid a deeper economic downturn. The focus remains on anchoring expectations in a volatile environment.",
+      "whatChanged": "The RBA has maintained a hawkish bias, but the internal dissent has become more visible as some members argue for a pause in tightening. OIS markets have adjusted their expectations, pricing in a more cautious path for future rate hikes. The committee has shifted its focus toward the duration of the current rate level, reflecting a more balanced view of the risks. There is a clear emphasis on the 'persistence' of inflation, which has kept the RBA from signaling any near-term cuts. The market has reacted by flattening the yield curve, reflecting a belief that the RBA will be forced to hold rates high for an extended period. This shift has provided some support to the currency, though it remains vulnerable to broader risk-off sentiment.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained rise in core inflation above 3.5% or a significant upside surprise in wage growth. CUT TRIGGER: A sharp decline in inflation toward 2% or a significant rise in the unemployment rate above 5%.",
+      "committeeDynamics": "The committee is split between a hawkish majority and a growing minority of doves who are concerned about the impact of high rates on the economy. The balance is currently held by the Governor, who remains focused on the inflation mandate.",
       "views": {
-        "inflation": "The RBA is concerned about the persistence of inflation, but believes it is on a downward path. They are monitoring service-sector inflation closely. The goal is to return inflation to the target range in a sustainable manner.",
-        "growth": "Growth is expected to be sluggish, with the RBA focusing on the impact of high interest rates on household consumption. They are concerned about the impact of global economic developments on the Australian economy. The focus is on achieving a 'soft landing'.",
-        "labour": "The labor market is cooling, but the RBA remains concerned about the tightness in the service sector. They are watching wage growth as a key indicator of future inflation. The committee believes that a moderate increase in unemployment may be necessary to bring inflation down.",
-        "risk": "The RBA is wary of the risks associated with a slowing economy and global economic uncertainty. They are maintaining a cautious stance to avoid any sudden shocks to the financial system. The committee is focused on stability above all else."
+        "inflation": "Inflation remains the primary challenge, with the RBA concerned about the risk of it becoming embedded. They are committed to a restrictive stance until there is clear evidence of a downward trend. The committee is monitoring the impact of wage growth on inflation.",
+        "growth": "Growth is expected to be sluggish, with the RBA forecasting a period of below-trend performance. The committee is monitoring the impact of high interest rates on consumer spending and business investment. They are cautious about the risk of a deeper downturn.",
+        "labour": "The labor market is tight, with low unemployment and strong wage growth. The RBA views this as a key driver of domestic inflation and is looking for signs of cooling. They expect the labor market to loosen as the economy slows.",
+        "risk": "The RBA is focused on the risks of financial instability and the impact of global economic developments. The current risk-off environment is seen as a potential source of volatility that could complicate the policy path."
       }
     },
     "NZD": {
@@ -722,7 +722,7 @@
       "score": 53,
       "bias": "NEUTRAL",
       "conviction": "Moderate Conviction",
-      "stance": "Dovish Normalization",
+      "stance": "Restrictive Hold",
       "voteSplit": "Unanimous",
       "nextMeeting": "Feb 19",
       "policy": 3.75,
@@ -823,15 +823,15 @@
           }
         ]
       },
-      "theRead": "The Reserve Bank of New Zealand is maintaining a policy rate of 3.75%, reflecting a focus on bringing inflation back to the target range. Policymakers have signaled that they are comfortable with the current level of inflation, which is trending toward the 2% target. The RBNZ is closely monitoring the labor market, as it remains a key driver of domestic price pressures. Financial conditions are viewed as restrictive, and the committee is considering the timing of the next rate cut. The RBNZ is focused on ensuring that inflation returns to the target range while avoiding a significant slowdown in economic activity. They are maintaining a data-dependent approach, with a bias toward easing.",
-      "whatChanged": "The RBNZ has maintained a consistent policy stance, with a clear bias toward easing. The committee has focused on the need to bring inflation back to the target range while supporting the economy. OIS markets have priced in a series of rate cuts in the coming months. There is no dissent on the board, as the committee remains unified in its strategy. The forward guidance remains unchanged, emphasizing the RBNZ's readiness to cut rates if needed.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A significant increase in inflation above 3.0% or a sharp rise in wage growth. CUT TRIGGER: A significant rise in the unemployment rate above 5.5% or a sharp decline in GDP growth. A sustained drop in core CPI below 2.0% would also be a major factor.",
-      "committeeDynamics": "The committee is unified, with a strong consensus on the need for a gradual and measured approach to policy easing. There is no significant hawk-dove split at this stage.",
+      "theRead": "The Reserve Bank of New Zealand maintains a policy rate of 3.75%, reflecting a restrictive stance aimed at bringing inflation back to the target range. Policymakers have emphasized that they are prepared to keep rates high for an extended period to ensure that inflation expectations remain anchored. The tone is hawkish, with the RBNZ highlighting that the risks to the inflation outlook remain to the upside. Financial conditions are viewed as tight, and the committee is monitoring the impact of high rates on household consumption and the housing market. The RBNZ expects inflation to moderate, but the path is uncertain, requiring a data-dependent approach. Overall, the committee is balancing the need for price stability with the desire to avoid a deeper economic downturn. The focus remains on anchoring expectations in a volatile environment.",
+      "whatChanged": "The RBNZ has maintained a hawkish bias, with little change in its forward guidance or communication. OIS markets have remained stable, reflecting the market's expectation of a steady policy path. The committee has continued to emphasize its commitment to a restrictive stance, which has kept the currency relatively stable. There is little evidence of internal dissent, as the board remains focused on its primary mandate of price stability. The market has responded by pricing in a 'higher-for-longer' path for interest rates, which has provided some support to the currency. This stability is a key feature of the RBNZ's policy, providing a buffer against external shocks.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained rise in core inflation above 3% or a significant upside surprise in wage growth. CUT TRIGGER: A sharp decline in inflation toward 2% or a significant rise in the unemployment rate above 5.5%.",
+      "committeeDynamics": "The committee is unified in its approach, with a strong focus on price stability and the need to keep rates high for an extended period. There is little internal debate, as the board remains focused on its core mandate.",
       "views": {
-        "inflation": "The RBNZ is confident that inflation is on a downward path to the 2% target. They are monitoring service-sector inflation closely. The goal is to achieve a stable 2% inflation rate driven by domestic demand.",
-        "growth": "Growth is expected to be sluggish, with the RBNZ focusing on the impact of high interest rates on household consumption. They are concerned about the impact of global economic developments on the New Zealand economy. The focus is on achieving a 'soft landing'.",
-        "labour": "The labor market is cooling, with the unemployment rate at 4.8%. The RBNZ is monitoring the labor market closely as a key indicator of future inflation. The committee believes that a moderate increase in unemployment may be necessary to bring inflation down.",
-        "risk": "The RBNZ is wary of the risks associated with a slowing economy and global economic uncertainty. They are maintaining a cautious stance to avoid any sudden shocks to the financial system. The committee is focused on stability above all else."
+        "inflation": "Inflation remains the primary challenge, with the RBNZ concerned about the risk of it becoming embedded. They are committed to a restrictive stance until there is clear evidence of a downward trend. The committee is monitoring the impact of wage growth on inflation.",
+        "growth": "Growth is expected to be sluggish, with the RBNZ forecasting a period of below-trend performance. The committee is monitoring the impact of high interest rates on consumer spending and business investment. They are cautious about the risk of a deeper downturn.",
+        "labour": "The labor market is tight, with low unemployment and strong wage growth. The RBNZ views this as a key driver of domestic inflation and is looking for signs of cooling. They expect the labor market to loosen as the economy slows.",
+        "risk": "The RBNZ is focused on the risks of financial instability and the impact of global economic developments. The current risk-off environment is seen as a potential source of volatility that could complicate the policy path."
       }
     },
     "CAD": {
@@ -839,7 +839,7 @@
       "score": 55,
       "bias": "NEUTRAL",
       "conviction": "Moderate Conviction",
-      "stance": "Dovish Easing",
+      "stance": "Dovish Pivot",
       "voteSplit": "Unanimous",
       "nextMeeting": "Jan 29",
       "policy": 3.25,
@@ -940,31 +940,31 @@
           }
         ]
       },
-      "theRead": "The Bank of Canada is maintaining a policy rate of 3.25%, reflecting a focus on bringing inflation back to the target range. Policymakers have signaled that they are comfortable with the current level of inflation, which is at the 2% target. The BoC is closely monitoring the labor market, as it remains a key driver of domestic price pressures. Financial conditions are viewed as restrictive, and the committee is considering the timing of the next rate cut. The BoC is focused on ensuring that inflation stays at the target range while supporting the economy. They are maintaining a data-dependent approach, with a bias toward easing.",
-      "whatChanged": "The BoC has maintained a consistent policy stance, with a clear bias toward easing. The committee has focused on the need to keep inflation at the target range while supporting the economy. OIS markets have priced in a series of rate cuts in the coming months. There is no dissent on the board, as the committee remains unified in its strategy. The forward guidance remains unchanged, emphasizing the BoC's readiness to cut rates if needed.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A significant increase in inflation above 2.5% or a sharp rise in wage growth. CUT TRIGGER: A significant rise in the unemployment rate above 7.0% or a sharp decline in GDP growth. A sustained drop in core CPI below 1.5% would also be a major factor.",
-      "committeeDynamics": "The committee is unified, with a strong consensus on the need for a gradual and measured approach to policy easing. There is no significant hawk-dove split at this stage.",
+      "theRead": "The Bank of Canada maintains a policy rate of 3.25%, reflecting a shift toward a more dovish stance as the economy faces significant headwinds. Policymakers have signaled that they are prepared to adjust policy if inflation and growth trends continue to weaken. The tone is cautious, with the BoC emphasizing that the risks to the growth outlook are to the downside. Financial conditions are viewed as tight, and the committee is monitoring the impact of high rates on household consumption and the housing market. The BoC expects inflation to moderate toward the target, allowing them to consider a more neutral policy stance. Overall, the central bank is balancing the need for price stability with the desire to support the economic recovery. The committee remains committed to a data-dependent approach, keeping all options open.",
+      "whatChanged": "The BoC has shifted toward a more dovish rhetoric, acknowledging that the conditions for policy easing are gradually being met. OIS markets have begun to price in a higher probability of rate cuts in the coming year, reflecting the bank's changing stance. The committee has removed some of the more hawkish language regarding the need for sustained tightening, signaling a pivot toward a more neutral policy framework. There is a growing consensus among members that the risks of keeping rates too high for too long are increasing. The market has responded by narrowing the yield gap between Canada and other G10 nations, which has put pressure on the currency. This shift is a significant departure from the BoC's previous stance, marking a new phase in their monetary strategy.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained rise in core inflation above 2.5% or a significant upside surprise in wage growth. CUT TRIGGER: A sharp decline in inflation toward 2% or a significant rise in the unemployment rate above 7%.",
+      "committeeDynamics": "The committee is largely unified in its cautious approach, with a growing consensus that the time for a pivot is approaching. There is little internal dissent, as the board moves in lockstep toward a more balanced policy stance.",
       "views": {
-        "inflation": "The BoC is confident that inflation is at the 2% target. They are monitoring service-sector inflation closely. The goal is to maintain a stable 2% inflation rate driven by domestic demand.",
-        "growth": "Growth is expected to be sluggish, with the BoC focusing on the impact of high interest rates on household consumption. They are concerned about the impact of global economic developments on the Canadian economy. The focus is on achieving a 'soft landing'.",
-        "labour": "The labor market is cooling, with the unemployment rate at 6.5%. The BoC is monitoring the labor market closely as a key indicator of future inflation. The committee believes that a moderate increase in unemployment may be necessary to bring inflation down.",
-        "risk": "The BoC is wary of the risks associated with a slowing economy and global economic uncertainty. They are maintaining a cautious stance to avoid any sudden shocks to the financial system. The committee is focused on stability above all else."
+        "inflation": "Inflation is trending toward the 2% target, reducing the urgency for further hikes. The BoC is now more concerned about the risk of undershooting the target if they remain restrictive for too long. They are monitoring the impact of wage growth on inflation.",
+        "growth": "Growth is expected to be sluggish, with the BoC forecasting a period of below-trend performance. The committee is monitoring the impact of high interest rates on consumer spending and business investment. They are cautious about the risk of a deeper downturn.",
+        "labour": "The labor market is cooling, with rising unemployment and moderating wage growth. The BoC views this as a sign that the economy is rebalancing. They are monitoring the impact of labor market weakness on the broader economic outlook.",
+        "risk": "The BoC is focused on the risks of financial instability and the impact of global economic developments. The current risk-off environment is seen as a potential source of volatility that could complicate the policy path."
       }
     }
   },
   "theses": {
     "USD": {
-      "headline": "USD Dominance Persists Amidst Hawkish Fed and Global Risk-Off",
-      "summary": "The USD remains the premier safe-haven asset in a high-volatility, risk-off environment characterized by elevated VIX levels and geopolitical uncertainty. With the Federal Reserve maintaining a restrictive policy stance and real 2Y yields at 1.7%, the USD offers a compelling carry advantage against most G10 peers. CFTC positioning shows a net long bias, reflecting institutional confidence in the 'higher for longer' narrative. The recent regulatory capital framework updates reinforce the strength of the U.S. banking system, further insulating the dollar from domestic shocks. As global growth concerns mount, the USD's role as a liquidity anchor becomes increasingly pronounced. The combination of robust U.S. economic data and a cautious Fed ensures that the dollar remains well-supported against the EUR, JPY, and commodity-linked currencies.",
+      "headline": "USD Dominance Amidst Global Growth Divergence",
+      "summary": "The USD remains the premier safe-haven asset in a high-volatility, risk-off environment, supported by a Fed that is committed to a restrictive policy stance. With real 2Y yields at 1.7%, the USD offers a significant carry advantage over most G10 peers, particularly as other central banks pivot toward easing. CFTC positioning shows a net long bias, reflecting institutional confidence in the 'higher-for-longer' narrative. The current cross-asset regime, characterized by a VIX above 24 and falling equities, reinforces the demand for USD liquidity. Furthermore, the Fed's focus on anchoring inflation expectations provides a fundamental floor for the currency. As global growth concerns mount, the USD's role as a defensive hedge becomes increasingly attractive. The combination of yield support and safe-haven status makes the USD a core holding in any macro-focused portfolio.",
       "reasons": [
-        "Restrictive Fed policy with high real 2Y yields.",
-        "Safe-haven status in a high-VIX, risk-off regime.",
-        "Resilient U.S. GDP growth relative to G10 peers.",
-        "Strong institutional net long positioning.",
-        "Regulatory strength supporting financial stability.",
-        "Divergence from dovish central banks like the ECB and RBA."
+        "Significant real yield advantage over G10 peers.",
+        "Fed's commitment to 'higher-for-longer' policy.",
+        "Safe-haven status in a high-volatility, risk-off regime.",
+        "Resilient US economic data relative to global stagnation.",
+        "Institutional net long positioning supporting the trend.",
+        "USD liquidity demand during periods of market stress."
       ],
-      "flipRisk": "A rapid, unexpected decline in U.S. core inflation below 2% forcing an immediate and aggressive Fed pivot to rate cuts."
+      "flipRisk": "A sharp, unexpected decline in US inflation data that forces the Fed to signal an immediate and aggressive pivot to rate cuts."
     }
   },
   "stories": [
@@ -1497,9 +1497,9 @@
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdlR0WENKN1d3dWtkSk1MSG5qZTkwX2dJNlJBNEdBNVd3UkNTZlB1MVhnelJLV0NsSHlzOU45U1I5VDEyZHA1eE1jSERFZ3JHSWNqZjQxYW5HVzN1NzAycXBMZ2ZaU282aWJlVE1tSURpRXFodGp3S1ZLX1FHX0NTQTRJSlJtNUxzUTFTUWpoQW1ZLV9hVE9GT09WZkJodzRNMEVOVzFmeGJuM2FvSnp0U21obkQ?oc=5"
     },
     {
-      "title": "USD, Rate Expectations High for FOMC - FOREX.com",
+      "title": "Raising Interest Rates Demonstrates The Fed’s Ignorance Of Inflation - Forbes",
       "source": "FX Macro Wire",
-      "publishedAt": "2026-12-09T17:40:35+00:00",
+      "publishedAt": "2026-12-08T11:00:00+00:00",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1513,17 +1513,17 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "USD, Rate Expectations High for FOMC&nbsp;&nbsp;FOREX.com",
+      "summaryEn": "Raising Interest Rates Demonstrates The Fed’s Ignorance Of Inflation&nbsp;&nbsp;Forbes",
       "keyTakeaways": [
         "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV1ZESTNPUE8tQU8tVlNmNHFOQUNLOWliM3NNRHFIcklhbDBHcUR1XzlaSWNFeEJSdldFX0hjdW11T1RUQkFiT09wbTYxakhMN3RxbUIxME1La2ZVeXc0c3RBWlJYOS1hMTc2aGliZ0FjbS1HT2dJSHRERUxKamdRbG4xekN3eFk4SkHSAZYBQVVfeXFMTkJVdjc5akZJd195UWg0OGJCOWQ2NGpFYzQ4X01XNFR4U3NiMmY1bTlhRk5fQlpfaHNTWTlENGFBV1ZXeVMwV2FtMndXSFJMeE1vbl9sWWNVbDV4STc2RkdSSGtYb1g2dl9KMzdaLVRTVTlkYlRodDRFaC0td1hDQUNteTdYVTJZVFp1QWpkMGtsZjV0WGtR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNR1BMTHJwemRLOEVmY2F2bjlkOVpiTFhqQ3JYbEFGUGNrSGdKLVFOMHZOS1ZFVDEwUlN4Q1V1dXdoTm1qZEk3b0pmVHV6OEhKZ1lsOWpPN1l0WUxoTnM1S3N2eFBYQThHSDZMLVc0cWRpRVdwOE5UTklOMGtqMWZkOU1EaFdULU5VNWl1TjNJOXc4SmJTQlZkNDZQMUtZeWIxWlNTUXpYRUY1NVpmUFFzX1VsYmZIQ2xLcnpfbw?oc=5"
     },
     {
-      "title": "Why US Fed Hiked Interest Rates And What It Means For India, World Economy - NDTV",
+      "title": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data - FXStreet",
       "source": "FX Macro Wire",
-      "publishedAt": "2026-12-10T01:37:03+00:00",
+      "publishedAt": "2026-12-10T07:48:45+00:00",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1537,12 +1537,12 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Why US Fed Hiked Interest Rates And What It Means For India, World Economy&nbsp;&nbsp;NDTV",
+      "summaryEn": "Forex Today: US Dollar stabilizes after Fed decision, focus shifts to inflation data&nbsp;&nbsp;FXStreet",
       "keyTakeaways": [
         "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNGZsRk1SOS1nNzFPM25sQUJlUDZwTXZNeU9BSVd2cFJLSTB1aXZIMGppVDk1ZEV2WGdvWUJ0MlA4cmR1ME11MkJNYm1IU1dEenJLa01CblgwbkVUUG00bjVPbVVnenpvMi1TejdXa3Rxb2F4RHNIblc5VHY5UXRnNGhtMWpULUhZc3ZaTk0xbmxwbG1xMlR2WURuMnppYU5nTC1vX2xZN2lZbVA1Z3pMdklVaTdTeXJf0gHAAUFVX3lxTE4wQ1pfQkt4Q2psRjdVVHpNdjhHNnlueUpnSzBuYXE3TmxSYm5ad3NEYUpOQVIydFllYmtObHNCUUxEMDh4TEdGeFRBOFg0aVNIM0RKZUJqNHhjUU1TdEIwc1Z2aERaU3Qxa01rR2tJd3I2cFF2MW5xVFZWZU94S1RxbXhoa0JCTGI2MnZPYVBVLXRiYm0tNzJOTUpZdThJTTJ4aEhOZ1dBRkUtN3NnX09GQkZQUklJUXU0S3dpbDg4bQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZHF1U1duODJnOXdXNlNlNC1xcjRCRDhsMS1qUnV0enc2LVFURzJjYWFVaDFrQmtVMjZ6cWVuYi1BZXZiSmQ0dVdRdGcyZlBVUjR0aVo3X0x6VGpheHRjXzVZVmdNdFFfU3JRWGtGeEI0cjQwSFRNUXpWRzBQVThUN1J5VDRiaERxX2dJRS1oekRtUTZEMG1FN0FFbHlQTDBqa2tocEw1OHpBSWpoRmU4SzRJOEFMeVM5OWotY1FvejRtQVU?oc=5"
     }
   ],
   "calendarEvents": []
