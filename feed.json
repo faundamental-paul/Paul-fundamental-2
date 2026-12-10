@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:16:00.170648+00:00",
+  "updatedAt": "2026-12-10T16:24:20.359139+00:00",
   "dataSource": "EODHD + Official RSS + Gemini AI",
   "crossAsset": {
     "regime": "RISK-OFF",
@@ -62,61 +62,61 @@
               "label": "76% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • USD",
             "impliedRate": 3.99,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • USD",
             "impliedRate": 4.04,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • USD",
             "impliedRate": 4.1,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Hike (+25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Hike (+25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "67% Hike (+25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "63% Hike (+25 bps)"
             }
           }
         ]
@@ -166,64 +166,64 @@
             "meetingLabel": "Next Meeting • EUR",
             "impliedRate": 2.63,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "week1": {
               "label": "76% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • EUR",
             "impliedRate": 2.52,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "69% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "65% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • EUR",
             "impliedRate": 2.4,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • EUR",
             "impliedRate": 2.28,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "84% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "82% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Cut (-25 bps)"
             }
           }
         ]
@@ -273,64 +273,64 @@
             "meetingLabel": "Next Meeting • GBP",
             "impliedRate": 4.39,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • GBP",
             "impliedRate": 4.28,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "69% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "65% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • GBP",
             "impliedRate": 4.16,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • GBP",
             "impliedRate": 4.05,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "83% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "81% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             }
           }
         ]
@@ -380,64 +380,64 @@
             "meetingLabel": "Next Meeting • JPY",
             "impliedRate": 0.34,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • JPY",
             "impliedRate": 0.43,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Hike (+25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "68% Hike (+25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "65% Hike (+25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "61% Hike (+25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • JPY",
             "impliedRate": 0.53,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hike (+25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Hike (+25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Hike (+25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "66% Hike (+25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • JPY",
             "impliedRate": 0.62,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hike (+25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hike (+25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hike (+25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "70% Hike (+25 bps)"
             }
           }
         ]
@@ -487,16 +487,16 @@
             "meetingLabel": "Next Meeting • CHF",
             "impliedRate": 0.27,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "82% Hold (0 bps)"
             }
           },
           {
@@ -506,45 +506,45 @@
               "label": "76% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • CHF",
             "impliedRate": 0.32,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "yesterday": {
               "label": "76% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • CHF",
             "impliedRate": 0.34,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             }
           }
         ]
@@ -594,64 +594,64 @@
             "meetingLabel": "Next Meeting • AUD",
             "impliedRate": 4.03,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "yesterday": {
               "label": "76% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "80% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • AUD",
             "impliedRate": 3.96,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • AUD",
             "impliedRate": 3.89,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "71% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "68% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "64% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • AUD",
             "impliedRate": 3.82,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "76% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "71% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "67% Cut (-25 bps)"
             }
           }
         ]
@@ -701,64 +701,64 @@
             "meetingLabel": "Next Meeting • NZD",
             "impliedRate": 3.65,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • NZD",
             "impliedRate": 3.55,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "71% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "68% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "64% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • NZD",
             "impliedRate": 3.45,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "75% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "68% Cut (-25 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +4 • NZD",
             "impliedRate": 3.35,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "81% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "76% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Cut (-25 bps)"
             }
           }
         ]
@@ -811,42 +811,42 @@
               "label": "76% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "77% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "79% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "81% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +2 • CAD",
             "impliedRate": 3.13,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "73% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "week1": {
               "label": "76% Hold (0 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "78% Hold (0 bps)"
             }
           },
           {
             "meetingLabel": "Meeting +3 • CAD",
             "impliedRate": 3.08,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "71% Hold (0 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Hold (0 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Hold (0 bps)"
             },
             "week3": {
               "label": "76% Hold (0 bps)"
@@ -856,16 +856,16 @@
             "meetingLabel": "Meeting +4 • CAD",
             "impliedRate": 3.02,
             "now": {
-              "label": "76% Hold (0 bps)"
+              "label": "74% Cut (-25 bps)"
             },
             "yesterday": {
-              "label": "76% Hold (0 bps)"
+              "label": "72% Cut (-25 bps)"
             },
             "week1": {
-              "label": "76% Hold (0 bps)"
+              "label": "69% Cut (-25 bps)"
             },
             "week3": {
-              "label": "76% Hold (0 bps)"
+              "label": "65% Cut (-25 bps)"
             }
           }
         ]
@@ -1379,30 +1379,6 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbTFtbTFQSlZBQUlSTmhPbU9kQTNOUUNveEttOFVoY0thYXFLZGlZdjNLNjM3YzBMbW9Sc2VlSnNKS1FTa2k2bGc0cTVaZHVTS180OURzSFY4dkdsS1hLUHBweDk3QUZFSVdCM0tEbVlidW1ib0ptak1STy1VUVJFdTNGSDZtSmgweTA1a2hHano0WE1YSVk3d3RxVFJ3ZXZBRThIRHNkYlZLTkRTc2FNM1pB?oc=5"
     },
     {
-      "title": "Why is the US Fed raising interest rates and will it curb inflation? - Al Jazeera",
-      "source": "FX Macro Wire",
-      "publishedAt": "2026-12-10T12:21:44+00:00",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Why is the US Fed raising interest rates and will it curb inflation?&nbsp;&nbsp;Al Jazeera",
-      "keyTakeaways": [
-        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
-        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQV2dUbU9GWFFhZFFUX0NPOXVDazF6SWpkZURXLVMwcU95RFV5dkc0aWZaZGlyaWVvTEZMMzAtaHNHa3d0b3BXS3d4WHR5ZnplZHdZUm9qM3c3MEp1T2N5WjB4WWtNcjkzVmgycU1EcnFFRHFFQUhaeUV2NkxIY2R3cVRTdWk2aUl3ajBMbXBfa2tkY0ZaT015M05WSTloTXROZlJQVEg3VmdrZFZIUGfSAbMBQVVfeXFMTXZvM1BiUEV5bmhmdzdDbkY4WGJpa1JlaEpRVHRWZUo4TkFha2hscWJtbXNrek5rdHY1NzZyUHhwT2x4VEktaFpJNVByblFPWnAyUjRVTmxFdnpTT2E2dEMzNEdtb0tna0p5RDFSOHZheFhKOWl5VVZyX3Uzd1lvc2lrNnlIN0piRUpLczlyblRTZEJ6ZThHaUZKSGtDQlNsMkRscHpqdWNUR0VjMThaSS1pVXc?oc=5"
-    },
-    {
       "title": "Dollar nears 21-month highs after US inflation data - Reuters",
       "source": "FX Macro Wire",
       "publishedAt": "2026-12-10T13:50:04+00:00",
@@ -1425,6 +1401,30 @@
         "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQWZUWG5JUUlHRGpfSlE2LVhiQUpncWR0NGswVG5Ka1NlNE9BSGxhQWRSTHRfX2pqeW1Sc1VOdEUyNzZ1QWN2Y3dKU202ZGtQNEpZb3VaMlJSN1VudmdaRTRTazFQYldHYzY4dEJoaFdtRFlOV1RiLV9mWFRlWldDdzhyUEE0VFp2ZHdpSE1HM0xpMjFXZVdFdVp6UjdUcVVmdDI1TE0zVGtrYWJIUTRNTVZINUdVQQ?oc=5"
+    },
+    {
+      "title": "USD, Rate Expectations High for FOMC - FOREX.com",
+      "source": "FX Macro Wire",
+      "publishedAt": "2026-12-09T17:40:35+00:00",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "USD, Rate Expectations High for FOMC&nbsp;&nbsp;FOREX.com",
+      "keyTakeaways": [
+        "Primary FX Impact: USD (BULLISH) via front-end rate expectations and cross-asset liquidity.",
+        "Relative Value Watch: Monitor USD/EUR spread divergence and VIX regime confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV1ZESTNPUE8tQU8tVlNmNHFOQUNLOWliM3NNRHFIcklhbDBHcUR1XzlaSWNFeEJSdldFX0hjdW11T1RUQkFiT09wbTYxakhMN3RxbUIxME1La2ZVeXc0c3RBWlJYOS1hMTc2aGliZ0FjbS1HT2dJSHRERUxKamdRbG4xekN3eFk4SkHSAZYBQVVfeXFMTkJVdjc5akZJd195UWg0OGJCOWQ2NGpFYzQ4X01XNFR4U3NiMmY1bTlhRk5fQlpfaHNTWTlENGFBV1ZXeVMwV2FtMndXSFJMeE1vbl9sWWNVbDV4STc2RkdSSGtYb1g2dl9KMzdaLVRTVTlkYlRodDRFaC0td1hDQUNteTdYVTJZVFp1QWpkMGtsZjV0WGtR?oc=5"
     },
     {
       "title": "Breaking: US CPI inflation holds steady at 3.7% in November as anticipated - FXStreet",
