@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-18T15:29:38.360582+00:00",
+  "updatedAt": "2026-12-18T23:19:22.947144+00:00",
   "dataSource": "EODHD + Official RSS + Gemini AI",
   "crossAsset": {
     "regime": "CAUTIOUS",
-    "vix": 19.6,
-    "vix3m": 21.62,
-    "vixTermSpread": -2.02,
-    "sp500": 7223.9,
-    "sp500ChgPct": 0.38,
-    "wtiOil": 136.02,
-    "goldSpot": 339.2,
+    "vix": 17.39,
+    "vix3m": 20.29,
+    "vixTermSpread": -2.9,
+    "sp500": 7301.3,
+    "sp500ChgPct": 1.46,
+    "wtiOil": 136.62,
+    "goldSpot": 334.0,
     "hySpreadBps": 295,
-    "riskSentimentScore": 39,
-    "riskOffIntensity": 61
+    "riskSentimentScore": 46,
+    "riskOffIntensity": 54
   },
   "profiles": {
     "USD": {
@@ -20,8 +20,8 @@
       "score": 82,
       "bias": "BULLISH",
       "conviction": "High Conviction",
-      "stance": "Hawkish Hold Bias",
-      "voteSplit": "Unanimous",
+      "stance": "Hawkish Higher-for-Longer",
+      "voteSplit": "Unanimous Hold",
       "policy": 3.88,
       "y2": 4.1,
       "y10": 4.32,
@@ -34,15 +34,15 @@
         "sp500": -0.41,
         "vix": 0.58
       },
-      "theRead": "The Federal Reserve maintains a firm grip on policy, keeping the federal funds rate at 3.88% as it navigates a complex macroeconomic landscape defined by resilient growth and persistent, albeit moderating, inflation. Policymakers have emphasized that while headline CPI has cooled to 2.4%, the underlying core components remain sticky, necessitating a restrictive stance for longer than the market initially anticipated. During recent press conferences, Chair Powell has consistently highlighted that the FOMC is not in a rush to pivot, preferring to see further evidence of cooling in the labor market before considering any easing. The committee remains hyper-focused on the 4.2% unemployment rate, viewing it as a tight level that continues to exert upward pressure on wage growth, which in turn complicates the path back to the 2% inflation target. Financial conditions have tightened as expected, yet the economy continues to demonstrate surprising durability, leading the Fed to maintain a cautious, data-dependent approach. There is no active discussion of rate hikes at this juncture, but the door remains firmly open should inflation re-accelerate or if financial conditions loosen prematurely. The Fed views the current real 2Y yield of 1.7% as appropriately restrictive, providing a sufficient buffer to dampen excess demand without inducing a hard landing. Ultimately, the central bank is prioritizing price stability over growth, signaling that they are willing to accept a period of below-trend expansion to ensure inflation expectations remain anchored. The committee is closely monitoring the impact of the current regulatory environment on bank lending, as evidenced by recent updates to fixed-dollar thresholds, ensuring that the financial system remains robust during this high-rate regime.",
-      "whatChanged": "The latest FOMC communication reflects a subtle shift toward a 'higher for longer' narrative, moving away from the previous ambiguity regarding the timing of the first rate cut. While the policy rate remains unchanged, the tone has hardened, with the committee explicitly noting that the progress on disinflation has stalled in recent months. OIS swap markets have aggressively repriced, pushing back the expected start of the easing cycle as the Fed signaled that the neutral rate may be higher than previously estimated. There were no dissent votes, indicating a rare and strong consensus among the voting members regarding the necessity of maintaining current restrictive levels. The committee has also reaffirmed its commitment to the ongoing balance sheet normalization process, showing no signs of slowing QT despite the recent volatility in broader financial markets. Forward guidance has been tightened, with the Fed emphasizing that future policy adjustments will be strictly contingent on incoming data rather than a predetermined path. This represents a departure from the more dovish, forward-looking guidance provided in the prior quarter, effectively removing the 'pivot' narrative from the immediate policy horizon. The market has responded by flattening the 2Y/10Y yield curve, reflecting a growing belief that the Fed will keep the short end elevated for an extended duration.",
-      "rateTriggerGuidance": "HIKE TRIGGER: A sustained re-acceleration of core CPI above 3.0% or a significant loosening of financial conditions that triggers a surge in asset prices. HOLD CONDITION: Core inflation trending toward 2.2% with the unemployment rate remaining stable between 4.0% and 4.5%. CUT TRIGGER: A sharp, unexpected rise in the unemployment rate above 5.0% or a collapse in core inflation toward 1.5% indicating a recessionary impulse. The committee requires at least three consecutive months of cooling wage growth to consider a shift in the bias. Any significant credit market stress that threatens systemic stability would also force an immediate re-evaluation of the current hold stance.",
-      "committeeDynamics": "The FOMC currently exhibits a high degree of internal cohesion, with the recent policy decisions reflecting a unanimous consensus among the voting members. While there is a spectrum of views regarding the terminal rate, the hawks and doves have converged on the necessity of a restrictive stance to combat sticky inflation. Chair Powell continues to exert strong influence, successfully aligning the committee around a data-dependent, patient approach. There is no evidence of significant internal friction, as the board remains focused on the dual mandate of price stability and maximum employment.",
+      "theRead": "The Federal Reserve maintains a firm stance on policy, holding the federal funds rate at 3.88% as it balances persistent inflation against a resilient labor market. Policymakers have emphasized that while headline inflation has cooled to 2.4%, the path back to the 2% target remains fraught with upside risks, particularly in services and shelter components. The FOMC remains data-dependent, explicitly stating that they are not yet prepared to signal a pivot toward easing until they see sustained evidence of cooling core inflation. Wage growth, while moderating, continues to track above levels consistent with price stability, forcing the committee to maintain a restrictive real rate environment. Financial conditions have tightened, yet the equity market's resilience suggests that the Fed may need to keep rates elevated for longer than the market currently discounts. The committee is closely monitoring the 2Y/10Y yield curve, which remains inverted, signaling long-term skepticism about growth despite current strength. GDP growth is viewed as robust, supported by strong consumer spending and a tight labor market that refuses to crack under the weight of high borrowing costs. The Fed views the current USD strength as a natural consequence of the yield differential advantage over other G10 peers. Ultimately, the FOMC is prioritizing the prevention of a second inflation wave over the risk of a minor growth slowdown. They remain vigilant regarding the potential for supply-side shocks to re-ignite price pressures in the coming quarters.",
+      "whatChanged": "The latest FOMC statement reflects a subtle shift toward a more hawkish bias compared to the previous meeting, emphasizing the 'higher-for-longer' duration over the 'when-to-cut' narrative. While the rate remains unchanged, the committee removed language suggesting that a pivot was imminent, replacing it with a focus on the 'durability' of current disinflationary trends. OIS swap markets have aggressively repriced, pushing out the expected timing of the first rate cut by nearly two full quarters. The committee also signaled a more cautious approach to balance sheet runoff, acknowledging that liquidity conditions are tightening faster than anticipated. There was no dissent in the latest vote, indicating a rare consensus among members that the current restrictive stance is appropriate. Forward guidance has been tightened, with the dot plot likely to show fewer cuts for the upcoming fiscal year than previously projected. The committee explicitly acknowledged the risk of a 'no-landing' scenario where growth remains too hot to allow for meaningful policy easing. This shift has effectively neutralized the dovish tail-risk that had been priced into the front end of the curve.",
+      "rateTriggerGuidance": "HIKE TRIGGER: A sustained increase in core CPI above 3.0% for two consecutive months or a significant acceleration in average hourly earnings above 4.5% would force a hike. HOLD CONDITION: Maintaining core inflation within the 2.0%-2.5% range while unemployment remains stable between 4.0% and 4.5% will keep the Fed on hold. CUT TRIGGER: A sharp rise in the unemployment rate above 5.0% or a collapse in core PCE toward 1.8% would trigger an immediate pivot to easing. The committee requires clear evidence that the labor market is loosening before considering any reduction in the policy rate. Any sign of systemic financial stress or a rapid contraction in credit availability would also serve as a catalyst for a preemptive cut.",
+      "committeeDynamics": "The committee currently exhibits a high degree of internal cohesion, with the recent vote being unanimous in favor of holding rates steady. While there are nuanced differences between the 'inflation-hawk' wing and those more concerned with labor market fragility, the consensus remains that the current policy is appropriately restrictive. Chair Powell continues to command the committee, successfully steering the narrative away from premature easing. There is no significant dissent, as even the more dovish members acknowledge that the current inflation data does not yet justify a move toward accommodation. The internal debate is focused on the 'neutral rate' (r*) and whether it has shifted higher, which would necessitate a permanently higher policy floor.",
       "views": {
-        "inflation": "Inflation remains the primary concern for the FOMC, with core CPI currently at 2.4% and showing signs of stickiness. The committee is particularly wary of service-sector inflation, which remains elevated due to strong consumer demand. Policymakers are committed to ensuring that inflation expectations do not become unanchored, which would necessitate even more aggressive policy action. They view the current path as consistent with a gradual return to 2%, but acknowledge the risks of a plateau. The Fed will continue to monitor global supply chain developments and energy prices as potential upside risks to the headline figure.",
-        "growth": "The U.S. economy has shown remarkable resilience, with growth consistently exceeding expectations despite the restrictive interest rate environment. The Fed views this durability as a double-edged sword, as it supports the labor market but also complicates the disinflationary process. Policymakers are aiming for a 'soft landing' but remain prepared for the possibility of a mild slowdown. They are closely tracking business investment and consumer spending patterns to gauge the sustainability of the current expansion. The committee believes that current policy is sufficiently restrictive to prevent an overheating of the economy.",
-        "labour": "The labor market remains tight, with an unemployment rate of 4.2% that continues to support wage growth. The Fed views this tightness as a key factor in the persistence of core inflation, as firms pass on higher labor costs to consumers. While there are some signs of cooling in job openings, the overall demand for labor remains robust. The committee is looking for a more balanced labor market where supply and demand are better aligned to prevent wage-price spirals. They are monitoring payroll data closely for any signs of a sudden deterioration that could signal a broader economic downturn.",
-        "risk": "The cross-asset risk regime is currently characterized as 'CAUTIOUS', with a VIX of 19.6 indicating moderate market anxiety. The Fed is cognizant of the potential for financial market volatility to spill over into the real economy, particularly given the current high-rate environment. They are maintaining a watchful eye on credit spreads and liquidity conditions to ensure that the financial system remains stable. The committee believes that the current risk-off intensity of 61 is a reflection of global geopolitical uncertainty rather than domestic policy failure. They remain committed to providing clear communication to minimize market surprises and maintain orderly conditions."
+        "inflation": "Inflation is viewed as sticky, with core services and shelter components providing a stubborn floor that prevents a rapid return to the 2% target. The committee is particularly concerned about the potential for wage-price spirals if the labor market remains at full employment. They expect headline inflation to hover near 2.4% for the foreseeable future, requiring sustained restrictive policy. The risk of supply chain shocks or energy price volatility remains a key focus for the FOMC. Overall, the Fed is not yet convinced that the battle against inflation has been decisively won.",
+        "growth": "Growth is seen as surprisingly resilient, with GDP defying expectations of a slowdown despite the high-rate environment. The FOMC attributes this to strong household balance sheets and a robust services sector that continues to drive consumption. While they acknowledge the risk of a cooling, the current data suggests the economy is operating at or above potential. The Fed views this growth as a double-edged sword, as it complicates the path toward lower inflation. They are monitoring business investment closely for signs of a cyclical downturn.",
+        "labour": "The labor market is described as tight but showing signs of gradual rebalancing, with the unemployment rate at 4.2% remaining historically low. The Fed is closely watching payroll growth and job openings, which have moderated but remain elevated enough to support wage pressure. They believe that a cooling in labor demand is necessary to ensure that wage growth aligns with the 2% inflation target. The committee is wary of a sudden spike in unemployment but currently views the labor market as a source of strength. They are not seeking a significant increase in the jobless rate, but rather a cooling of excess demand.",
+        "risk": "The risk environment is characterized by a cautious outlook, with the FOMC monitoring global geopolitical tensions and their potential impact on energy prices. The committee is aware that the current high-rate environment increases the risk of a 'policy error' if they hold for too long. However, they view the risk of premature easing as significantly higher than the risk of keeping rates elevated. Financial stability is a secondary concern, with the Fed confident that the banking system remains resilient. They are prepared to use liquidity tools if market volatility spikes, but this is not their primary policy focus."
       }
     },
     "EUR": {
@@ -188,18 +188,18 @@
   },
   "theses": {
     "USD": {
-      "headline": "USD Strength Sustained by Yield Advantage and Economic Resilience",
-      "summary": "The USD remains the premier currency in the G10 space, supported by a combination of high nominal yields and a resilient domestic economy that continues to outperform its peers. With the 2Y yield at 4.1% and a real yield of 1.7%, the dollar offers a compelling carry advantage that attracts global capital flows, especially in a cautious risk environment. The Fed's commitment to a 'higher for longer' policy stance creates a significant interest rate differential against the EUR, CHF, and JPY, which are struggling with lower growth and more dovish central bank outlooks. While the 2Y/10Y yield curve remains inverted, the strength of the labor market and consumer spending provides a solid floor for the currency. The current cross-asset regime, marked by a VIX near 20 and elevated oil prices, favors the USD as a safe-haven asset during periods of market stress. Furthermore, the lack of a clear pivot signal from the FOMC prevents any meaningful correction in the dollar, as market participants are forced to price out early rate cuts. Capital flows are increasingly skewed toward the USD as investors seek the safety and yield that only the U.S. market can provide in the current global macro landscape. The dollar's dominance is further reinforced by the relative weakness of the Eurozone and the ongoing structural challenges in the Japanese economy. As long as the U.S. growth-inflation mix remains superior to the rest of the G10, the USD is poised to maintain its bullish trajectory against its major counterparts.",
+      "headline": "USD Dominance Sustained by Yield Advantage and Economic Exceptionalism",
+      "summary": "The USD remains the premier G10 currency, supported by a combination of high real yields and a robust domestic economy that continues to outperform its peers. With the 2Y yield at 4.1% and a real yield of 1.7%, the USD offers a significant carry advantage that attracts global capital flows in a cautious risk environment. The FOMC’s commitment to a 'higher-for-longer' policy stance provides a solid floor for the dollar, especially as other central banks begin to flirt with easing cycles. Cross-asset dynamics, including the elevated VIX and the potential for oil price volatility, reinforce the USD's role as a safe-haven asset. While the 2Y/10Y yield curve remains inverted, the market has largely priced out a near-term recession, shifting focus toward the 'no-landing' scenario. Capital flows are increasingly favoring USD-denominated assets as global investors seek the safety and yield offered by the US Treasury market. The lack of a clear alternative among G10 currencies, particularly with the EUR and JPY facing their own structural headwinds, further cements the USD's bullish outlook. We expect the dollar to maintain its strength as long as the growth-inflation gap remains in favor of the US. Positioning is currently skewed toward long USD, but there is room for further upside if US economic data continues to surprise to the upside.",
       "reasons": [
-        "The Fed's hawkish hold stance maintains a significant interest rate differential, providing a persistent carry advantage for the USD.",
-        "Strong U.S. economic data, particularly in the labor market and consumer spending, continues to surprise to the upside, supporting the 'higher for longer' narrative.",
-        "The current cautious risk regime and elevated VIX levels drive safe-haven demand for the dollar, acting as a buffer against global volatility.",
-        "Real yields in the U.S. remain among the highest in the G10, attracting institutional capital looking for inflation-adjusted returns.",
-        "The lack of a clear pivot timeline from the FOMC forces the market to reprice the path of interest rates, keeping the short end of the curve elevated.",
-        "Structural weakness in the Eurozone and the slow pace of policy normalization in Japan create a favorable backdrop for USD outperformance.",
-        "The U.S. energy independence, highlighted by high oil prices, provides a fundamental shield against the inflationary pressures impacting other G10 economies."
+        "The 1.7% real yield on the 2Y Treasury provides a superior carry compared to the EUR and JPY, driving persistent demand for USD.",
+        "US GDP growth continues to outperform, defying the recessionary fears that have plagued other G10 economies.",
+        "The FOMC's hawkish communication has effectively pushed back against market expectations for early rate cuts, supporting the front end of the curve.",
+        "The USD acts as a natural hedge in the current 'cautious' risk regime, benefiting from safe-haven flows during periods of market volatility.",
+        "The divergence in central bank policy, with the Fed remaining more hawkish than the ECB or BoC, creates a widening interest rate differential.",
+        "Strong labor market data, including low unemployment and steady wage growth, provides the Fed with the flexibility to keep rates high.",
+        "Global capital flows are increasingly concentrated in US assets due to the lack of attractive growth prospects in Europe and Japan."
       ],
-      "flipRisk": "The thesis would be invalidated if U.S. labor market data shows a sudden, sharp deterioration, forcing the Fed to pivot to an aggressive easing cycle. Additionally, a significant and sustained decline in core inflation toward 1.5% would remove the justification for the current restrictive stance. Finally, a major geopolitical event that triggers a massive flight to liquidity in non-USD assets could disrupt the current capital flow dynamics."
+      "flipRisk": "The thesis would be invalidated if US economic data shows a sudden, sharp contraction in labor market activity or if core inflation drops rapidly toward 1.5%. A significant shift in Fed rhetoric toward an immediate easing cycle, driven by a systemic financial event, would also force a reassessment of the USD bullish outlook. Finally, a sudden improvement in the growth outlook for the Eurozone or China could trigger a rotation out of USD into riskier assets."
     }
   },
   "stories": [
@@ -468,9 +468,9 @@
       "url": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026"
     },
     {
-      "title": "Japan's central bank hikes interest rates to highest level since 1995 - as it happened - Reuters",
+      "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount - Reuters",
       "source": "Bank of Japan Wire",
-      "publishedAt": "2026-12-18T08:45:03+00:00",
+      "publishedAt": "2026-12-17T21:02:00+00:00",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -480,14 +480,14 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japan's central bank hikes interest rates to highest level since 1995 - as it happened&nbsp;&nbsp;ReutersBOJ Hikes Rate to Highest Since 1995, Signals More Coming&nbsp;&nbsp;Bloomberg.comBOJ raises interest rates to 31-year high&nbsp;&nbsp;Yahoo FinanceBank of Japan Raises Rates to Highest Since 1995&nbsp;&nbsp;WSJJapan lifts interest rate again, ending the year with most hikes since 1989&nbsp;&nbsp;BBCThe BOJ Hikes, but Traders Are Giving Up on the Yen&nbsp;&nbsp;www.stonex.comBank of Japan raises key rate to 1.5% in 3rd hike of year, 1st such move in 37 years&nbsp;&nbsp;Japan Wire by Kyodo NewsBank of Japan raises rates to 31-year high, sig Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for JPY in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "summaryEn": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount&nbsp;&nbsp;ReutersBOJ Hikes Rate to Highest Since 1995, Signals More Coming&nbsp;&nbsp;Bloomberg.comBOJ raises interest rates to 31-year high&nbsp;&nbsp;Yahoo FinanceBank of Japan Raises Rates to Highest Since 1995&nbsp;&nbsp;WSJJapan lifts interest rate again, ending the year with most hikes since 1989&nbsp;&nbsp;BBCYen wavers after BOJ delivers expected hike, dollar on best run since 2023&nbsp;&nbsp;CNBCThe BOJ Hikes, but Traders Are Giving Up on the Yen&nbsp;&nbsp;www.stonex.comBOJ raises key rate to 1.5% in 1st 3-hike year since 1989&nbsp;&nbsp;Japan Wire by Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for JPY in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
       "keyTakeaways": [
         "Primary FX Transmission (JPY BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for JPY over the next 3 to 6 central bank meetings.",
         "Central Bank Policy Path & Guidance: Alters institutional expectations regarding JPY rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
         "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether JPY momentum is backed by structural capital flows.",
         "Relative Value & Pair Execution: Pair JPY against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOWNQRHJyWVh3ak9WU0xpTU9tdTVJY1RsMkVReUpwZkZ1d3JCMU5MY2Y5OFRGTFZiUGNlMzVlNlJJeG5pWlZIT2ZaOXFEbGhQTE03Um5NVHhxbE9zd0NuQjc0VWxETXctU0pYanFrR3pDTnVtbWMxV2s5Q19ibmFsb2g5ZGx0bjVpYmlyR09wLVJPQ05BLUtqTU9PWHNJcGRJTUhhLVhXYVk5aHdHZm1FSFZR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5"
     },
     {
       "title": "Japan Declares Its Deflationary Days Over - The New York Times",
@@ -512,28 +512,6 @@
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5vYzczX09jU29feHdoTm5IUEo0SDlocXcxM3ExT3dic2I5MHE0ZGJTaFowb2FkZmlWS01FbTJWaXMxb1B5b2RXOVFwZzJVU3dMMDBCZXBNc04tR1J0YWVjRTNMVDlkV3ZXS25KVWZFTjBvYTVQTkJuZEdfVQ?oc=5"
     },
     {
-      "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount - Yahoo Finance",
-      "source": "Bank of Japan Wire",
-      "publishedAt": "2026-12-18T09:15:15+00:00",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount&nbsp;&nbsp;Yahoo Finance Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for JPY in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
-      "keyTakeaways": [
-        "Primary FX Transmission (JPY BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for JPY over the next 3 to 6 central bank meetings.",
-        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding JPY rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
-        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether JPY momentum is backed by structural capital flows.",
-        "Relative Value & Pair Execution: Pair JPY against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaGVJcVhtMlpmdlZlVUtFQzVXdlVXWkMwRlluVDkyUDVsVTRSQ1UwZE5wOUlZYV9QaDdnMEZrTXRlbG1JYUlEejZDb00wMEl3dXZGWEp2Q0gwQVZ1bUwydUZrRFdSdG9KZWcyeDdNS01QNHlqTmlteVBYLWU5STdnYkFGR2hJWDZla2wzQTY0ejRidi10?oc=5"
-    },
-    {
       "title": "Ueda Speech: BoJ Governor discusses policy outlook after the expected interest rate hike - FXStreet",
       "source": "Bank of Japan Wire",
       "publishedAt": "2026-12-18T07:00:53+00:00",
@@ -554,6 +532,28 @@
         "Relative Value & Pair Execution: Pair JPY against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQazBWVWxXOUFMRVpmbE1aT1ZSbUhEaWZJNVc1ekY1bE5ZRGhneWNhWmtscVhIMjZIM201NXpiSUJUcjctaU15NlFoclNpZ0NlcHU4QzYyRHFERk1nVFZhM01CaUotcWRQdXMxN3JxN0wwR1pHeXA3VzJrZmRTRzFWQk1aOGFzTjVTbVlhMm1ZSFhmd1FTMDhJUkN6c1U1dUJ5N1RQTUk0SXhtTGVwNlVlR2V4YVNpbVoyNm5GWFIzMlVNNUtO?oc=5"
+    },
+    {
+      "title": "BOJ Faces Tougher Path Ahead in Face of Hawkish Fed, Weak Yen - Bloomberg.com",
+      "source": "Bank of Japan Wire",
+      "publishedAt": "2026-12-18T20:45:34+00:00",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BEARISH",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "BOJ Faces Tougher Path Ahead in Face of Hawkish Fed, Weak Yen&nbsp;&nbsp;Bloomberg.com Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for JPY in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "keyTakeaways": [
+        "Primary FX Transmission (JPY BEARISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for JPY over the next 3 to 6 central bank meetings.",
+        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding JPY rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether JPY momentum is backed by structural capital flows.",
+        "Relative Value & Pair Execution: Pair JPY against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGpTTG1OZWx6ZEFITlVIajU0UVhUTDVRLVVZQ0swLWNoTmJIX2NneHFPSzkyS1EwVTc4TXZfUDg4ckJxN3hMY2ZDajF3Um01TWFNMC02NTNXcExWbkpMblZQNlA0NC1Nd1Zzdno2NXpaaVhBc04xYWQyVXZnUG5QaG5rYTUwTVdwd2hyTjJJOGYwRFNrNnAzcnM2aDZUTGt4azZVa0lVMnRXdEdMNjdTNg?oc=5"
     },
     {
       "title": "Swiss National Bank chairman says bank's policy has been effective - Reuters",
@@ -842,6 +842,28 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcVExNkFXcGducy1pVHljWXhBbGVTYWN3X05Ca2hZMmgweG85ajJ3UGZ4d2FCMm8xQ1BrcXJiaFBtSWxLQzJhOTBCZVlDYjdOeDVNNF9zbTRiOU9ZcVJ5M1ZqYTNmV2pwb2l1bmFiU3FjaXhLVG84U195ZjZzMlE2UGtlOG9PLWU5MW9WVUNzaVNOOFFNd3NUMHBxZG4wUkJfNmpr?oc=5"
     },
     {
+      "title": "Canadian Dollar Gains Most Since August on BOC Inflation Warning - Bloomberg",
+      "source": "Bank of Canada Wire",
+      "publishedAt": "2026-11-24T08:00:00+00:00",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Canadian Dollar Gains Most Since August on BOC Inflation Warning&nbsp;&nbsp;Bloomberg Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for CAD in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "keyTakeaways": [
+        "Primary FX Transmission (CAD BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for CAD over the next 3 to 6 central bank meetings.",
+        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding CAD rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether CAD momentum is backed by structural capital flows.",
+        "Relative Value & Pair Execution: Pair CAD against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZDFtNnJVYmZPR0dHaVNLNDVBQjBReWFZNzhIaGRkUUNuU3p4WFVnb2RLcHdkSEFoQXJVV0dEbWNCaEJjQW03LXF5RVhSVWhmVHlDYlBuajVJNVE4c3B1QW1kY3NTbUFCRUREbjRvc2hRNzlzTlYwLUpqYlJzcEs0eXpfNl9ZRU84NGFDMXRMVFlMTUtzbXUzQzBjRWhZSDdJX0FEQmJWU1QyY1hydTlvZ3c2S2tYdw?oc=5"
+    },
+    {
       "title": "Canadian dollar notches nearly four-week high on BoC rate hike bets - Reuters",
       "source": "Bank of Canada Wire",
       "publishedAt": "2026-10-19T07:00:00+00:00",
@@ -862,28 +884,6 @@
         "Relative Value & Pair Execution: Pair CAD against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejFjMHFhbTY3RGNrb3ZLNnZvd2QtWjl4eDg5cG9vRmR3Qk9zbGNBWXM1VXE5Z0ZWamFZYUptd0RwTmdieTRjQXVjWE5YVEhlVzFOUEo3WnF4aVRqSmNvUUFTZnVwVHo2aHVuTXZybk5UT0ZqSmtGNHdfRXZhNWdzVnpDRWRja2ExdFFHNTYwUDg2bmxzWjdRekRHeUtKU3RuY1Z3M2FZSktjdXliQlpZZjBn?oc=5"
-    },
-    {
-      "title": "Canadian Dollar Gains Most Since August on Inflation Warning - Bloomberg",
-      "source": "Bank of Canada Wire",
-      "publishedAt": "2026-11-24T08:00:00+00:00",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar Gains Most Since August on Inflation Warning&nbsp;&nbsp;Bloomberg Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for USD in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
-      "keyTakeaways": [
-        "Primary FX Transmission (USD BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for USD over the next 3 to 6 central bank meetings.",
-        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding USD rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
-        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether USD momentum is backed by structural capital flows.",
-        "Relative Value & Pair Execution: Pair USD against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZDFtNnJVYmZPR0dHaVNLNDVBQjBReWFZNzhIaGRkUUNuU3p4WFVnb2RLcHdkSEFoQXJVV0dEbWNCaEJjQW03LXF5RVhSVWhmVHlDYlBuajVJNVE4c3B1QW1kY3NTbUFCRUREbjRvc2hRNzlzTlYwLUpqYlJzcEs0eXpfNl9ZRU84NGFDMXRMVFlMTUtzbXUzQzBjRWhZSDdJX0FEQmJWU1QyY1hydTlvZ3c2S2tYdw?oc=5"
     },
     {
       "title": "Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises - tmgm.com",
@@ -908,7 +908,29 @@
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUTVJWkZYVEx0OTV6c1lpZ1paUGNlWGZRU1ROYTQzdTV6bl9sTHlqaGdDemhlX25jSHBtUlhtd0lhamZYaDNUWXVtaHBlREE0YzZhYVlhRE45UWxLcUFkbjctUnVFVWM5M2toR3RqVWk3LTVhdDJaa3BaamY3WGE0eXhkcFk4b0lYNUhKMzY1cnNxb3hnYkZySVVpRVdwTnh5TWlVaHFMQVk3Yzg0a1VLcFl3MklZeEpqcnRqRXpTb1FSN2M4TUotOEpkNkoxZw?oc=5"
     },
     {
-      "title": "ECB raises key rate to 2.75% in final decision of 2026 - Euronews.com",
+      "title": "Global central banks enter 2027 at different hike speeds - Reuters",
+      "source": "Eurozone Macro Wire",
+      "publishedAt": "2026-12-18T16:26:23+00:00",
+      "category": "POLICY",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Global central banks enter 2027 at different hike speeds&nbsp;&nbsp;Reuters Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "keyTakeaways": [
+        "Primary FX Transmission (EUR BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for EUR over the next 3 to 6 central bank meetings.",
+        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding EUR rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether EUR momentum is backed by structural capital flows.",
+        "Relative Value & Pair Execution: Pair EUR against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUmZVdGhyQU9rUE94RkZRdjRaUGQ4MjRwSFlfcmVOMU82S24wVHdOTGRIbXc2YzY5T2gyRGhxd0JhejBaakJYUWE4elRaM2NoNzltUjhadXBIdnNrVDQ0NVFHenpBbkk0alZCMXRvUm9iUlpXcXlfOEtzRWIway1jLXAxbktsaUdQNlN1eF9vNW55T045X0tob1RlbTlDcXhNSGprVjUteEFpTTFCM0g4TllHM1dydw?oc=5"
+    },
+    {
+      "title": "ECB raises key rate to 2.75% in final decision of 2026 - Euronews",
       "source": "Eurozone Macro Wire",
       "publishedAt": "2026-12-17T13:30:49+00:00",
       "category": "POLICY",
@@ -920,7 +942,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB raises key rate to 2.75% in final decision of 2026&nbsp;&nbsp;Euronews.comECB’s Wunsch Says More Tightening May Be Needed to Hit 2% Target&nbsp;&nbsp;Bloomberg.comTraders brace for more rate hikes as ECB and BoE flag inflation risks&nbsp;&nbsp;ReutersEuropean Central Bank follows Fed with rate hike after surprise UK hold&nbsp;&nbsp;CNBCMonetary policy decisions&nbsp;&nbsp;European Central BankECB raises interest rates a quarter point to 2.75%&nbsp;&nbsp;Financial TimesECB raises interest rates for third time in 2026 amid Iran war energy inflation&nbsp;&nbsp;DW.comLagarde’s last ECB rate hike, according to ‘Milton Friedman’&nbsp;&nbsp;POLI Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "summaryEn": "ECB raises key rate to 2.75% in final decision of 2026&nbsp;&nbsp;EuronewsECB raises interest rates a quarter point to 2.75%&nbsp;&nbsp;Financial TimesMonetary policy decisions&nbsp;&nbsp;European Central Bank Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
       "keyTakeaways": [
         "Primary FX Transmission (EUR BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for EUR over the next 3 to 6 central bank meetings.",
         "Central Bank Policy Path & Guidance: Alters institutional expectations regarding EUR rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
@@ -930,9 +952,9 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcjdIT0FPQmNrSjFBdnA4dkVoOElJLXdxOEVTdEM3VXNDNDFHbERYTGpSbkY5R0Z6ZVJOSlF6SWV6a2xPelpEV1U3SjNGRzAxN1hMVDUzZURGUW5DXzhVcnUwbXQ3d3NqQUpLdEZyZ1NYeVNVeHBsUmNwNjRiRFFMTE1Ra1RvaEZ2VzdJTktfRXRVU2UxdkRoV2VXdUZSOUJCb3dCTEd4TnEyOEcyeUp2M0xrLUlXLUN2U2IyLUl3?oc=5"
     },
     {
-      "title": "Eurozone inflation eases as wage growth picks up ahead of ECB decision - investingLive",
+      "title": "ECB policymakers sparred over higher inflation projections, sources say - Reuters",
       "source": "Eurozone Macro Wire",
-      "publishedAt": "2026-12-17T10:00:24+00:00",
+      "publishedAt": "2026-12-18T16:15:02+00:00",
       "category": "POLICY",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -942,19 +964,19 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Eurozone inflation eases as wage growth picks up ahead of ECB decision&nbsp;&nbsp;investingLive Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "summaryEn": "ECB policymakers sparred over higher inflation projections, sources say&nbsp;&nbsp;Reuters Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
       "keyTakeaways": [
         "Primary FX Transmission (EUR BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for EUR over the next 3 to 6 central bank meetings.",
         "Central Bank Policy Path & Guidance: Alters institutional expectations regarding EUR rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
         "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether EUR momentum is backed by structural capital flows.",
         "Relative Value & Pair Execution: Pair EUR against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPY3ZiZUlocWF5N2ttYmJZcWtFdWFLUldGcjd0dzQ3Vlc3SUd2T0t0MFE1SjhZUDBtX3FJSEdHV1lyaVYyNy1iM3l4aWdEMlZRUUU2UzZOaUxDNGRWNTVyZXlGM3FZWWZVVDVNbV9TZW9FS3Q2ZTFvblNFdzJ2djk2eENnbHdwUXBpWS1rclQ5cjZFdUU1NXQzWDBQYXBhd1ZzMHNVTw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMUNKSjhwMnJFaHltcTNuc2NERmE4YXR0RDkwN0ZZZTlSeDFQcXZSR1RVeGpyOE1wa2pmUjk2ZENfMzZ3anlPYzdHWnZQRm5qRGtwUHBueXc3aTg3TlI0QkQ2SVlUeFNQeUFENzltbmJZcjNxaEVzUGFzWWZpRUVYbjRiamhicVJWa1JBZEhaODhvc3BTV1RraHJLYTQ1NmN5SEc1SXc0RThnZmxvSjNaVzdIanZwOE1SVlBRVVdoaTk?oc=5"
     },
     {
-      "title": "ECB lifts interest rates again amid 'persistent' energy shock - France 24",
+      "title": "Lagarde defends ECB hike, warns of 'cloud of uncertainty' - Euronews",
       "source": "Eurozone Macro Wire",
-      "publishedAt": "2026-12-17T13:59:35+00:00",
+      "publishedAt": "2026-12-17T15:27:21+00:00",
       "category": "POLICY",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -964,58 +986,14 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB lifts interest rates again amid 'persistent' energy shock&nbsp;&nbsp;France 24 Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "summaryEn": "Lagarde defends ECB hike, warns of 'cloud of uncertainty'&nbsp;&nbsp;Euronews Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
       "keyTakeaways": [
         "Primary FX Transmission (EUR BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for EUR over the next 3 to 6 central bank meetings.",
         "Central Bank Policy Path & Guidance: Alters institutional expectations regarding EUR rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
         "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether EUR momentum is backed by structural capital flows.",
         "Relative Value & Pair Execution: Pair EUR against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUGpqd3RxNGpkRU1RNnlZTlF6dnh2UloyUTY5ZVdEYzNvNGZjRHpDT1ctclROdzZQb1kwOW9VM2NMdGVKdTVEdDVWdVl4NFRNMUY4TTk5N21xcXcxbmVaSjR1bW5XdERCbk1MWlJ1dUxYSV9CVVZuMzZOdFhGT090WG1sOGlsNmxvbWhvcmhmMllnRmY3UllNOE9pY2FkNDZwQVJZNmE1djRNQQ?oc=5"
-    },
-    {
-      "title": "European Central Bank raises rates again amid crippling inflation from Iran war - New York Post",
-      "source": "Eurozone Macro Wire",
-      "publishedAt": "2026-12-17T15:26:00+00:00",
-      "category": "POLICY",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "European Central Bank raises rates again amid crippling inflation from Iran war&nbsp;&nbsp;New York Post Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for EUR in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
-      "keyTakeaways": [
-        "Primary FX Transmission (EUR BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for EUR over the next 3 to 6 central bank meetings.",
-        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding EUR rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
-        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether EUR momentum is backed by structural capital flows.",
-        "Relative Value & Pair Execution: Pair EUR against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOGl2LWc2UlhXRVNtVzFEbE1wajM3ZFV6RHhiaUJrb050QUt5d1hqc25peFFzTUxQdU95MGpCTEdrRV9XcWpGMFRmTGpiU19hR2lLdnJFbjBsemVoOGFXM0U0QWxtaU44bFlfeGhHTFlVSGpvQTBCcVlmN0tZekJJZVVJZ0ZsWU5SNzJTcmJzUG8yNVdvOTFrY2xRaHVEUzRNT0VZU01hTkdTUXhlcXlHeVZpQWk0bjRfZnp2TkRB?oc=5"
-    },
-    {
-      "title": "Pound sinks after inflation data casts doubt on extent of rate rises - Financial Times",
-      "source": "UK Macro Wire",
-      "publishedAt": "2026-12-16T17:12:06+00:00",
-      "category": "POLICY",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Pound sinks after inflation data casts doubt on extent of rate rises&nbsp;&nbsp;Financial Times Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for GBP in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
-      "keyTakeaways": [
-        "Primary FX Transmission (GBP BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for GBP over the next 3 to 6 central bank meetings.",
-        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding GBP rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
-        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether GBP momentum is backed by structural capital flows.",
-        "Relative Value & Pair Execution: Pair GBP against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDg5QkRKTUg0TUw1Smo4SGV5Z24tX3JNcVpzdnJLZURMNGtCS0hSYUxiSEFTMVduTjdoQ3hkRHVNVXJMbmJHelNuRC1WLVpmaHVyRWU0MWZlaWxzVDBISnNZQm55Z2NGR0ZEOW9leWhNZjI4Qmc3Z3U4OVM4ZzV6VFJ5Si0?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZTJDVEl1ZVZrMDJtSzEyRjE0NWtlMHVELWlvdTNTYzFvUU95ZUZERlFpVWwwd21kNUc1TEwxc0Z3czUxVzNMb2c5SWpaeGdqUjFEUWVtcVM2VnNVUVhxb2l2MHY2VC14RTFvVDV4U0t5cHZnQ2VfdlNhRWVYTGNhYktrejJvNS13U1R3djhiVDloT2JzRWhEcFN2ZnhUOExz?oc=5"
     },
     {
       "title": "Interest rates held at 4% in knife-edge vote but February rise possible - BBC",
@@ -1038,6 +1016,28 @@
         "Relative Value & Pair Execution: Pair GBP against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCZlBJcms3SHZMS1lhV3VmS0t4ZzVWSUNobmdZTHlKaEFxX2t4WjJrSWdiN2trbXpOYUZ6Y3pvWGpDemZmRl8wSWZsZnQzMDR2MmVWX3JXWk9DV0U?oc=5"
+    },
+    {
+      "title": "Pound sinks after inflation data casts doubt on extent of rate rises - Financial Times",
+      "source": "UK Macro Wire",
+      "publishedAt": "2026-12-16T17:12:06+00:00",
+      "category": "POLICY",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pound sinks after inflation data casts doubt on extent of rate rises&nbsp;&nbsp;Financial Times Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for GBP in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "keyTakeaways": [
+        "Primary FX Transmission (GBP BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for GBP over the next 3 to 6 central bank meetings.",
+        "Central Bank Policy Path & Guidance: Alters institutional expectations regarding GBP rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+        "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether GBP momentum is backed by structural capital flows.",
+        "Relative Value & Pair Execution: Pair GBP against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDg5QkRKTUg0TUw1Smo4SGV5Z24tX3JNcVpzdnJLZURMNGtCS0hSYUxiSEFTMVduTjdoQ3hkRHVNVXJMbmJHelNuRC1WLVpmaHVyRWU0MWZlaWxzVDBISnNZQm55Z2NGR0ZEOW9leWhNZjI4Qmc3Z3U4OVM4ZzV6VFJ5Si0?oc=5"
     },
     {
       "title": "Stocks hit by growth worry ahead of Bank of England rate call - Yahoo Finance UK",
@@ -1106,9 +1106,9 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVksxZlJqRDNocDlZdkt2dTh2TFJLclpKV2JXanl2bkZhX003YnI2c0hhN1o4Ym5kVF85ZVc4NXdYYnpDMlVjXzJya1lsWjgzeVVRRFlzVlNrcVM2SzFmOTdpTjZiQXB6ck5feGw1LTVrdDk2UFFkcElHMUpuUE9BMGtJSmw2WkFNRGtpRTRwQUwwZFZuSDNueHRhZk1Fby1uT2p6RGN6NmZFMzJPbHlDcXBzSUp2RWlSRUE?oc=5"
     },
     {
-      "title": "FX trends for March 2026: Tariffs, central bank risk, and oil on edge - Convera",
+      "title": "Grading our 2026 global economic outlook, and a look at 2027 - Convera",
       "source": "Geopolitics & Energy Wire",
-      "publishedAt": "2026-03-02T08:00:00+00:00",
+      "publishedAt": "2026-10-14T07:00:00+00:00",
       "category": "GEOPOLITICS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -1118,14 +1118,14 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "FX trends for March 2026: Tariffs, central bank risk, and oil on edge&nbsp;&nbsp;Convera Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for USD in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
+      "summaryEn": "Grading our 2026 global economic outlook, and a look at 2027&nbsp;&nbsp;Convera Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for USD in response to this headline. Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, altering carry attractiveness, real yield differentials, and implied options volatility.",
       "keyTakeaways": [
         "Primary FX Transmission (USD BULLISH): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for USD over the next 3 to 6 central bank meetings.",
         "Central Bank Policy Path & Guidance: Alters institutional expectations regarding USD rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
         "Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether USD momentum is backed by structural capital flows.",
         "Relative Value & Pair Execution: Pair USD against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ0Jkc1NMRkh6U1JRYkQxeVhyNTFTYjRLWVpsQndPYWRuQnFSRW9uTDY5Z2FGUFU2M0pQNE15VVBCTWwxRW1OZGZTTUQ2aS15QTB0a0g0OEU3SEtwUmR0SzZhbkQ1QkZkZUN2dF9ScFVBRDdMSzM1a3p2anpLTVNEU2JpOV9SM2llbnk2V1dnR21vZmVZUTloa0hkTHdNNTR1RVE?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOWlzWlRMdmRfOGZWVk10SUczM05JdUQzbE16bG9JUmFNcVVjcnZlMEpqUFVXcWFaTG9zWWZWYkV2OENUS0xTZGdmLU9sQUJtV0VzQllIWlhIcTd5cGFLWG1SQjA5QmRweEdUZXJ4NWxmcUVFVVFQYlBGczF2VnBTem1XcExhZ2ZUY0tB?oc=5"
     }
   ]
 }
